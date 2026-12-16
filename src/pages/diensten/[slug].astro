@@ -1,0 +1,188 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import FaqSection from '../../components/sections/FaqSection.astro';
+import CtaBand from '../../components/sections/CtaBand.astro';
+import { services, getService, serviceUrl, type Service } from '../../data/services';
+import { company, whatsappUrl, telUrl, SITE_URL } from '../../config/site';
+import { faqSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+
+interface Props { service: Service }
+const { service: s } = Astro.props;
+const related = s.related.map((slug) => getService(slug)!).filter(Boolean);
+const others = services.filter((o) => o.slug !== s.slug);
+const waMessage = `Hallo Kismet Betonboringen, ik wil graag meer informatie over ${s.formValue.toLowerCase()}.`;
+const offerteHref = `/contact/?dienst=${encodeURIComponent(s.formValue)}#offerte`;
+const url = serviceUrl(s.slug);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${SITE_URL}${url}#service`,
+  name: s.formValue,
+  serviceType: s.formValue,
+  description: s.metaDescription,
+  url: SITE_URL + url,
+  provider: { '@id': `${SITE_URL}/#business` },
+  areaServed: [
+    { '@type': 'City', name: 'Amsterdam' },
+    { '@type': 'State', name: 'Noord-Holland' },
+  ],
+};
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Diensten', href: '/diensten/' },
+  { label: s.formValue, href: url },
+];
+---
+<BaseLayout title={s.seoTitle} description={s.metaDescription} canonicalPath={url} transparentHeader breadcrumbs={crumbs} schema={[serviceSchema, faqSchema(s.faq)]}>
+  <PageHero eyebrow={`Dienst ${s.number}`} title={s.heroTitle} lead={s.heroLead} image={s.image} crumbs={crumbs}>
+    <div class="btn-row">
+      <a href={offerteHref} class="btn">Vraag een offerte aan <Icon name="arrow" class="btn__arrow" /></a>
+      <a href={whatsappUrl(waMessage)} class="btn btn--whatsapp" target="_blank" rel="noopener" data-hero-whatsapp><WhatsAppIcon /> Direct contact via WhatsApp</a>
+    </div>
+  </PageHero>
+
+  <!-- Intro -->
+  <section class="section" aria-labelledby="intro-title">
+    <div class="container container--wide sd-intro">
+      <div>
+        <p class="eyebrow" data-reveal>{s.formValue}</p>
+        <h2 id="intro-title" class="h2 sd-intro__title" data-reveal style="--reveal-delay:80">{s.formValue} door Kismet: <span class="accent">vakwerk met precisie.</span></h2>
+        <div class="prose" data-reveal style="--reveal-delay:160">
+          {s.intro.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+      <aside class="sd-aside" data-reveal="right" aria-label="Direct contact">
+        <div class="sd-aside__icon"><Icon name={s.icon} size={30} /></div>
+        <h3 class="h4">Advies over {s.formValue.toLowerCase()}?</h3>
+        <p>Bespreek uw situatie direct met ons. Stuur gerust een foto mee via WhatsApp.</p>
+        <div class="sd-aside__btns">
+          <a href={whatsappUrl(waMessage)} class="btn btn--whatsapp btn--block" target="_blank" rel="noopener"><WhatsAppIcon /> WhatsApp ons</a>
+          <a href={telUrl} class="btn btn--outline btn--block"><Icon name="phone" /> {company.phoneDisplay}</a>
+          <a href={offerteHref} class="btn btn--block">Offerte aanvragen</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Toepassingen -->
+  <section class="section section--charcoal" aria-labelledby="apps-title">
+    <div class="container container--wide sd-apps">
+      <div class="sd-apps__media media" data-reveal="mask">
+        <Picture src={s.image} alt={s.imageAlt} formats={['avif', 'webp']} widths={[480, 720, 1000]} sizes="(max-width: 900px) 92vw, 45vw" loading="lazy" decoding="async" />
+      </div>
+      <div>
+        <p class="eyebrow" data-reveal>Toepassingen</p>
+        <h2 id="apps-title" class="h2" data-reveal style="--reveal-delay:80">{s.applicationsTitle}</h2>
+        <ul role="list" class="sd-apps__list">
+          {s.applications.map((a, i) => (
+            <li data-reveal style={`--reveal-delay:${120 + i * 60}`}><span class="sd-apps__check"><Icon name="check" size={16} /></span>{a}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aanpak + voordelen -->
+  <section class="section" aria-labelledby="approach-title">
+    <div class="container container--wide">
+      <div class="sd-approach">
+        <div>
+          <p class="eyebrow" data-reveal>Onze aanpak</p>
+          <h2 id="approach-title" class="h2" data-reveal style="--reveal-delay:80">{s.approachTitle}</h2>
+        </div>
+        <div class="prose" data-reveal style="--reveal-delay:160">
+          {s.approach.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+      <ul role="list" class="sd-benefits">
+        {s.benefits.map((b, i) => (
+          <li class="sd-benefit" data-reveal style={`--reveal-delay:${i * 100}`}>
+            <span class="num">0{i + 1}</span>
+            <h3 class="sd-benefit__title">{b.title}</h3>
+            <p>{b.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <FaqSection items={s.faq} light title={`Vragen over ${s.formValue.toLowerCase()}`} eyebrow="FAQ" id="faq-dienst" />
+
+  <!-- Gerelateerde diensten -->
+  <section class="section" aria-labelledby="related-title">
+    <div class="container container--wide">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Gerelateerde diensten</p>
+          <h2 id="related-title" class="h2" data-reveal style="--reveal-delay:80">Vaak gecombineerd met</h2>
+        </div>
+        <p class="lead" data-reveal style="--reveal-delay:160">
+          Veel projecten vragen om meerdere werkzaamheden. Ook voor {others.map((o) => o.formValue.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' en $1')} kunt u bij ons terecht.
+        </p>
+      </div>
+      <div class="sd-related">
+        {related.map((r, i) => <ServiceCard service={r} delay={i * 100} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title={`${s.formValue} in Amsterdam en omgeving?`} text="Vraag vrijblijvend een offerte aan of stuur ons direct een bericht. Wij denken graag met u mee." waMessage={waMessage} offerteHref={offerteHref} />
+</BaseLayout>
+
+<style>
+  .sd-intro { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: clamp(3rem, 2rem + 4vw, 7rem); align-items: start; }
+  .sd-intro__title { margin-bottom: 2rem; max-width: 20ch; }
+  .sd-aside {
+    position: sticky; top: calc(var(--header-h) + 2rem);
+    padding: 2rem; background: var(--c-charcoal);
+    border: 1px solid var(--c-line-soft); border-top: 3px solid var(--c-yellow); border-radius: var(--radius);
+  }
+  .sd-aside__icon { width: 60px; height: 60px; display: grid; place-items: center; border-radius: var(--radius); background: rgba(245,179,1,0.1); color: var(--c-yellow); margin-bottom: 1.25rem; }
+  .sd-aside p { color: var(--text-muted-dark); font-size: var(--fs-sm); margin: 0.6rem 0 1.5rem; }
+  .sd-aside__btns { display: grid; gap: 0.65rem; }
+
+  .sd-apps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(3rem, 2rem + 4vw, 7rem); align-items: center; }
+  .sd-apps__media { aspect-ratio: 4 / 3; border-radius: var(--radius); }
+  .sd-apps .h2 { margin-bottom: 2rem; }
+  .sd-apps__list { display: grid; list-style: none; padding: 0; border-top: 1px solid var(--c-line); }
+  .sd-apps__list li { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--c-line); font-weight: 650; }
+  .sd-apps__check { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--c-yellow); color: var(--c-black); }
+
+  .sd-approach { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 2rem clamp(3rem, 2rem + 4vw, 7rem); margin-bottom: clamp(3rem, 2rem + 3vw, 5rem); }
+  .sd-benefits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; border-top: 1px solid var(--c-line); }
+  .sd-benefit { padding: 2rem 1.75rem 2rem 0; border-right: 1px solid var(--c-line); }
+  .sd-benefit + .sd-benefit { padding-left: 1.75rem; }
+  .sd-benefit:last-child { border-right: 0; }
+  .sd-benefit__title { font-size: var(--fs-h4); margin: 0.75rem 0 0.6rem; }
+  .sd-benefit p { color: var(--text-muted-dark); font-size: 0.97rem; }
+
+  .sd-related { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+
+  @media (max-width: 1100px) {
+    .sd-intro { grid-template-columns: 1fr; }
+    .sd-aside { position: static; max-width: 520px; }
+    .sd-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sd-benefit:nth-child(2) { border-right: 0; }
+    .sd-benefit:nth-child(3) { padding-left: 0; }
+    .sd-benefit:nth-child(n+3) { border-top: 1px solid var(--c-line); }
+  }
+  @media (max-width: 900px) {
+    .sd-apps, .sd-approach { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .sd-benefits { grid-template-columns: 1fr; }
+    .sd-benefit, .sd-benefit + .sd-benefit { padding: 1.75rem 0; border-right: 0; }
+    .sd-benefit + .sd-benefit { border-top: 1px solid var(--c-line); }
+    .sd-related { grid-template-columns: 1fr; }
+  }
+</style>

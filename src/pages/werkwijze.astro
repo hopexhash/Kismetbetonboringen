@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ProcessTimeline from '../components/sections/ProcessTimeline.astro';
+import FaqSection from '../components/sections/FaqSection.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import heroImg from '../assets/images/dienst-betonfrezen.jpg';
+import { homeFaq } from '../data/faq';
+import { faqSchema } from '../lib/schema';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Werkwijze', href: '/werkwijze/' }];
+const faq = homeFaq.filter((f) => /offerte|informatie|WhatsApp/i.test(f.q));
+const checklist = [
+  'Een korte omschrijving van de werkzaamheden',
+  'De locatie (plaats en eventueel adres)',
+  'Gewenste afmetingen, zoals diameter of maat van de opening',
+  'Het type ondergrond: wand, vloer of plafond; beton of steen',
+  'Foto’s van de situatie en eventueel een tekening',
+  'Uw gewenste planning',
+];
+---
+<BaseLayout
+  title="Werkwijze | Van aanvraag tot uitvoering | Kismet Betonboringen"
+  description="Zo werkt Kismet Betonboringen: van eerste contact en inventarisatie tot een passende offerte en zorgvuldige uitvoering van uw betonwerkzaamheden in Amsterdam."
+  transparentHeader
+  breadcrumbs={crumbs}
+  schema={[faqSchema(faq)]}
+>
+  <PageHero eyebrow="Werkwijze" title="Van eerste contact tot uitvoering." lead="Duidelijke stappen, heldere afspraken. Zo weet u vooraf precies waar u aan toe bent." image={heroImg} crumbs={crumbs} />
+
+  <ProcessTimeline headingLevel="h2" showCta={false} />
+
+  <section class="section" aria-labelledby="prep-title">
+    <div class="container container--wide prep">
+      <div>
+        <p class="eyebrow" data-reveal>Voorbereiding</p>
+        <h2 id="prep-title" class="h2" data-reveal style="--reveal-delay:80">Wat hebben wij van u nodig?</h2>
+        <p class="lead" data-reveal style="--reveal-delay:160">
+          Hoe completer uw aanvraag, hoe beter we de werkzaamheden kunnen inschatten. Met deze informatie kunnen we u snel
+          een passende offerte doen.
+        </p>
+        <div class="btn-row" data-reveal style="--reveal-delay:220">
+          <a href="/contact/#offerte" class="btn">Offerte aanvragen <Icon name="arrow" class="btn__arrow" /></a>
+        </div>
+      </div>
+      <ul role="list" class="prep__list">
+        {checklist.map((c, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 70}`}><span class="num">0{i + 1}</span>{c}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--charcoal section--tight" aria-labelledby="safety-title">
+    <div class="container container--wide safety">
+      <div class="safety__icon" data-reveal><Icon name="shield" size={34} /></div>
+      <div data-reveal style="--reveal-delay:100">
+        <h2 id="safety-title" class="h3">Constructie en veiligheid</h2>
+        <p>
+          Gaat het om werkzaamheden aan een dragende wand, vloer of andere constructieve onderdelen? Dan is vooraf advies van
+          een constructeur nodig en soms een vergunning. Wij denken graag met u en uw aannemer mee over een verantwoorde
+          aanpak.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection items={faq} light title="Vragen over de aanvraag" eyebrow="FAQ" />
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .prep { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem clamp(3rem, 2rem + 4vw, 7rem); align-items: start; }
+  .prep .h2 { margin-bottom: 1.5rem; }
+  .prep .lead { margin-bottom: 2rem; }
+  .prep__list { list-style: none; padding: 0; border-top: 1px solid var(--c-line); }
+  .prep__list li { display: flex; gap: 1.25rem; align-items: baseline; padding: 1.25rem 0; border-bottom: 1px solid var(--c-line); font-weight: 650; font-size: 1.05rem; }
+  .safety { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem; align-items: start; max-width: 1000px; }
+  .safety__icon { width: 72px; height: 72px; display: grid; place-items: center; border-radius: 50%; background: var(--c-yellow); color: var(--c-black); }
+  .safety p { color: var(--text-muted-dark); margin-top: 0.75rem; font-size: var(--fs-lg); }
+  @media (max-width: 900px) { .prep { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .safety { grid-template-columns: 1fr; } }
+</style>

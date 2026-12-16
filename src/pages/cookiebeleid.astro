@@ -1,0 +1,57 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { company } from '../config/site';
+const gaEnabled = Boolean(import.meta.env.PUBLIC_GA_ID);
+---
+<LegalPage
+  title="Cookiebeleid | Kismet Betonboringen"
+  description="Informatie over het gebruik van cookies en vergelijkbare technieken op de website van Kismet Betonboringen."
+  heading="Cookiebeleid"
+  lead="Welke cookies gebruikt deze website en waarom?"
+  path="/cookiebeleid/"
+  updated="16 december 2026"
+>
+  <h2>Wat zijn cookies?</h2>
+  <p>
+    Cookies zijn kleine tekstbestanden die bij het bezoeken van een website op uw apparaat worden opgeslagen. Vergelijkbare
+    technieken, zoals lokale opslag in de browser, vallen in dit beleid onder dezelfde noemer.
+  </p>
+
+  <h2>Functionele opslag</h2>
+  <p>
+    Deze website plaatst geen tracking- of advertentiecookies zonder uw toestemming. Alleen wanneer u een keuze maakt in de
+    cookiemelding, onthouden wij die keuze in de lokale opslag van uw browser, zodat de melding niet steeds opnieuw
+    verschijnt.
+  </p>
+
+  <h2>Analytische cookies</h2>
+  {gaEnabled ? (
+    <p>
+      Met uw toestemming gebruiken wij Google Analytics om inzicht te krijgen in het gebruik van de website, zodat we
+      deze kunnen verbeteren. IP-adressen worden daarbij geanonimiseerd. Zonder uw toestemming wordt Google Analytics niet
+      geladen. U kunt uw keuze op elk moment wijzigen via ‘Cookie-instellingen’ onderaan de website.
+    </p>
+  ) : (
+    <p>
+      Op dit moment gebruikt deze website geen analytische cookies. Mocht dat in de toekomst veranderen, dan vragen wij
+      daar eerst uw toestemming voor en passen wij dit cookiebeleid aan.
+    </p>
+  )}
+
+  <h2>Externe diensten</h2>
+  <p>
+    Klikt u op een WhatsApp-knop of een link naar Google Maps, dan verlaat u deze website. Op die diensten is het cookie- en
+    privacybeleid van de betreffende aanbieder van toepassing.
+  </p>
+
+  <h2>Cookies verwijderen</h2>
+  <p>
+    U kunt cookies en lokaal opgeslagen gegevens altijd zelf verwijderen via de instellingen van uw browser.
+  </p>
+
+  <h2>Vragen?</h2>
+  <p>
+    Neem contact op via <a href={`mailto:${company.email}`}>{company.email}</a>. Lees ook onze
+    <a href="/privacyverklaring/">privacyverklaring</a>.
+  </p>
+</LegalPage>

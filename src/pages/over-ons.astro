@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import AboutSection from '../components/sections/AboutSection.astro';
+import WhyUs from '../components/sections/WhyUs.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import heroImg from '../assets/images/over-kismet.jpg';
+import { services, serviceUrl } from '../data/services';
+import { company } from '../config/site';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Over ons', href: '/over-ons/' }];
+const audiences = [
+  { icon: 'building', title: 'Aannemers & bouwbedrijven', text: 'Een betrouwbare partner voor boor-, zaag-, frees- en sloopwerk binnen uw project, met duidelijke afspraken over planning en uitvoering.' },
+  { icon: 'precision', title: 'Installateurs', text: 'Doorvoeren en sleuven voor leidingen, ventilatie en kabels – nauwkeurig op de afgesproken positie.' },
+  { icon: 'chat', title: 'Particulieren', text: 'Een verbouwing of aanpassing in huis? We denken mee en leggen helder uit wat er nodig is.' },
+  { icon: 'shield', title: 'Zakelijke opdrachtgevers', text: 'Voor bedrijven, vastgoedbeheerders en instellingen die zoeken naar zorgvuldig uitgevoerd betonwerk.' },
+] as const;
+---
+<BaseLayout
+  title="Over Kismet Betonboringen | Betonboorbedrijf in Amsterdam"
+  description="Maak kennis met Kismet Betonboringen: een betonboorbedrijf uit Amsterdam waar vakmanschap, nauwkeurigheid en persoonlijk contact centraal staan."
+  transparentHeader
+  breadcrumbs={crumbs}
+>
+  <PageHero eyebrow="Over ons" title="Sterk in beton. Sterk in afspraken." lead="Kismet Betonboringen is uw specialist in betonboringen, betonzagen, betonfrezen en sloopwerk in Amsterdam en omgeving." image={heroImg} crumbs={crumbs} />
+
+  <AboutSection showCta={false} />
+
+  <section class="section" aria-labelledby="audience-title">
+    <div class="container container--wide">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Voor wie wij werken</p>
+          <h2 id="audience-title" class="h2" data-reveal style="--reveal-delay:80">Eén partner voor uiteenlopende opdrachtgevers.</h2>
+        </div>
+        <p class="lead" data-reveal style="--reveal-delay:160">Of het nu gaat om één boring of een grotere bouwkundige opdracht: we nemen elke klus even serieus.</p>
+      </div>
+      <ul role="list" class="aud">
+        {audiences.map((a, i) => (
+          <li class="aud__item" data-reveal style={`--reveal-delay:${i * 100}`}>
+            <span class="aud__icon"><Icon name={a.icon} size={26} /></span>
+            <h3 class="h4">{a.title}</h3>
+            <p>{a.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <WhyUs />
+
+  <section class="section section--light" aria-labelledby="facts-title">
+    <div class="container container--wide facts">
+      <div>
+        <p class="eyebrow" data-reveal>In het kort</p>
+        <h2 id="facts-title" class="h2" data-reveal style="--reveal-delay:80">Kismet Betonboringen</h2>
+      </div>
+      <dl class="facts__list" data-reveal style="--reveal-delay:160">
+        <div><dt>Specialismen</dt><dd>{services.map((s, i) => <>{i > 0 && ', '}<a href={serviceUrl(s.slug)}>{s.formValue}</a></>)}</dd></div>
+        <div><dt>Vestiging</dt><dd>{company.address.street}, {company.address.postalCode} {company.address.city}</dd></div>
+        <div><dt>Werkgebied</dt><dd>Amsterdam en omgeving</dd></div>
+        <div><dt>Contact</dt><dd><a href={`tel:${company.phoneE164}`}>{company.phoneDisplay}</a> · <a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
+        <div><dt>KvK-nummer</dt><dd>{company.kvk}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <CtaBand title="Benieuwd wat wij voor u kunnen betekenen?" />
+</BaseLayout>
+
+<style>
+  .aud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; list-style: none; padding: 0; }
+  .aud__item { padding: 2rem; background: var(--c-charcoal); border: 1px solid var(--c-line-soft); border-radius: var(--radius); transition: border-color 0.3s, transform 0.5s var(--ease-out); }
+  .aud__item:hover { border-color: rgba(245,179,1,0.35); transform: translateY(-4px); }
+  .aud__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius); background: rgba(245,179,1,0.1); color: var(--c-yellow); margin-bottom: 1.5rem; }
+  .aud__item p { color: var(--text-muted-dark); margin-top: 0.75rem; font-size: 0.97rem; }
+  .facts { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem 5rem; }
+  .facts__list { border-top: 1px solid rgba(0,0,0,0.12); }
+  .facts__list div { display: grid; grid-template-columns: 180px 1fr; gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid rgba(0,0,0,0.12); }
+  .facts__list dt { font-weight: 800; }
+  .facts__list dd { margin: 0; color: var(--text-muted-light); }
+  .facts__list a { color: var(--text-on-light); text-decoration: underline; text-decoration-color: var(--c-yellow-deep); text-underline-offset: 3px; }
+  @media (max-width: 1100px) { .aud { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .facts { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .aud { grid-template-columns: 1fr; } .facts__list div { grid-template-columns: 1fr; gap: 0.25rem; } }
+</style>

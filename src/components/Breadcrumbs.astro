@@ -1,0 +1,22 @@
+---
+interface Crumb { label: string; href: string }
+interface Props { items: Crumb[] }
+const { items } = Astro.props;
+---
+<nav aria-label="Kruimelpad" class="crumbs">
+  <ol role="list">
+    {items.map((c, i) => (
+      <li>
+        {i < items.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; font-size: var(--fs-xs); font-weight: 600; }
+  .crumbs li { display: inline-flex; align-items: center; gap: 0.4rem; color: rgba(255,255,255,0.6); }
+  .crumbs li + li::before { content: '/'; color: var(--c-yellow); }
+  .crumbs a { transition: color 0.2s; }
+  .crumbs a:hover { color: var(--c-white); }
+  .crumbs [aria-current] { color: var(--c-white); }
+</style>

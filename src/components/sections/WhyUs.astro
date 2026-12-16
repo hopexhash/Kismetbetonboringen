@@ -1,0 +1,76 @@
+---
+import Icon from '../Icon.astro';
+const items = [
+  { n: '01', icon: 'precision', title: 'Vakmanschap', text: 'Zorgvuldige uitvoering met aandacht voor kwaliteit en precisie.' },
+  { n: '02', icon: 'shield', title: 'Betrouwbaarheid', text: 'Duidelijke communicatie en afspraken waarop u kunt rekenen.' },
+  { n: '03', icon: 'flex', title: 'Flexibiliteit', text: 'Wij denken graag mee over een passende oplossing voor uw project.' },
+  { n: '04', icon: 'chat', title: 'Persoonlijk contact', text: 'Korte communicatielijnen en direct contact over uw werkzaamheden.' },
+] as const;
+---
+<section class="section why" aria-labelledby="why-title">
+  <div class="container container--wide">
+    <div class="why__layout">
+      <div class="why__head">
+        <p class="eyebrow" data-reveal>Waarom Kismet</p>
+        <h2 id="why-title" class="h2" data-reveal style="--reveal-delay:80">Waarom kiezen voor Kismet Betonboringen?</h2>
+        <p class="lead" data-reveal style="--reveal-delay:160">
+          Een betonklus vraagt om precisie en heldere afspraken. Daar staan we voor, van het eerste contact tot de
+          oplevering.
+        </p>
+      </div>
+      <ol role="list" class="why__list">
+        {items.map((it, i) => (
+          <li class="why__item" data-reveal style={`--reveal-delay:${i * 110}`}>
+            <div class="why__icon"><Icon name={it.icon} size={28} /></div>
+            <div>
+              <span class="num">{it.n}</span>
+              <h3 class="why__title">{it.title}</h3>
+              <p class="why__text">{it.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .why { overflow: hidden; }
+  .why::before {
+    content: 'KISMET'; position: absolute; right: -2vw; bottom: -0.18em;
+    font-size: clamp(8rem, 20vw, 22rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.04);
+    pointer-events: none; user-select: none;
+  }
+  .why__layout { position: relative; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(3rem, 2rem + 4vw, 7rem); align-items: start; }
+  .why__head { position: sticky; top: calc(var(--header-h) + 2rem); }
+  .why__head .h2 { margin-bottom: 1.5rem; }
+  .why__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; padding: 0; border-top: 1px solid var(--c-line); border-left: 1px solid var(--c-line); }
+  .why__item {
+    position: relative;
+    display: grid; gap: 1.75rem; align-content: start;
+    padding: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem);
+    border-right: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line);
+    transition: background-color 0.4s;
+  }
+  .why__item::before {
+    content: ''; position: absolute; left: -1px; top: -1px; width: 3px; height: 0;
+    background: var(--c-yellow); transition: height 0.6s var(--ease-out);
+  }
+  .why__item:hover { background: var(--c-ink); }
+  .why__item:hover::before { height: calc(100% + 2px); }
+  .why__icon {
+    width: 60px; height: 60px; display: grid; place-items: center;
+    border-radius: var(--radius);
+    background: rgba(245,179,1,0.1); color: var(--c-yellow);
+    transition: background-color 0.4s, color 0.4s, transform 0.6s var(--ease-out);
+  }
+  .why__item:hover .why__icon { background: var(--c-yellow); color: var(--c-black); transform: translateY(-4px); }
+  .why__title { font-size: var(--fs-h4); margin: 0.5rem 0 0.6rem; }
+  .why__text { color: var(--text-muted-dark); }
+  @media (max-width: 1000px) {
+    .why__layout { grid-template-columns: 1fr; }
+    .why__head { position: static; }
+  }
+  @media (max-width: 600px) { .why__list { grid-template-columns: 1fr; } }
+</style>

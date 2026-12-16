@@ -1,0 +1,78 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from '../Icon.astro';
+import aboutImg from '../../assets/images/over-kismet.jpg';
+
+interface Props { showCta?: boolean; headingLevel?: 'h1' | 'h2' }
+const { showCta = true, headingLevel: H = 'h2' } = Astro.props;
+---
+<section class="section section--ink about" aria-labelledby="about-title">
+  <div class="container container--wide about__grid">
+    <div class="about__media-wrap" data-reveal="mask">
+      <div class="about__media media">
+        <div class="about__img" data-parallax="0.1">
+          <Picture src={aboutImg} alt="Betonnen wand met een kernboring en strakke zaagsneden" formats={['avif', 'webp']} widths={[480, 720, 960, 1280]} sizes="(max-width: 900px) 92vw, 46vw" loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <div class="about__badge" aria-hidden="true">
+        <span class="about__badge-k">K</span>
+        <span class="about__badge-t">Betonboren<br />Zagen · Frezen<br />Sloopwerk</span>
+      </div>
+    </div>
+
+    <div class="about__content">
+      <p class="eyebrow" data-reveal>Over Kismet</p>
+      <H id="about-title" class="h2" data-reveal style="--reveal-delay:80">Sterk in beton. <span class="accent">Sterk in afspraken.</span></H>
+      <div class="about__text prose" data-reveal style="--reveal-delay:160">
+        <p>
+          Bij Kismet Betonboringen staan vakmanschap, nauwkeurigheid en betrouwbaarheid centraal. Wij verzorgen
+          uiteenlopende werkzaamheden op het gebied van betonboringen, betonzagen, betonfrezen en sloopwerk.
+        </p>
+        <p>
+          Of het nu gaat om een kleine aanpassing of een grotere bouwkundige opdracht: wij denken graag met u mee en
+          kijken samen naar een passende oplossing.
+        </p>
+        <p>Persoonlijk contact en duidelijke communicatie vormen de basis van onze dienstverlening.</p>
+      </div>
+      <ul role="list" class="about__points" data-reveal style="--reveal-delay:240">
+        <li><Icon name="check" size={20} /> Particulieren, aannemers en zakelijke opdrachtgevers</li>
+        <li><Icon name="check" size={20} /> Gevestigd in Amsterdam</li>
+        <li><Icon name="check" size={20} /> Eén aanspreekpunt, korte lijnen</li>
+      </ul>
+      {showCta && (
+        <div data-reveal style="--reveal-delay:300">
+          <a href="/over-ons/" class="btn btn--outline">Meer over Kismet <Icon name="arrow" class="btn__arrow" /></a>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(3rem, 2rem + 5vw, 8rem); align-items: center; }
+  .about__media-wrap { position: relative; }
+  .about__media { aspect-ratio: 4 / 5; border-radius: var(--radius); }
+  .about__img { position: absolute; inset: -8% 0; }
+  .about__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .about__badge {
+    position: absolute; right: -1.5rem; bottom: 2.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--c-yellow); color: var(--c-black);
+    border-radius: var(--radius);
+    box-shadow: 0 30px 60px -25px rgba(0,0,0,0.8);
+  }
+  .about__badge-k { font-size: 3.25rem; font-weight: 800; line-height: 0.8; }
+  .about__badge-t { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.45; padding-left: 1rem; border-left: 2px solid rgba(0,0,0,0.25); }
+  .about__content .h2 { margin-bottom: 1.75rem; }
+  .about__text { margin-bottom: 2rem; }
+  .about__points { display: grid; gap: 0.75rem; margin-bottom: 2.5rem; list-style: none; padding: 0; }
+  .about__points li { display: flex; align-items: center; gap: 0.75rem; font-weight: 650; }
+  .about__points :global(svg) { color: var(--c-yellow); flex: none; }
+  @media (max-width: 900px) {
+    .about__grid { grid-template-columns: 1fr; }
+    .about__media { aspect-ratio: 4 / 3.4; }
+    .about__badge { right: 1rem; bottom: -1.5rem; }
+    .about__content { padding-top: 1.5rem; }
+  }
+</style>

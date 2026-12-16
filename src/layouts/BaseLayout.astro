@@ -1,0 +1,170 @@
+---
+import '@fontsource-variable/manrope/wght.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import { SITE_URL, company, agency } from '../config/site';
+import { services, serviceUrl } from '../data/services';
+
+interface Crumb { label: string; href: string }
+interface Props {
+  title: string;
+  description: string;
+  /** Pad zonder domein, bijv. "/diensten/betonzagen/". Standaard: huidige URL. */
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  transparentHeader?: boolean;
+  breadcrumbs?: Crumb[];
+  /** Extra JSON-LD objecten voor deze pagina */
+  schema?: Record<string, unknown>[];
+  /** Preload voor het LCP-beeld (hero) */
+  preloadImage?: { href: string; srcset?: string; sizes?: string; type?: string };
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = '/og-image.jpg',
+  ogType = 'website',
+  noindex = false,
+  transparentHeader = false,
+  breadcrumbs,
+  schema = [],
+  preloadImage,
+} = Astro.props;
+
+const canonical = new URL(canonicalPath, SITE_URL + '/').href;
+const ogImageUrl = new URL(ogImage, SITE_URL + '/').href;
+const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION;
+const businessId = `${SITE_URL}/#business`;
+
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
+  '@id': businessId,
+  name: company.name,
+  description: company.description,
+  url: SITE_URL + '/',
+  telephone: company.phoneE164,
+  email: company.email,
+  image: `${SITE_URL}/og-image.jpg`,
+  logo: `${SITE_URL}/favicon.svg`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: company.address.street,
+    postalCode: company.address.postalCode,
+    addressLocality: company.address.city,
+    addressRegion: company.region,
+    addressCountry: company.address.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: company.geo.lat, longitude: company.geo.lng },
+  areaServed: [
+    { '@type': 'City', name: 'Amsterdam' },
+    { '@type': 'State', name: 'Noord-Holland' },
+  ],
+  vatID: company.btw,
+  identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: company.kvk },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: company.phoneE164,
+    email: company.email,
+    contactType: 'customer service',
+    availableLanguage: ['nl'],
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Diensten',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.formValue, url: SITE_URL + serviceUrl(s.slug) },
+    })),
+  },
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  url: SITE_URL + '/',
+  name: company.name,
+  inLanguage: 'nl-NL',
+  publisher: { '@id': businessId },
+};
+
+const breadcrumbSchema = breadcrumbs && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: new URL(c.href, SITE_URL + '/').href,
+  })),
+};
+
+const allSchema = [businessSchema, websiteSchema, ...(breadcrumbSchema ? [breadcrumbSchema] : []), ...schema];
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="author" content={company.name} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="designer" content={agency.name} />
+    {gscToken && <meta name="google-site-verification" content={gscToken} />}
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${company.name} – betonboren, betonzagen, betonfrezen en sloopwerk in Amsterdam`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {preloadImage && (
+      <link rel="preload" as="image" href={preloadImage.href} imagesrcset={preloadImage.srcset} imagesizes={preloadImage.sizes} type={preloadImage.type} fetchpriority="high" />
+    )}
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
+
+    {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Naar de inhoud</a>
+    <Header transparent={transparentHeader} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <FloatingWhatsApp />
+    <CookieBanner />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

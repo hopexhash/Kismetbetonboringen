@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+interface Props { title: string; description: string; heading: string; lead: string; path: string; updated: string }
+const { title, description, heading, lead, path, updated } = Astro.props;
+const crumbs = [{ label: 'Home', href: '/' }, { label: heading, href: path }];
+---
+<BaseLayout title={title} description={description} transparentHeader breadcrumbs={crumbs}>
+  <PageHero eyebrow="Juridisch" title={heading} lead={lead} crumbs={crumbs} />
+  <section class="section section--light">
+    <div class="container container--narrow">
+      <p class="legal-updated">Laatst bijgewerkt: {updated}</p>
+      <div class="prose legal"><slot /></div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .legal-updated { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted-light); margin-bottom: 2rem; }
+  .legal :global(h2:first-child) { margin-top: 0; }
+  .legal :global(p), .legal :global(li) { font-size: var(--fs-base) !important; }
+</style>

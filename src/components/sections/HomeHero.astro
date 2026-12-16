@@ -1,0 +1,147 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from '../Icon.astro';
+import WhatsAppIcon from '../WhatsAppIcon.astro';
+import heroImg from '../../assets/images/hero-betonboren.jpg';
+import { whatsappUrl, telUrl, company } from '../../config/site';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__media" aria-hidden="true">
+    <div class="hero__img" data-parallax="0.18">
+      <Picture
+        src={heroImg}
+        alt=""
+        formats={['avif', 'webp']}
+        widths={[640, 960, 1280, 1920, 2560]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+    <div class="hero__overlay"></div>
+    <div class="hero__grid"></div>
+  </div>
+
+  <div class="container container--wide hero__inner">
+    <div class="hero__content">
+      <p class="eyebrow hero__in" style="--d:0">Kismet Betonboringen</p>
+      <h1 id="hero-title" class="hero__title">
+        <span class="hero__line"><span class="hero__in" style="--d:1">Precisie in beton.</span></span>
+        <span class="hero__line"><span class="hero__in accent" style="--d:2">Kracht in uitvoering.</span></span>
+      </h1>
+      <p class="hero__text hero__in" style="--d:3">
+        Voor professioneel betonboren, betonzagen, frezen en sloopwerk bent u bij Kismet Betonboringen aan het juiste
+        adres. Wij leveren nauwkeurig vakwerk voor particulieren, aannemers en zakelijke opdrachtgevers.
+      </p>
+      <div class="hero__ctas hero__in" style="--d:4">
+        <a href="/contact/#offerte" class="btn hero__btn">
+          Vraag vrijblijvend een offerte aan <Icon name="arrow" class="btn__arrow" />
+        </a>
+        <a href={whatsappUrl()} class="btn btn--whatsapp hero__btn" target="_blank" rel="noopener" data-hero-whatsapp>
+          <WhatsAppIcon /> Direct contact via WhatsApp
+        </a>
+      </div>
+      <a href="#diensten" class="link-arrow hero__secondary hero__in" style="--d:5">
+        Bekijk onze diensten <Icon name="arrow" />
+      </a>
+    </div>
+
+    <aside class="hero__card hero__in" style="--d:5" aria-label="Snel contact">
+      <p class="hero__card-label">Direct contact</p>
+      <a href={telUrl} class="hero__card-phone"><Icon name="phone" size={20} /> {company.phoneDisplay}</a>
+      <p class="hero__card-meta"><Icon name="pin" size={16} /> Gevestigd in {company.city}</p>
+    </aside>
+  </div>
+
+  <a href="#diensten" class="hero__scroll" aria-label="Scroll naar de diensten">
+    <span></span>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: max(640px, 100svh);
+    display: flex; align-items: center;
+    padding-block: calc(var(--header-h) + 3rem) 6rem;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--c-black);
+  }
+  .hero__media { position: absolute; inset: 0; z-index: -1; }
+  .hero__img { position: absolute; inset: -6% 0; will-change: transform; transform: scale(1.08); }
+  .hero__img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+  .hero__overlay {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(8,8,9,0.94) 0%, rgba(8,8,9,0.82) 38%, rgba(8,8,9,0.35) 75%, rgba(8,8,9,0.25) 100%),
+      linear-gradient(0deg, rgba(8,8,9,0.95) 0%, rgba(8,8,9,0) 35%);
+  }
+  .hero__grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 120px 120px;
+    mask-image: linear-gradient(90deg, transparent, #000 40%, #000 70%, transparent);
+  }
+
+  .hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 3rem; }
+  .hero__content { max-width: 1060px; }
+  .hero__text { max-width: 60ch; }
+  .hero__title { font-size: var(--fs-display); line-height: 1.0; letter-spacing: -0.035em; margin-bottom: 1.75rem; }
+  .hero__line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+  .hero__line > span { display: inline-block; }
+  .hero__text { font-size: var(--fs-lg); color: rgba(255,255,255,0.8); max-width: 60ch; margin-bottom: 2.25rem; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.75rem; }
+  .hero__btn { min-height: 3.75rem; padding-inline: 1.75rem; font-size: 1rem; }
+  .hero__secondary { color: rgba(255,255,255,0.9); }
+
+  .hero__card {
+    width: 270px; padding: 1.5rem;
+    background: rgba(17,17,19,0.72);
+    border: 1px solid var(--c-line-soft);
+    border-left: 3px solid var(--c-yellow);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-radius: var(--radius);
+  }
+  .hero__card-label { font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted-dark); }
+  .hero__card-phone { display: flex; align-items: center; gap: 0.6rem; margin-block: 0.6rem; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; transition: color 0.2s; }
+  .hero__card-phone :global(svg) { color: var(--c-yellow); }
+  .hero__card-phone:hover { color: var(--c-yellow); }
+  .hero__card-meta { display: flex; align-items: center; gap: 0.45rem; font-size: var(--fs-sm); color: var(--text-muted-dark); }
+
+  .hero__scroll {
+    position: absolute; left: 50%; bottom: 1.75rem; transform: translateX(-50%);
+    width: 26px; height: 42px; border: 1.5px solid rgba(255,255,255,0.35); border-radius: 20px;
+  }
+  .hero__scroll span {
+    position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px;
+    background: var(--c-yellow); border-radius: 2px;
+    animation: scroll-dot 2s var(--ease-in-out) infinite;
+  }
+  @keyframes scroll-dot { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
+
+  /* Intro-animatie (alleen bij laden) */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__in { animation: hero-in 1.1s var(--ease-out) both; animation-delay: calc(0.15s + var(--d) * 0.11s); }
+    .hero__line .hero__in { animation-name: hero-line; }
+    .hero__img :global(img) { animation: hero-img 2.2s var(--ease-out) both; }
+  }
+  @keyframes hero-in { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes hero-line { from { transform: translateY(105%); } }
+  @keyframes hero-img { from { opacity: 0; transform: scale(1.06); } }
+
+  @media (max-width: 1100px) {
+    .hero__inner { grid-template-columns: 1fr; }
+    .hero__card { display: none; }
+  }
+  @media (max-width: 640px) {
+    .hero { align-items: flex-end; padding-bottom: 4.5rem; }
+    .hero__overlay {
+      background: linear-gradient(0deg, rgba(8,8,9,0.97) 0%, rgba(8,8,9,0.85) 55%, rgba(8,8,9,0.55) 100%);
+    }
+    .hero__ctas { flex-direction: column; }
+    .hero__btn { width: 100%; }
+    .hero__scroll { display: none; }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { company, telUrl, whatsappUrl } from '../config/site';
+---
+<BaseLayout title="Bedankt voor uw aanvraag | Kismet Betonboringen" description="Uw offerteaanvraag is ontvangen." noindex>
+  <section class="section status">
+    <div class="container container--narrow status__inner">
+      <div class="status__icon"><Icon name="check" size={40} /></div>
+      <h1 class="h2">Bedankt voor uw aanvraag!</h1>
+      <p class="lead">Wij hebben uw offerteaanvraag ontvangen en nemen zo snel mogelijk contact met u op. Heeft u haast? Bel ons op <a href={telUrl}>{company.phoneDisplay}</a>.</p>
+      <div class="btn-row">
+        <a href="/" class="btn">Terug naar home <Icon name="arrow" class="btn__arrow" /></a>
+        <a href={whatsappUrl()} class="btn btn--whatsapp" target="_blank" rel="noopener"><WhatsAppIcon /> WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .status { min-height: 70vh; display: flex; align-items: center; }
+  .status__inner { display: grid; justify-items: start; gap: 1.5rem; }
+  .status__icon { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--c-yellow); color: var(--c-black); }
+  .status .lead a { color: var(--c-yellow); font-weight: 700; }
+</style>

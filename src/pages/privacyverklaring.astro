@@ -1,0 +1,83 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { company } from '../config/site';
+---
+<LegalPage
+  title="Privacyverklaring | Kismet Betonboringen"
+  description="Lees hoe Kismet Betonboringen omgaat met uw persoonsgegevens, bijvoorbeeld wanneer u een offerte aanvraagt of contact met ons opneemt."
+  heading="Privacyverklaring"
+  lead="Zo gaat Kismet Betonboringen zorgvuldig om met uw persoonsgegevens."
+  path="/privacyverklaring/"
+  updated="16 december 2026"
+>
+  <h2>Wie zijn wij?</h2>
+  <p>
+    {company.name}, gevestigd aan {company.address.street}, {company.address.postalCode} {company.address.city}
+    (KvK {company.kvk}), is verantwoordelijk voor de verwerking van persoonsgegevens zoals beschreven in deze
+    privacyverklaring. U kunt ons bereiken via <a href={`mailto:${company.email}`}>{company.email}</a> of
+    <a href={`tel:${company.phoneE164}`}>{company.phoneDisplay}</a>.
+  </p>
+
+  <h2>Welke gegevens verwerken wij?</h2>
+  <p>Wanneer u het offerteformulier invult of op een andere manier contact met ons opneemt, verwerken wij de gegevens die u zelf aan ons verstrekt:</p>
+  <ul>
+    <li>naam en (optioneel) bedrijfsnaam;</li>
+    <li>telefoonnummer en e-mailadres;</li>
+    <li>locatie van de werkzaamheden;</li>
+    <li>de omschrijving van uw opdracht en eventueel meegestuurde foto’s;</li>
+    <li>overige informatie die u zelf in uw bericht vermeldt.</li>
+  </ul>
+
+  <h2>Waarom verwerken wij deze gegevens?</h2>
+  <p>Wij gebruiken uw gegevens uitsluitend om:</p>
+  <ul>
+    <li>contact met u op te nemen over uw vraag of aanvraag;</li>
+    <li>een offerte op te stellen en de werkzaamheden voor te bereiden en uit te voeren;</li>
+    <li>te voldoen aan wettelijke verplichtingen, zoals de fiscale bewaarplicht wanneer er een opdracht volgt.</li>
+  </ul>
+  <p>
+    De grondslag hiervoor is uw toestemming, het nemen van stappen op uw verzoek voorafgaand aan een overeenkomst, de
+    uitvoering van een overeenkomst of een wettelijke verplichting.
+  </p>
+
+  <h2>Hoe lang bewaren wij uw gegevens?</h2>
+  <p>
+    Wij bewaren uw gegevens niet langer dan nodig is voor de doelen waarvoor ze zijn verzameld. Aanvragen die niet tot een
+    opdracht leiden, verwijderen wij uiterlijk twaalf maanden na het laatste contact. Gegevens die nodig zijn voor de
+    administratie bewaren wij zolang de wet dat voorschrijft (doorgaans zeven jaar).
+  </p>
+
+  <h2>Delen met derden</h2>
+  <p>
+    Wij verkopen uw gegevens niet aan derden. Voor de werking van deze website maken wij gebruik van dienstverleners
+    (verwerkers), zoals de hostingpartij van de website en een dienst voor het versturen van e-mail vanuit het
+    offerteformulier. Deze partijen verwerken uw gegevens uitsluitend in onze opdracht. Neemt u contact op via WhatsApp,
+    dan is daarnaast het privacybeleid van WhatsApp (Meta) van toepassing.
+  </p>
+
+  <h2>Cookies en analytics</h2>
+  <p>
+    Meer informatie over het gebruik van cookies leest u in ons <a href="/cookiebeleid/">cookiebeleid</a>.
+  </p>
+
+  <h2>Beveiliging</h2>
+  <p>
+    Wij nemen passende maatregelen om uw gegevens te beschermen tegen verlies en onrechtmatig gebruik. De website maakt
+    gebruik van een beveiligde verbinding (HTTPS).
+  </p>
+
+  <h2>Uw rechten</h2>
+  <p>
+    U heeft het recht om uw persoonsgegevens in te zien, te corrigeren of te laten verwijderen. Ook kunt u bezwaar maken
+    tegen de verwerking, verzoeken om beperking van de verwerking of uw gegevens laten overdragen. Een eerder gegeven
+    toestemming kunt u altijd intrekken. Stuur uw verzoek naar <a href={`mailto:${company.email}`}>{company.email}</a>.
+    Wij reageren binnen vier weken.
+  </p>
+  <p>
+    Bent u niet tevreden over de manier waarop wij met uw gegevens omgaan? Dan kunt u een klacht indienen bij de
+    Autoriteit Persoonsgegevens via <a href="https://autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">autoriteitpersoonsgegevens.nl</a>.
+  </p>
+
+  <h2>Wijzigingen</h2>
+  <p>Wij kunnen deze privacyverklaring aanpassen. De meest actuele versie vindt u altijd op deze pagina.</p>
+</LegalPage>

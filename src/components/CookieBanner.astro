@@ -1,0 +1,39 @@
+---
+/**
+ * Cookiemelding – wordt alléén getoond als Google Analytics is geconfigureerd (PUBLIC_GA_ID).
+ * Zonder toestemming wordt Analytics niet geladen.
+ */
+const gaId = import.meta.env.PUBLIC_GA_ID;
+---
+{gaId && (
+  <div class="cookie" data-cookie-banner data-ga-id={gaId} hidden role="region" aria-label="Cookiemelding">
+    <div class="cookie__inner">
+      <p>
+        Wij gebruiken analytische cookies om onze website te verbeteren. Deze worden alleen geplaatst met uw toestemming.
+        Lees meer in ons <a href="/cookiebeleid/">cookiebeleid</a>.
+      </p>
+      <div class="cookie__actions">
+        <button type="button" class="btn btn--outline btn--sm" data-cookie-choice="denied">Weigeren</button>
+        <button type="button" class="btn btn--sm" data-cookie-choice="granted">Accepteren</button>
+      </div>
+    </div>
+  </div>
+)}
+
+<style>
+  .cookie {
+    position: fixed; z-index: 95; left: 1rem; bottom: 1rem;
+    width: min(440px, calc(100% - 2rem));
+    background: var(--c-charcoal); border: 1px solid var(--c-line); border-top: 2px solid var(--c-yellow);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 50px -20px rgba(0,0,0,0.8);
+    font-size: var(--fs-sm);
+    animation: cookie-in 0.6s var(--ease-out);
+  }
+  .cookie[hidden] { display: none; }
+  .cookie__inner { padding: 1.25rem; display: grid; gap: 1rem; }
+  .cookie p { color: var(--text-muted-dark); line-height: 1.55; }
+  .cookie a { color: var(--c-yellow); text-decoration: underline; text-underline-offset: 2px; }
+  .cookie__actions { display: flex; gap: 0.6rem; justify-content: flex-end; }
+  @keyframes cookie-in { from { opacity: 0; transform: translateY(16px); } }
+</style>
