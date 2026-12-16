@@ -7,12 +7,12 @@ import heroImg from '../assets/images/project-02.jpg';
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Projecten', href: '/projecten/' }];
 ---
 <BaseLayout
-  title="Projecten | Betonboren, zagen, frezen & sloopwerk | Kismet Betonboringen"
+  title="Projecten | Betonboringen & zaagwerk Amsterdam | Kismet"
   description="Bekijk het werk van Kismet Betonboringen: betonboringen, betonzagen, betonfrezen en sloopwerk in Amsterdam en omgeving."
   transparentHeader
   breadcrumbs={crumbs}
 >
   <PageHero eyebrow="Projecten" title="Bekijk ons werk." lead="Een overzicht van de werkzaamheden die wij uitvoeren. Filter op categorie om gericht te bekijken." image={heroImg} crumbs={crumbs} />
-  <ProjectsGallery showLink={false} />
+  <ProjectsGallery showLink={false} eyebrow="Realisaties" title="Een greep uit ons werk." />
   <CtaBand title="Een vergelijkbaar project?" text="Vertel ons over uw situatie. Wij denken graag mee en maken een passende offerte." />
 </BaseLayout>

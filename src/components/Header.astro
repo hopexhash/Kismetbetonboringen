@@ -153,6 +153,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   }
   .nav__item--has-sub:hover .subnav, .nav__item--has-sub:focus-within .subnav {
     opacity: 1; visibility: visible; transform: translate(-50%, 0);
+    /* zichtbaarheid direct, zodat Tab meteen de submenu-links bereikt */
+    transition: opacity 0.3s var(--ease-out), transform 0.35s var(--ease-out), visibility 0s;
   }
   .subnav__list {
     width: 380px; padding: 0.6rem; list-style: none;

@@ -3,8 +3,8 @@ import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { projects, projectCategories } from '../../data/projects';
 
-interface Props { limit?: number; showFilters?: boolean; showLink?: boolean; headingLevel?: 'h1' | 'h2' }
-const { limit, showFilters = true, showLink = true, headingLevel: H = 'h2' } = Astro.props;
+interface Props { limit?: number; showFilters?: boolean; showLink?: boolean; headingLevel?: 'h1' | 'h2'; title?: string; eyebrow?: string }
+const { limit, showFilters = true, showLink = true, headingLevel: H = 'h2', title = 'Bekijk ons werk.', eyebrow = 'Projecten & realisaties' } = Astro.props;
 const items = limit ? projects.slice(0, limit) : projects;
 const hasIllustrative = items.some((p) => p.illustrative);
 ---
@@ -12,8 +12,8 @@ const hasIllustrative = items.some((p) => p.illustrative);
   <div class="container container--wide">
     <div class="section-head section-head--split">
       <div>
-        <p class="eyebrow" data-reveal>Projecten &amp; realisaties</p>
-        <H id="projects-title" class="h2" data-reveal style="--reveal-delay:80">Bekijk ons werk.</H>
+        <p class="eyebrow" data-reveal>{eyebrow}</p>
+        <H id="projects-title" class="h2" data-reveal style="--reveal-delay:80">{title}</H>
       </div>
       <div class="gallery__intro" data-reveal style="--reveal-delay:160">
         <p class="lead">Een greep uit de werkzaamheden die wij uitvoeren: van boringen en zaagwerk tot freeswerk en gecontroleerd sloopwerk.</p>

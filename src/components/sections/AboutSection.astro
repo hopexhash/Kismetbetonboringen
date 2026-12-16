@@ -3,18 +3,18 @@ import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
 import aboutImg from '../../assets/images/over-kismet.jpg';
 
-interface Props { showCta?: boolean; headingLevel?: 'h1' | 'h2' }
-const { showCta = true, headingLevel: H = 'h2' } = Astro.props;
+interface Props { showCta?: boolean; headingLevel?: 'h1' | 'h2'; altTitle?: boolean }
+const { showCta = true, headingLevel: H = 'h2', altTitle = false } = Astro.props;
 ---
 <section class="section section--ink about" aria-labelledby="about-title">
   <div class="container container--wide about__grid">
-    <div class="about__media-wrap" data-reveal="mask">
-      <div class="about__media media">
+    <div class="about__media-wrap">
+      <div class="about__media media" data-reveal="mask">
         <div class="about__img" data-parallax="0.1">
           <Picture src={aboutImg} alt="Betonnen wand met een kernboring en strakke zaagsneden" formats={['avif', 'webp']} widths={[480, 720, 960, 1280]} sizes="(max-width: 900px) 92vw, 46vw" loading="lazy" decoding="async" />
         </div>
       </div>
-      <div class="about__badge" aria-hidden="true">
+      <div class="about__badge" aria-hidden="true" data-reveal="scale" style="--reveal-delay:500">
         <span class="about__badge-k">K</span>
         <span class="about__badge-t">Betonboren<br />Zagen · Frezen<br />Sloopwerk</span>
       </div>
@@ -22,7 +22,7 @@ const { showCta = true, headingLevel: H = 'h2' } = Astro.props;
 
     <div class="about__content">
       <p class="eyebrow" data-reveal>Over Kismet</p>
-      <H id="about-title" class="h2" data-reveal style="--reveal-delay:80">Sterk in beton. <span class="accent">Sterk in afspraken.</span></H>
+      <H id="about-title" class="h2" data-reveal style="--reveal-delay:80">{altTitle ? <>Vakmanschap met <span class="accent">persoonlijk contact.</span></> : <>Sterk in beton. <span class="accent">Sterk in afspraken.</span></>}</H>
       <div class="about__text prose" data-reveal style="--reveal-delay:160">
         <p>
           Bij Kismet Betonboringen staan vakmanschap, nauwkeurigheid en betrouwbaarheid centraal. Wij verzorgen

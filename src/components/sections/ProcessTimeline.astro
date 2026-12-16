@@ -1,7 +1,7 @@
 ---
 import Icon from '../Icon.astro';
-interface Props { headingLevel?: 'h1' | 'h2'; light?: boolean; showCta?: boolean }
-const { headingLevel: H = 'h2', light = true, showCta = true } = Astro.props;
+interface Props { headingLevel?: 'h1' | 'h2'; light?: boolean; showCta?: boolean; title?: string; eyebrow?: string }
+const { headingLevel: H = 'h2', light = true, showCta = true, title = 'Van eerste contact tot uitvoering.', eyebrow = 'Werkwijze' } = Astro.props;
 const steps = [
   { n: '01', title: 'Contact', text: 'Vertel ons wat uw werkzaamheden zijn en waar u hulp bij nodig heeft.' },
   { n: '02', title: 'Inventarisatie', text: 'We bespreken uw wensen en bekijken welke werkzaamheden nodig zijn.' },
@@ -13,8 +13,8 @@ const steps = [
   <div class="container container--wide">
     <div class="section-head section-head--split">
       <div>
-        <p class="eyebrow" data-reveal>Werkwijze</p>
-        <H id="process-title" class="h2" data-reveal style="--reveal-delay:80">Van eerste contact tot uitvoering.</H>
+        <p class="eyebrow" data-reveal>{eyebrow}</p>
+        <H id="process-title" class="h2" data-reveal style="--reveal-delay:80">{title}</H>
       </div>
       <p class="lead" data-reveal style="--reveal-delay:160">
         Een heldere aanpak in vier stappen. Zo weet u vooraf waar u aan toe bent en verloopt de uitvoering zonder verrassingen.
