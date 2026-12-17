@@ -2,29 +2,34 @@
 import Icon from '../Icon.astro';
 import { werkspot, reviews, ratingLabel } from '../../data/reviews';
 const score = ratingLabel.split('/')[0];
+interface Props { soft?: boolean }
+const { soft = true } = Astro.props;
 ---
-<section class="section section--soft reviews" id="reviews" aria-labelledby="reviews-title">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">Reviews</p>
-      <h2 id="reviews-title" class="h2">Wat klanten zeggen</h2>
-      <p class="lead">Klanten beoordelen Kismet op Werkspot. Een greep uit de reviews.</p>
+<section class={`section reviews ${soft ? 'section--soft' : ''}`} id="reviews" aria-labelledby="reviews-title">
+  <div class="container reviews__grid">
+    <div class="reviews__side">
+      <p class="eyebrow" data-reveal>Reviews</p>
+      <h2 id="reviews-title" class="h2" data-reveal style="--d:1">Wat klanten zeggen</h2>
+      <div class="reviews__score" data-reveal style="--d:2">
+        <p class="reviews__num">
+          <span data-count={score.replace(',', '.')} data-decimals="1">{score}</span><span class="reviews__of">/5</span>
+        </p>
+        <span class="reviews__stars" aria-hidden="true">★★★★★</span>
+        <p class="reviews__meta">
+          Gemiddelde beoordeling uit <strong><span data-count={werkspot.reviewCount}>{werkspot.reviewCount}</span> reviews</strong> op Werkspot
+        </p>
+      </div>
+      <a href={werkspot.reviewsUrl} class="btn btn--outline reviews__more" target="_blank" rel="noopener" data-reveal style="--d:3">
+        Lees alle reviews op Werkspot <Icon name="arrow-up-right" />
+      </a>
     </div>
 
-    <a href={werkspot.reviewsUrl} class="reviews__score card" target="_blank" rel="noopener">
-      <span class="reviews__num">{score}<small>/5</small></span>
-      <span>
-        <span class="stars" aria-hidden="true">★★★★★</span>
-        <span class="reviews__meta">{werkspot.reviewCount} reviews op Werkspot</span>
-      </span>
-    </a>
-
     {reviews.length > 0 && (
-      <ul role="list" class="reviews__grid">
-        {reviews.map((r) => (
-          <li class="review card">
-            <span class="stars" aria-label={`${r.rating ?? 5} van 5 sterren`}>{'★'.repeat(r.rating ?? 5)}</span>
-            <blockquote class="review__text"><p>{r.text}</p></blockquote>
+      <ul role="list" class="reviews__list">
+        {reviews.map((r, i) => (
+          <li class="review" data-reveal style={`--d:${i}`}>
+            <span class="review__stars" aria-label={`${r.rating ?? 5} van 5 sterren`}>{'★'.repeat(r.rating ?? 5)}</span>
+            <blockquote class="review__text"><p>“{r.text}”</p></blockquote>
             <footer class="review__foot">
               <p class="review__author">{r.name}{r.place && ` uit ${r.place}`}</p>
               {(r.job || r.date) && <p class="review__job">{r.job}{r.job && r.date && ' · '}{r.date && <span class="nowrap">{r.date}</span>}</p>}
@@ -33,24 +38,34 @@ const score = ratingLabel.split('/')[0];
         ))}
       </ul>
     )}
-
-    <p class="reviews__more"><a href={werkspot.reviewsUrl} class="link-arrow" target="_blank" rel="noopener">Lees alle reviews op Werkspot <Icon name="arrow" /></a></p>
   </div>
 </section>
 
 <style>
-  .reviews__score { display: inline-flex; align-items: center; gap: 1rem; padding: 1rem 1.4rem; margin-bottom: 1.5rem; }
-  .reviews__score:hover { border-color: var(--c-yellow); }
-  .reviews__num { font-size: 2.4rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
-  .reviews__num small { font-size: 0.45em; color: var(--c-muted); }
-  .reviews__meta { display: block; font-size: 0.88rem; color: var(--c-muted); }
-  .reviews__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-  .review { display: flex; flex-direction: column; gap: 0.85rem; padding: 1.5rem; }
-  .review__text { margin: 0; font-size: 1rem; }
-  .review__foot { margin-top: auto; padding-top: 0.9rem; border-top: 1px solid var(--c-line); }
-  .review__author { font-weight: 750; font-size: 0.93rem; }
-  .review__job { color: var(--c-muted); font-size: 0.85rem; }
+  .reviews__grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 1rem + 5vw, 6rem); align-items: start; }
+  .reviews__score { margin: 2rem 0 2rem; }
+  .reviews__num { font-size: clamp(4.5rem, 3rem + 6vw, 7.5rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+  .reviews__of { font-size: 0.35em; color: var(--c-muted); letter-spacing: 0; margin-left: 0.2em; }
+  .reviews__stars { display: block; margin: 1rem 0 0.6rem; color: var(--c-star); font-size: 1.5rem; letter-spacing: 0.15em; }
+  .reviews__meta { color: var(--c-muted); }
+  .reviews__meta strong { color: var(--c-ink); }
+  .reviews__list { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  .review {
+    display: flex; flex-direction: column; gap: 0.9rem;
+    padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    background: var(--c-bg);
+    border: 1px solid var(--c-line);
+    border-left: 3px solid var(--c-yellow);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.3s, transform 0.4s var(--ease-out);
+  }
+  .review:hover { border-color: var(--c-line-strong); border-left-color: var(--c-yellow); }
+  .review__stars { color: var(--c-star); letter-spacing: 0.1em; }
+  .review__text { margin: 0; font-size: 1.05rem; line-height: 1.65; }
+  .review__foot { padding-top: 0.9rem; border-top: 1px solid var(--c-line); }
+  .review__author { font-weight: 600; font-size: 0.92rem; }
+  .review__job { color: var(--c-muted); font-size: 0.84rem; }
   .nowrap { white-space: nowrap; }
-  .reviews__more { margin-top: 1.5rem; }
-  @media (max-width: 960px) { .reviews__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .reviews__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .reviews__more { width: 100%; } }
 </style>

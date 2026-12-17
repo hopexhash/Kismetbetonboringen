@@ -7,6 +7,7 @@ import CtaBand from '../components/sections/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import { services, serviceUrl } from '../data/services';
 import { company } from '../config/site';
+import { photo } from '../lib/photos';
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Over ons', href: '/over-ons/' }];
 const audiences = [
   { icon: 'building', title: 'Aannemers & bouwbedrijven', text: 'Een betrouwbare partner voor boor-, zaag-, frees- en sloopwerk binnen uw project, met duidelijke afspraken over planning en uitvoering.' },
@@ -19,10 +20,11 @@ const audiences = [
   title="Over Kismet Betonboringen | Betonboorbedrijf in Amsterdam"
   description="Maak kennis met Kismet Betonboringen: een betonboorbedrijf uit Amsterdam waar vakmanschap, nauwkeurigheid en persoonlijk contact centraal staan."
   breadcrumbs={crumbs}
+  overlayHeader={Boolean(photo('over-ons'))}
 >
-  <PageHero eyebrow="Over ons" title="Over Kismet Betonboringen" lead="Kismet Betonboringen is uw specialist in betonboringen, betonzagen, betonfrezen en sloopwerk in Amsterdam en omgeving." crumbs={crumbs} />
+  <PageHero eyebrow="Over ons" title="Over Kismet Betonboringen" lead="Kismet Betonboringen is uw specialist in betonboringen, betonzagen, betonfrezen en sloopwerk in Amsterdam en omgeving." crumbs={crumbs} image={photo('over-ons')} imageAlt="Twee vakmensen stellen samen een kernboormachine af op een betonnen wand" />
 
-  <AboutSection showCta={false} altTitle />
+  <AboutSection showCta={false} altTitle showPhoto={false} />
 
   <section class="section" aria-labelledby="audience-title">
     <div class="container">
@@ -45,7 +47,7 @@ const audiences = [
     </div>
   </section>
 
-  <WhyUs soft />
+  <WhyUs soft showPhoto={false} />
 
   <section class="section section--soft" aria-labelledby="facts-title">
     <div class="container facts">
@@ -75,7 +77,7 @@ const audiences = [
   .facts { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 2rem 4rem; }
   .facts__list { display: grid; border-top: 1px solid var(--c-line-strong); }
   .facts__list div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--c-line-strong); }
-  .facts__list dt { font-weight: 750; }
+  .facts__list dt { font-weight: 600; }
   .facts__list dd { color: var(--c-muted); overflow-wrap: anywhere; }
   .facts__list a { color: var(--c-ink); text-decoration: underline; text-decoration-color: var(--c-yellow); }
   @media (max-width: 1000px) { .aud { grid-template-columns: 1fr 1fr; } }

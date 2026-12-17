@@ -1,11 +1,9 @@
 ---
-import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
-import ContactSection from '../../components/sections/ContactSection.astro';
 import FaqSection from '../../components/sections/FaqSection.astro';
 import CtaBand from '../../components/sections/CtaBand.astro';
 import { services, getService, serviceUrl, type Service } from '../../data/services';
@@ -20,7 +18,7 @@ interface Props { service: Service }
 const { service: s } = Astro.props;
 const related = s.related.map((slug) => getService(slug)!).filter(Boolean);
 const others = services.filter((o) => o.slug !== s.slug);
-const waMessage = `Hallo Kismet Betonboringen, ik wil graag meer informatie over ${s.formValue.toLowerCase()}.`;
+const waMessage = `Hallo Kismet, ik wil graag een vrijblijvende offerte aanvragen voor ${s.formValue.toLowerCase()}.`;
 const offerteHref = quoteUrl(s.formValue);
 const url = serviceUrl(s.slug);
 
@@ -44,10 +42,10 @@ const crumbs = [
   { label: s.formValue, href: url },
 ];
 ---
-<BaseLayout title={s.seoTitle} description={s.metaDescription} canonicalPath={url} breadcrumbs={crumbs} schema={[serviceSchema, faqSchema(s.faq)]}>
-  <PageHero eyebrow={s.name} title={s.heroTitle} lead={s.heroLead} crumbs={crumbs}>
+<BaseLayout title={s.seoTitle} description={s.metaDescription} canonicalPath={url} breadcrumbs={crumbs} schema={[serviceSchema, faqSchema(s.faq)]} overlayHeader={Boolean(s.image)}>
+  <PageHero eyebrow={s.name} title={s.heroTitle} lead={s.heroLead} crumbs={crumbs} image={s.image} imageAlt={s.imageAlt}>
     <div class="btn-row">
-      <a href={offerteHref} class="btn" target="_blank" rel="noopener">Offerte aanvragen <Icon name="arrow" /></a>
+      <a href={offerteHref} class="btn" target="_blank" rel="noopener">Vraag vrijblijvend een offerte aan <Icon name="arrow" class="btn__arrow" /></a>
       <a href={whatsappUrl(waMessage)} class="btn btn--whatsapp" target="_blank" rel="noopener" data-hero-whatsapp><WhatsAppIcon /> Direct contact via WhatsApp</a>
     </div>
   </PageHero>
@@ -56,20 +54,14 @@ const crumbs = [
   <section class="section" aria-labelledby="intro-title">
     <div class="container sd-intro">
       <div>
-        <p class="eyebrow">{s.formValue}</p>
-        <h2 id="intro-title" class="h2 sd-intro__title">{s.formValue} door Kismet Betonboringen</h2>
-        <div class="prose">
+        <p class="eyebrow" data-reveal>{s.formValue}</p>
+        <h2 id="intro-title" class="h2 sd-intro__title" data-reveal style="--d:1">{s.formValue} door Kismet Betonboringen</h2>
+        <div class="prose" data-reveal style="--d:2">
           {s.intro.map((p) => <p>{p}</p>)}
         </div>
       </div>
-      <aside class="sd-aside card" aria-label="Direct contact">
-        {s.image ? (
-          <div class="sd-aside__media media">
-            <Picture src={s.image} alt={s.imageAlt} formats={['avif', 'webp']} widths={[400, 640, 900]} sizes="(max-width: 900px) 92vw, 380px" loading="eager" decoding="async" />
-          </div>
-        ) : (
-          <span class="icon-box sd-aside__icon"><Icon name={s.icon} size={26} /></span>
-        )}
+      <aside class="sd-aside card" aria-label="Direct contact" data-reveal style="--d:2">
+        <span class="icon-box sd-aside__icon"><Icon name={s.icon} size={26} /></span>
         <div class="sd-aside__body">
           <h3 class="h4">Advies over {s.formValue.toLowerCase()}?</h3>
           <p>Bespreek uw situatie direct met ons. Stuur gerust een foto mee via WhatsApp.</p>
@@ -86,12 +78,12 @@ const crumbs = [
   <section class="section section--soft" aria-labelledby="apps-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Toepassingen</p>
-        <h2 id="apps-title" class="h2">{s.applicationsTitle}</h2>
+        <p class="eyebrow" data-reveal>Toepassingen</p>
+        <h2 id="apps-title" class="h2" data-reveal style="--d:1">{s.applicationsTitle}</h2>
       </div>
       <ul role="list" class="sd-apps">
-        {s.applications.map((a) => (
-          <li class="card"><span class="sd-apps__check"><Icon name="check" size={16} /></span>{a}</li>
+        {s.applications.map((a, i) => (
+          <li class="card" data-reveal style={`--d:${i % 3}`}><span class="sd-apps__check"><Icon name="check" size={16} /></span>{a}</li>
         ))}
       </ul>
     </div>
@@ -102,16 +94,16 @@ const crumbs = [
     <div class="container">
       <div class="sd-approach">
         <div>
-          <p class="eyebrow">Onze aanpak</p>
-          <h2 id="approach-title" class="h2">{s.approachTitle}</h2>
+          <p class="eyebrow" data-reveal>Onze aanpak</p>
+          <h2 id="approach-title" class="h2" data-reveal style="--d:1">{s.approachTitle}</h2>
         </div>
-        <div class="prose">
+        <div class="prose" data-reveal style="--d:2">
           {s.approach.map((p) => <p>{p}</p>)}
         </div>
       </div>
       <ul role="list" class="sd-benefits">
         {s.benefits.map((b, i) => (
-          <li class="sd-benefit card">
+          <li class="sd-benefit card" data-reveal style={`--d:${i}`}>
             <span class="num">0{i + 1}</span>
             <h3 class="sd-benefit__title">{b.title}</h3>
             <p>{b.text}</p>
@@ -127,26 +119,26 @@ const crumbs = [
   <section class="section" aria-labelledby="related-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Gerelateerde diensten</p>
-        <h2 id="related-title" class="h2">Vaak gecombineerd met</h2>
-        <p class="lead">
+        <p class="eyebrow" data-reveal>Gerelateerde diensten</p>
+        <h2 id="related-title" class="h2" data-reveal style="--d:1">Vaak gecombineerd met</h2>
+        <p class="lead" data-reveal style="--d:2">
           Veel projecten vragen om meerdere werkzaamheden. Ook voor {others.map((o) => o.formValue.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' en $1')} kunt u bij ons terecht.
         </p>
       </div>
       <ul role="list" class="sd-related">
-        {related.map((r) => <li><ServiceCard service={r} /></li>)}
+        {related.map((r, i) => <li><ServiceCard service={r} index={i} /></li>)}
       </ul>
     </div>
   </section>
 
   <CtaBand title={`${s.formValue} in Amsterdam en omgeving?`} waMessage={waMessage} offerteHref={offerteHref} />
-  <ContactSection service={s.formValue} />
+  <div class="sd-end" aria-hidden="true"></div>
 </BaseLayout>
 
 <style>
   .sd-intro { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr); gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: start; }
   .sd-intro__title { margin-bottom: 1.25rem; }
-  .sd-aside { position: sticky; top: calc(var(--header-h) + 1.25rem); overflow: hidden; box-shadow: var(--shadow); }
+  .sd-aside { position: sticky; top: calc(var(--header-h) + 1.25rem); overflow: hidden; border-top: 3px solid var(--c-yellow); }
   .sd-aside__media { aspect-ratio: 4 / 3; }
   .sd-aside__icon { margin: 1.5rem 1.5rem 0; width: 56px; height: 56px; }
   .sd-aside__body { padding: 1.5rem; }
@@ -154,15 +146,16 @@ const crumbs = [
   .sd-aside__btns { display: grid; gap: 0.6rem; }
 
   .sd-apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
-  .sd-apps li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 1.1rem 1.25rem; font-weight: 650; }
-  .sd-apps__check { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--c-yellow); color: var(--c-ink); }
+  .sd-apps li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 1.1rem 1.25rem; font-weight: 500; }
+  .sd-apps__check { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: var(--radius-sm); background: var(--c-yellow); color: var(--c-on-yellow); }
 
   .sd-approach { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1.5rem clamp(2rem, 1rem + 4vw, 4.5rem); margin-bottom: 2.5rem; }
   .sd-benefits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
   .sd-benefit { padding: 1.4rem; }
   .sd-benefit__title { font-size: 1.05rem; margin: 0.5rem 0 0.3rem; }
   .sd-benefit p { color: var(--c-muted); font-size: 0.95rem; }
-  .sd-related { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; max-width: 760px; }
+  .sd-related { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 820px; }
+  .sd-end { height: var(--section-y); }
 
   @media (max-width: 960px) {
     .sd-intro, .sd-approach { grid-template-columns: 1fr; }

@@ -51,7 +51,7 @@ const checklist = [
   </section>
 
   <section class="section section--tight" aria-labelledby="safety-title">
-    <div class="container safety">
+    <div class="container"><div class="safety">
       <div class="icon-box safety__icon"><Icon name="shield" size={34} /></div>
       <div>
         <h2 id="safety-title" class="h3">Constructie en veiligheid</h2>
@@ -61,7 +61,7 @@ const checklist = [
           aanpak.
         </p>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <FaqSection items={faq} light title="Vragen over de aanvraag" eyebrow="FAQ" />
@@ -73,11 +73,11 @@ const checklist = [
   .prep .h2 { margin-bottom: 1rem; }
   .prep .lead { margin-bottom: 1.5rem; }
   .prep__list { display: grid; gap: 0.6rem; }
-  .prep__list li { display: flex; gap: 1rem; align-items: baseline; padding: 1rem 1.25rem; background: #fff; border: 1px solid var(--c-line); border-radius: var(--radius); font-weight: 600; }
-  .safety { display: flex; gap: 1.25rem; align-items: flex-start; padding: clamp(1.5rem, 1rem + 2vw, 2.25rem); background: var(--c-yellow-soft); border: 1px solid #f3e2ad; border-radius: var(--radius-lg); }
-  .safety__icon { width: 60px; height: 60px; background: #fff; }
+  .prep__list li { display: flex; gap: 1rem; align-items: baseline; padding: 1rem 1.25rem; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius); font-weight: 600; }
+  .safety { display: flex; gap: 1.25rem; align-items: flex-start; padding: clamp(1.5rem, 1rem + 2vw, 2.25rem); background: var(--c-yellow-soft); border: 1px solid rgba(245, 179, 1, 0.25); border-left: 3px solid var(--c-yellow); border-radius: var(--radius); }
+  .safety__icon { width: 60px; height: 60px; background: var(--c-bg); }
   .safety .h3 { margin-bottom: 0.5rem; }
-  .safety p { color: #4d4a40; max-width: 75ch; }
+  .safety p { color: var(--c-muted); max-width: 75ch; }
   @media (max-width: 860px) { .prep { grid-template-columns: 1fr; } }
   @media (max-width: 520px) { .safety { flex-direction: column; } }
 </style>

@@ -1,25 +1,32 @@
 ---
 import ServiceCard from '../ServiceCard.astro';
+import Icon from '../Icon.astro';
 import { services } from '../../data/services';
 ---
 <section class="section" id="diensten" aria-labelledby="diensten-title">
   <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">Diensten</p>
-      <h2 id="diensten-title" class="h2">Boren, zagen, frezen en slopen</h2>
-      <p class="lead">
-        Van één boring voor een afvoer tot een opening in een betonvloer: u vertelt wat er moet gebeuren, wij voeren het
-        vakkundig uit.
-      </p>
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow" data-reveal>Onze diensten</p>
+        <h2 id="diensten-title" class="h2" data-reveal style="--d:1">Boren, zagen, frezen<br /> en slopen in beton</h2>
+      </div>
+      <div>
+        <p class="lead" data-reveal style="--d:2">
+          Van één boring voor een afvoer tot een opening in een betonnen wand: u vertelt wat er moet gebeuren, wij voeren
+          het vakkundig en netjes uit.
+        </p>
+        <a href="/diensten/" class="link-arrow services__all" data-reveal style="--d:3">Alle diensten <Icon name="arrow" /></a>
+      </div>
     </div>
     <ul role="list" class="services-grid">
-      {services.map((s) => <li><ServiceCard service={s} /></li>)}
+      {services.map((s, i) => <li><ServiceCard service={s} index={i} /></li>)}
     </ul>
   </div>
 </section>
 
 <style>
-  .services-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+  .services__all { margin-top: 0.75rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
   @media (max-width: 1100px) { .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 620px) { .services-grid { grid-template-columns: 1fr; } }
 </style>

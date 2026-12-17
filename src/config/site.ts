@@ -22,21 +22,17 @@ export const company = {
   },
   kvk: '78317908',
   btw: 'NL003318472B28',
-  // Geografische coördinaten (bij benadering) van het vestigingsadres – voor LocalBusiness-schema
-  geo: { lat: 52.3794, lng: 4.8478 },
 } as const;
 
-export const WHATSAPP_MESSAGE =
-  'Hallo Kismet Betonboringen, ik wil graag meer informatie ontvangen over jullie werkzaamheden.';
+export const WHATSAPP_MESSAGE = 'Hallo Kismet, ik wil graag een vrijblijvende offerte aanvragen.';
 
 /** Vooringevuld bericht voor offerteaanvragen via WhatsApp */
-export const WHATSAPP_QUOTE_MESSAGE =
-  'Hallo Kismet Betonboringen, ik wil graag een offerte aanvragen. Het gaat om de volgende werkzaamheden: ';
+export const WHATSAPP_QUOTE_MESSAGE = WHATSAPP_MESSAGE;
 
 export function quoteUrl(service?: string) {
   return whatsappUrl(
     service
-      ? `Hallo Kismet Betonboringen, ik wil graag een offerte aanvragen voor ${service.toLowerCase()}. Het gaat om: `
+      ? `Hallo Kismet, ik wil graag een vrijblijvende offerte aanvragen voor ${service.toLowerCase()}.`
       : WHATSAPP_QUOTE_MESSAGE,
   );
 }
@@ -47,6 +43,11 @@ export function whatsappUrl(message: string = WHATSAPP_MESSAGE) {
 
 export const telUrl = `tel:${company.phoneE164}`;
 export const mailUrl = `mailto:${company.email}`;
+
+const fullAddress = `${company.address.street}, ${company.address.postalCode} ${company.address.city}`;
+/** Google Maps zonder API-sleutel: zoeken op het adres (geen zelfbedachte coördinaten) */
+export const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(fullAddress)}&output=embed&hl=nl`;
+export const mapsRouteUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(fullAddress)}`;
 
 export const mainNav = [
   { label: 'Home', href: '/' },

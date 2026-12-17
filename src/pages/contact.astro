@@ -2,26 +2,20 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
+import MapSection from '../components/sections/MapSection.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
-import Icon from '../components/Icon.astro';
 import { homeFaq } from '../data/faq';
-import { company } from '../config/site';
+import { faqSchema } from '../lib/schema';
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Contact', href: '/contact/' }];
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${company.name}, ${company.address.street}, ${company.address.postalCode} ${company.address.city}`)}`;
 ---
 <BaseLayout
   title="Contact & offerte | Kismet Betonboringen Amsterdam"
   description="Neem contact op met Kismet Betonboringen in Amsterdam. Bel 06 41569123, stuur een WhatsApp-bericht of vraag vrijblijvend een offerte aan voor betonboren, zagen, frezen of sloopwerk."
   breadcrumbs={crumbs}
+  schema={[faqSchema(homeFaq)]}
 >
   <PageHero eyebrow="Contact" title="Contact met Kismet Betonboringen" lead="Stuur een WhatsApp-bericht of bel ons direct. Wij reageren zo snel mogelijk." crumbs={crumbs} />
   <ContactSection />
-
-  <div class="container maps"><a href={mapsUrl} class="link-arrow" target="_blank" rel="noopener">Bekijk ons adres op Google Maps <Icon name="arrow-up-right" /></a></div>
-
+  <MapSection />
   <FaqSection items={homeFaq} light />
 </BaseLayout>
-
-<style>
-  .maps { margin-top: -2rem; padding-bottom: 2rem; }
-</style>

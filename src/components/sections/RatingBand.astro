@@ -29,16 +29,16 @@ const score = ratingLabel.split('/')[0];
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 1rem + 3vw, 3.5rem); align-items: center;
     padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
     background: var(--c-yellow-soft);
-    border: 1px solid #f3e2ad;
+    border: 1px solid rgba(245, 179, 1, 0.25);
     border-radius: var(--radius-lg);
   }
   .rband__stars { font-size: 1.5rem; display: block; margin-bottom: 0.5rem; }
   .rband .h2 { margin-bottom: 0.6rem; }
   .rband .lead { margin-bottom: 1.5rem; color: #4d4a40; }
   .rband__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
-  .rband__stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 1.25rem 1.4rem; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+  .rband__stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 1.25rem 1.4rem; background: var(--c-surface); border-radius: var(--radius); border: 1px solid var(--c-line); }
   .rband__stat--wide { grid-column: 1 / -1; }
-  .rband__stat dd { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+  .rband__stat dd { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
   .rband__stat dt { color: var(--c-muted); font-size: 0.9rem; }
   @media (max-width: 860px) { .rband { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 380px) { .rband__stats { grid-template-columns: 1fr; } .rband .btn { width: 100%; } }

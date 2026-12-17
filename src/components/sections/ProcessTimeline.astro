@@ -38,10 +38,10 @@ const steps = [
 
 <style>
   .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-  .step { display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem; background: #fff; border: 1px solid var(--c-line); border-radius: var(--radius); }
+  .step { display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius); }
   .step__num {
     display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%;
-    background: var(--c-yellow); color: var(--c-ink); font-weight: 800; font-size: 1.15rem;
+    background: var(--c-yellow); color: var(--c-ink); font-weight: 600; font-size: 1.15rem;
   }
   .step__title { font-size: 1.1rem; margin-bottom: 0.3rem; }
   .step__text { color: var(--c-muted); font-size: 0.95rem; }

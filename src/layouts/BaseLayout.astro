@@ -1,11 +1,14 @@
 ---
-import '@fontsource-variable/manrope/wght.css';
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-500.css';
+import '@fontsource/poppins/latin-600.css';
+import '@fontsource/poppins/latin-700.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import CookieBanner from '../components/CookieBanner.astro';
-import { SITE_URL, company, agency } from '../config/site';
+import { SITE_URL, company, agency, mapsRouteUrl } from '../config/site';
 import { services, serviceUrl } from '../data/services';
 
 interface Crumb { label: string; href: string }
@@ -22,6 +25,8 @@ interface Props {
   schema?: Record<string, unknown>[];
   /** Preload voor het LCP-beeld (hero) */
   preloadImage?: { href: string; srcset?: string; sizes?: string; type?: string };
+  /** Transparante header over een beeldvullende hero */
+  overlayHeader?: boolean;
 }
 
 const {
@@ -34,6 +39,7 @@ const {
   breadcrumbs,
   schema = [],
   preloadImage,
+  overlayHeader = false,
 } = Astro.props;
 
 const canonical = new URL(canonicalPath, SITE_URL + '/').href;
@@ -51,6 +57,7 @@ const businessSchema = {
   telephone: company.phoneE164,
   email: company.email,
   image: `${SITE_URL}/og-image.jpg`,
+  hasMap: mapsRouteUrl,
   logo: `${SITE_URL}/favicon.svg`,
   address: {
     '@type': 'PostalAddress',
@@ -60,7 +67,6 @@ const businessSchema = {
     addressRegion: company.region,
     addressCountry: company.address.country,
   },
-  geo: { '@type': 'GeoCoordinates', latitude: company.geo.lat, longitude: company.geo.lng },
   areaServed: [
     { '@type': 'City', name: 'Amsterdam' },
     { '@type': 'State', name: 'Noord-Holland' },
@@ -116,7 +122,7 @@ const allSchema = [businessSchema, websiteSchema, ...(breadcrumbSchema ? [breadc
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#0c0c0e" />
     <meta name="author" content={company.name} />
     <meta name="generator" content={Astro.generator} />
     <meta name="designer" content={agency.name} />
@@ -154,7 +160,7 @@ const allSchema = [businessSchema, websiteSchema, ...(breadcrumbSchema ? [breadc
   </head>
   <body>
     <a class="skip-link" href="#main">Naar de inhoud</a>
-    <Header />
+    <Header overlay={overlayHeader} />
     <main id="main" tabindex="-1">
       <slot />
     </main>

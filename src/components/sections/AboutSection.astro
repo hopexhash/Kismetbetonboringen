@@ -4,15 +4,15 @@ import Icon from '../Icon.astro';
 import { company, quoteUrl } from '../../config/site';
 import { photo } from '../../lib/photos';
 
-interface Props { showCta?: boolean; headingLevel?: 'h1' | 'h2'; altTitle?: boolean }
-const { showCta = true, headingLevel: H = 'h2', altTitle = false } = Astro.props;
-const aboutPhoto = photo('over-ons');
+interface Props { showCta?: boolean; headingLevel?: 'h1' | 'h2'; altTitle?: boolean; showPhoto?: boolean }
+const { showCta = true, headingLevel: H = 'h2', altTitle = false, showPhoto = true } = Astro.props;
+const aboutPhoto = showPhoto ? photo('over-ons') : undefined;
 ---
 <section class="section section--soft about" aria-labelledby="about-title">
   <div class={`container about__grid ${aboutPhoto ? '' : 'about__grid--single'}`}>
     {aboutPhoto && (
       <div class="about__media media">
-        <Picture src={aboutPhoto} alt="Kismet Betonboringen aan het werk" formats={['avif', 'webp']} widths={[480, 720, 960]} sizes="(max-width: 900px) 92vw, 480px" loading="lazy" decoding="async" />
+        <Picture src={aboutPhoto} alt="Twee vakmensen stellen samen een kernboormachine af op een betonnen wand" formats={['avif', 'webp']} widths={[480, 720, 960]} sizes="(max-width: 900px) 92vw, 480px" loading="lazy" decoding="async" />
       </div>
     )}
     <div class="about__content">
@@ -50,7 +50,7 @@ const aboutPhoto = photo('over-ons');
   .about__media { aspect-ratio: 4 / 5; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
   .about .h2 { margin-bottom: 1.25rem; }
   .about__facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0.5rem 2.5rem; margin: 1.75rem 0; padding-top: 1.5rem; border-top: 1px solid var(--c-line-strong); }
-  .about__facts dt { font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-yellow-text); }
+  .about__facts dt { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-yellow-text); }
   .about__facts dd { font-weight: 700; }
   @media (max-width: 900px) { .about__grid { grid-template-columns: 1fr; } .about__media { max-width: 480px; } }
   @media (max-width: 520px) { .about__facts { grid-template-columns: 1fr 1fr; } }

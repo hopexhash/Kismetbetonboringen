@@ -2,35 +2,23 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHero from '../components/sections/HomeHero.astro';
 import ServicesSection from '../components/sections/ServicesSection.astro';
-import RatingBand from '../components/sections/RatingBand.astro';
-import AboutSection from '../components/sections/AboutSection.astro';
 import WhyUs from '../components/sections/WhyUs.astro';
-import JobsSection from '../components/sections/JobsSection.astro';
 import ProjectsGallery from '../components/sections/ProjectsGallery.astro';
 import ReviewsSection from '../components/sections/ReviewsSection.astro';
-import ProcessTimeline from '../components/sections/ProcessTimeline.astro';
-import FaqSection from '../components/sections/FaqSection.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
-import ContactSection from '../components/sections/ContactSection.astro';
-import { homeFaq } from '../data/faq';
-import { faqSchema } from '../lib/schema';
+import MapSection from '../components/sections/MapSection.astro';
 ---
 <BaseLayout
   title="Betonboringen Amsterdam | Betonboren, zagen & frezen | Kismet"
-  description="Kismet Betonboringen uit Amsterdam: professioneel betonboren, betonzagen, betonfrezen en sloopwerk voor particulieren, aannemers en bedrijven. 4,9/5 op Werkspot. Vraag vrijblijvend een offerte aan."
+  description="Kismet Betonboringen uit Amsterdam: specialist in betonboren, betonzagen, betonfrezen en sloopwerk. 4,9/5 op Werkspot. Vraag vrijblijvend een offerte aan via WhatsApp of telefoon."
   canonicalPath="/"
-  schema={[faqSchema(homeFaq)]}
+  overlayHeader
 >
   <HomeHero />
   <ServicesSection />
-  <RatingBand />
-  <AboutSection />
   <WhyUs />
-  <JobsSection />
-  <ProjectsGallery limit={9} />
+  <ProjectsGallery limit={3} />
   <ReviewsSection />
-  <ProcessTimeline />
-  <FaqSection items={homeFaq} light />
   <CtaBand />
-  <ContactSection />
+  <MapSection />
 </BaseLayout>

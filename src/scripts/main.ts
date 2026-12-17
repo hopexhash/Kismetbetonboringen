@@ -1,15 +1,83 @@
 /**
  * Kismet Betonboringen – client-side interacties.
- * Bewust minimaal en zonder externe libraries: header-schaduw, mobiel menu,
- * zwevende WhatsApp-knop en cookietoestemming (Google Analytics). Geen scroll-animaties.
+ * Zonder externe libraries: header (transparant → donker), mobiel menu, lichte scroll-animaties
+ * (alleen opacity/transform/clip-path), tellers, zwevende WhatsApp-knop en cookietoestemming.
  */
 
 const root = document.documentElement;
 
-/* ---------------- Header: schaduw na scrollen ---------------- */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------- Header: transparant → donker na scrollen ---------------- */
 const header = document.querySelector<HTMLElement>('[data-header]');
-const onScroll = () => header?.toggleAttribute('data-scrolled', window.scrollY > 8);
+const onScroll = () => header?.toggleAttribute('data-scrolled', window.scrollY > 24);
 window.addEventListener('scroll', onScroll, { passive: true });
+
+/* ---------------- Scroll-reveals ---------------- */
+const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+const showAll = () => revealEls.forEach((el) => el.classList.add('is-in'));
+if (reduceMotion || !('IntersectionObserver' in window)) {
+  showAll();
+} else {
+  // Een volledig weggeclipt element (clip-path) telt voor IntersectionObserver als onzichtbaar:
+  // daarom observeren we bij clip-reveals het ouderelement.
+  const targets = new Map<Element, HTMLElement[]>();
+  revealEls.forEach((el) => {
+    const t = el.dataset.reveal === 'clip' && el.parentElement ? el.parentElement : el;
+    targets.set(t, [...(targets.get(t) || []), el]);
+  });
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        targets.get(entry.target)?.forEach((el) => el.classList.add('is-in'));
+        io.unobserve(entry.target);
+      });
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.1 },
+  );
+  targets.forEach((_, t) => io.observe(t));
+  // Failsafe: alles tonen bij printen of als een element (bijv. door anker-navigatie) wordt overgeslagen
+  window.addEventListener('beforeprint', showAll);
+  window.setTimeout(() => {
+    revealEls.forEach((el) => {
+      if (el.getBoundingClientRect().bottom < 0) el.classList.add('is-in');
+    });
+  }, 2500);
+}
+
+/* ---------------- Tellers (4,9 en 107) ---------------- */
+const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+const fmt = (n: number, d: number) => n.toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
+function runCounter(el: HTMLElement) {
+  const target = parseFloat(el.dataset.count || '0');
+  const decimals = parseInt(el.dataset.decimals || '0', 10);
+  const duration = 1600;
+  const start = performance.now();
+  const tick = (now: number) => {
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 4);
+    el.textContent = fmt(target * eased, decimals);
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+if (!reduceMotion && 'IntersectionObserver' in window && counters.length) {
+  const cio = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        runCounter(entry.target as HTMLElement);
+        cio.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.6 },
+  );
+  counters.forEach((el) => {
+    if (el.getBoundingClientRect().top > window.innerHeight) el.textContent = fmt(0, parseInt(el.dataset.decimals || '0', 10));
+    cio.observe(el);
+  });
+}
 
 /* ---------------- Mobiel menu ---------------- */
 const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');

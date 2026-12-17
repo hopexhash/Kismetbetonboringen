@@ -1,0 +1,69 @@
+---
+import Icon from '../Icon.astro';
+import { company, telUrl, mailUrl, mapsEmbedUrl, mapsRouteUrl } from '../../config/site';
+interface Props { headingLevel?: 'h2' | 'h3' }
+const { headingLevel: H = 'h2' } = Astro.props;
+---
+<section class="section map" id="locatie" aria-labelledby="map-title">
+  <div class="container map__grid">
+    <div class="map__info">
+      <p class="eyebrow" data-reveal>Locatie</p>
+      <H id="map-title" class="h2" data-reveal style="--d:1">Gevestigd in Amsterdam</H>
+      <p class="lead" data-reveal style="--d:2">Vanuit Amsterdam werken wij in de stad en de regio.</p>
+      <dl class="map__list" data-reveal style="--d:3">
+        <div>
+          <dt><Icon name="pin" size={18} /> Adres</dt>
+          <dd>{company.address.street}<br />{company.address.postalCode} {company.address.city}</dd>
+        </div>
+        <div>
+          <dt><Icon name="phone" size={18} /> Telefoon</dt>
+          <dd><a href={telUrl}>{company.phoneDisplay}</a></dd>
+        </div>
+        <div>
+          <dt><Icon name="mail" size={18} /> E-mail</dt>
+          <dd><a href={mailUrl} set:html={company.email.replace('@', '<wbr>@')} /></dd>
+        </div>
+      </dl>
+      <a href={mapsRouteUrl} class="btn btn--outline" target="_blank" rel="noopener" data-reveal style="--d:4">
+        Bekijk route op Google Maps <Icon name="arrow-up-right" />
+      </a>
+    </div>
+    <div class="map__frame" data-reveal="clip">
+      <iframe
+        src={mapsEmbedUrl}
+        title={`Kaart: ${company.name}, ${company.address.street}, ${company.address.postalCode} ${company.address.city}`}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<style>
+  .map__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: stretch; }
+  .map .h2 { margin-bottom: 0.9rem; }
+  .map__list { display: grid; gap: 1.1rem; margin: 2rem 0; }
+  .map__list div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--c-line); }
+  .map__list dt { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.85rem; font-weight: 500; color: var(--c-muted); }
+  .map__list dt :global(svg) { color: var(--c-yellow-text); }
+  .map__list dd { font-weight: 500; overflow-wrap: anywhere; }
+  .map__list a:hover { color: var(--c-yellow-text); }
+  .map__frame {
+    position: relative; min-height: 420px;
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--c-soft-2);
+  }
+  .map__frame iframe {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    /* Donkere kaartstijl zonder API-sleutel */
+    filter: invert(0.92) hue-rotate(180deg) saturate(0.35) brightness(0.92) contrast(0.95);
+  }
+  @media (max-width: 900px) {
+    .map__grid { grid-template-columns: 1fr; }
+    .map__frame { min-height: 340px; }
+  }
+  @media (max-width: 420px) { .map__list div { grid-template-columns: 1fr; gap: 0.25rem; } }
+</style>

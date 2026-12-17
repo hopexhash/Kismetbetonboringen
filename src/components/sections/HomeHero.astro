@@ -2,145 +2,162 @@
 import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
 import WhatsAppIcon from '../WhatsAppIcon.astro';
-import { whatsappUrl, telUrl, company, quoteUrl } from '../../config/site';
+import { whatsappUrl, quoteUrl } from '../../config/site';
 import { werkspot, ratingLabel } from '../../data/reviews';
 import { photo } from '../../lib/photos';
 
 const heroPhoto = photo('hero');
-const features = [
-  { icon: 'precision', title: 'Vakmanschap', text: 'Nauwkeurig boor-, zaag-, frees- en sloopwerk.' },
-  { icon: 'shield', title: 'Betrouwbaar', text: 'Duidelijke afspraken, van planning tot oplevering.' },
-  { icon: 'pin', title: 'Uit Amsterdam', text: 'Gevestigd in Amsterdam, actief in de regio.' },
-] as const;
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <div class="container hero__grid">
+  {heroPhoto && (
+    <div class="hero__bg" aria-hidden="true">
+      <Picture
+        src={heroPhoto}
+        alt=""
+        formats={['avif', 'webp']}
+        widths={[640, 960, 1280, 1536]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+  )}
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
     <div class="hero__content">
-      <p class="eyebrow">Betonboringen in Amsterdam</p>
-      <h1 id="hero-title" class="hero__title">Precisie in beton. <span class="accent">Kracht in uitvoering.</span></h1>
-      <p class="hero__text">
-        Voor professioneel betonboren, betonzagen, frezen en sloopwerk bent u bij Kismet Betonboringen aan het juiste
-        adres. Wij leveren nauwkeurig vakwerk voor particulieren, aannemers en zakelijke opdrachtgevers.
+      <p class="eyebrow hero__in" style="--s:0">Betonboringen · Amsterdam</p>
+      <h1 id="hero-title" class="hero__title">
+        <span class="hero__line"><span class="hero__in" style="--s:1">Precisie in beton.</span></span>
+        <span class="hero__line"><span class="hero__in accent" style="--s:2">Vakwerk tot in detail.</span></span>
+      </h1>
+      <p class="hero__text hero__in" style="--s:3">
+        Specialist in betonboringen, betonzagen, betonfrezen en sloopwerk. Kwaliteit, precisie en betrouwbaarheid bij
+        iedere opdracht.
       </p>
-      <a href={werkspot.reviewsUrl} class="hero__rating" target="_blank" rel="noopener" aria-label={`${ratingLabel} uit ${werkspot.reviewCount} reviews op Werkspot – lees de reviews`}>
-        <span class="hero__stars" aria-hidden="true">★★★★★</span>
-        <span class="hero__rating-text"><strong>{ratingLabel.split('/')[0]}</strong> uit {werkspot.reviewCount} reviews</span>
-        <span class="hero__rating-src">Werkspot <strong>{ratingLabel}</strong></span>
-      </a>
-      <div class="hero__ctas">
-        <a href={quoteUrl()} class="hero__btn hero__btn--primary" target="_blank" rel="noopener">
-          <span>Offerte aanvragen</span><span class="hero__btn-box"><Icon name="arrow" size={20} /></span>
+
+      <div class="hero__ctas hero__in" style="--s:4">
+        <a href={quoteUrl()} class="btn hero__cta" target="_blank" rel="noopener">
+          Vraag vrijblijvend een offerte aan <Icon name="arrow" class="btn__arrow" />
         </a>
-        <a href={whatsappUrl()} class="hero__btn hero__btn--wa" target="_blank" rel="noopener" data-hero-whatsapp>
-          <span>Direct contact via WhatsApp</span><span class="hero__btn-box"><WhatsAppIcon size={22} /></span>
-        </a>
-        <a href={telUrl} class="hero__btn hero__btn--outline">
-          <span>Bel {company.phoneDisplay}</span><span class="hero__btn-box"><Icon name="phone" size={20} /></span>
-        </a>
+        <a href="#diensten" class="btn btn--outline hero__cta">Ontdek onze diensten</a>
       </div>
-      <ul role="list" class="hero__checks">
-        <li><Icon name="check" size={16} />Particulier &amp; zakelijk</li>
-        <li><Icon name="check" size={16} />Persoonlijk contact</li>
-        <li><Icon name="check" size={16} />Heldere afspraken</li>
-      </ul>
-    </div>
+      <a href={whatsappUrl()} class="btn btn--whatsapp hero__wa hero__in" style="--s:5" target="_blank" rel="noopener" data-hero-whatsapp>
+        <WhatsAppIcon /> Direct contact via WhatsApp
+      </a>
 
-    <div class="hero__side">
-      {heroPhoto ? (
-        <div class="hero__photo media">
-          <Picture src={heroPhoto} alt="Kismet Betonboringen aan het werk" formats={['avif', 'webp']} widths={[480, 720, 960, 1280]} sizes="(max-width: 900px) 92vw, 560px" loading="eager" fetchpriority="high" decoding="async" />
-        </div>
-      ) : (
-        <div class="hero__card card">
-          <p class="hero__card-label">Direct contact</p>
-          <a href={telUrl} class="hero__card-phone"><span class="icon-box"><Icon name="phone" size={22} /></span>{company.phoneDisplay}</a>
-          <p class="hero__card-text">Bel ons of stuur een appje met een foto van de klus. Wij reageren zo snel mogelijk.</p>
-          <div class="hero__card-btns">
-            <a href={whatsappUrl()} class="btn btn--whatsapp btn--block" target="_blank" rel="noopener"><WhatsAppIcon /> Stuur een appje</a>
-            <a href={telUrl} class="btn btn--outline btn--block"><Icon name="phone" /> Bel direct</a>
-          </div>
-        </div>
-      )}
+      <a
+        href={werkspot.reviewsUrl}
+        class="hero__rating hero__in"
+        style="--s:6"
+        target="_blank"
+        rel="noopener"
+        aria-label={`${ratingLabel} beoordeling op Werkspot, ${werkspot.reviewCount} reviews – lees de reviews`}
+      >
+        <span class="hero__stars" aria-hidden="true">★★★★★</span>
+        <span class="hero__rating-text"><strong>{ratingLabel}</strong> beoordeling op Werkspot</span>
+        <span class="hero__rating-count">{werkspot.reviewCount} reviews</span>
+      </a>
     </div>
   </div>
 
-  <div class="container">
-    <ul role="list" class="features card">
-      {features.map((f) => (
-        <li class="feature">
-          <span class="icon-box"><Icon name={f.icon} size={22} /></span>
-          <div>
-            <h2 class="feature__title">{f.title}</h2>
-            <p class="feature__text">{f.text}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </div>
+  <a href="#diensten" class="hero__scroll" aria-label="Scroll naar de diensten">
+    <span class="hero__scroll-text" aria-hidden="true">Scroll</span>
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+  </a>
 </section>
 
 <style>
-  .hero { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(3rem, 2rem + 3vw, 4.5rem); background: linear-gradient(to bottom, #fff 0%, var(--c-soft) 100%); }
-  .hero__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: center; }
-  .hero__title { font-size: var(--fs-h1); margin-bottom: 1.1rem; }
-  .hero__title .accent { display: block; }
-  .hero__text { font-size: var(--fs-lg); color: var(--c-muted); max-width: 58ch; margin-bottom: 1.75rem; }
-  .hero__rating { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.85rem; margin-bottom: 1.75rem; }
-  .hero__stars { color: var(--c-star); font-size: 1.6rem; letter-spacing: 0.12em; line-height: 1; }
-  .hero__rating-text { font-size: 1.15rem; color: var(--c-muted); }
-  .hero__rating-text strong { color: var(--c-ink); font-weight: 800; }
-  .hero__rating-src { flex-basis: 100%; font-weight: 700; text-decoration: underline; text-decoration-color: var(--c-line-strong); text-underline-offset: 5px; }
-  .hero__rating-src strong { color: var(--c-yellow-text); }
-  .hero__rating:hover .hero__rating-src { text-decoration-color: var(--c-yellow); }
-
-  .hero__ctas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; max-width: 620px; }
-  .hero__btn {
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    min-height: 4rem; padding: 0.5rem 0.5rem 0.5rem 1.4rem;
-    border-radius: 14px; border: 1.5px solid transparent;
-    font-weight: 750; font-size: 1.05rem; line-height: 1.2;
-    transition: background-color 0.15s, border-color 0.15s;
+  .hero {
+    position: relative;
+    isolation: isolate;
+    margin-top: calc(var(--header-h) * -1);
+    min-height: max(640px, min(100svh, 960px));
+    display: flex; align-items: flex-end;
+    padding: calc(var(--header-h) + 3rem) 0 clamp(5.5rem, 4rem + 5vw, 8rem);
+    overflow: hidden;
+    background: var(--c-bg);
   }
-  .hero__btn-box { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 10px; }
-  .hero__btn--primary { grid-column: 1 / -1; background: var(--c-yellow); color: var(--c-ink); }
-  .hero__btn--primary:hover { background: var(--c-yellow-hi); }
-  .hero__btn--primary .hero__btn-box { background: var(--c-ink); color: var(--c-yellow); }
-  .hero__btn--wa { background: var(--c-whatsapp); color: #0b2e17; }
-  .hero__btn--wa:hover { background: #3ee07c; }
-  .hero__btn--wa .hero__btn-box { background: rgba(255,255,255,0.35); }
-  .hero__btn--outline { background: #fff; border-color: var(--c-line-strong); }
-  .hero__btn--outline:hover { border-color: var(--c-ink); }
-  .hero__btn--outline .hero__btn-box { background: var(--c-soft); }
-  .hero__checks { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; margin-top: 1.5rem; font-weight: 600; font-size: 0.97rem; }
-  .hero__checks li { display: inline-flex; align-items: center; gap: 0.5rem; }
-  .hero__checks :global(svg) { width: 22px; height: 22px; padding: 3px; border-radius: 50%; border: 1.5px solid var(--c-yellow-text); color: var(--c-yellow-text); }
-
-  .hero__photo { aspect-ratio: 4 / 5; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
-  .hero__card { padding: clamp(1.5rem, 1rem + 2vw, 2.25rem); box-shadow: var(--shadow-lg); border-top: 4px solid var(--c-yellow); }
-  .hero__card-label { font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-muted); margin-bottom: 0.75rem; }
-  .hero__card-phone { display: flex; align-items: center; gap: 0.85rem; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 800; letter-spacing: -0.01em; }
-  .hero__card-phone:hover { color: var(--c-yellow-text); }
-  .hero__card-text { color: var(--c-muted); margin: 0.9rem 0 1.25rem; }
-  .hero__card-btns { display: grid; gap: 0.6rem; }
-  .hero__card-score { display: flex; align-items: center; gap: 1rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--c-line); font-size: 0.9rem; line-height: 1.4; }
-  .hero__card-num { font-size: 2.4rem; font-weight: 800; line-height: 1; }
-
-  .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); box-shadow: var(--shadow); }
-  .feature { display: flex; gap: 1rem; align-items: flex-start; padding: 1.4rem 1.5rem; }
-  .feature + .feature { border-left: 1px solid var(--c-line); }
-  .feature__title { font-size: 1.05rem; margin-bottom: 0.2rem; letter-spacing: -0.01em; }
-  .feature__text { color: var(--c-muted); font-size: 0.93rem; line-height: 1.5; }
-
-  @media (max-width: 900px) {
-    .hero__grid { grid-template-columns: 1fr; }
-    .features { grid-template-columns: 1fr; }
-    .feature + .feature { border-left: 0; border-top: 1px solid var(--c-line); }
+  .hero__bg { position: absolute; inset: 0; z-index: -2; }
+  .hero__bg :global(picture), .hero__bg :global(img) { width: 100%; height: 100%; }
+  .hero__bg :global(img) {
+    object-fit: cover; object-position: 70% 50%;
+    transform-origin: 70% 45%;
+    animation: hero-drift 26s ease-in-out infinite alternate;
+    will-change: transform;
   }
-  @media (max-width: 900px) {
-    .hero__side:has(.hero__card) { display: none; }
+  @keyframes hero-drift {
+    from { transform: scale(1.04) translate3d(0, 0, 0); }
+    to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); }
   }
-  @media (max-width: 560px) {
-    .hero__ctas { grid-template-columns: 1fr; }
-    .hero__btn--wa span:first-child { font-size: 1rem; }
+  .hero__shade {
+    position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(12, 12, 14, 0.94) 0%, rgba(12, 12, 14, 0.78) 38%, rgba(12, 12, 14, 0.25) 75%, rgba(12, 12, 14, 0.35) 100%),
+      linear-gradient(0deg, rgba(12, 12, 14, 1) 0%, rgba(12, 12, 14, 0) 38%),
+      linear-gradient(180deg, rgba(12, 12, 14, 0.7) 0%, rgba(12, 12, 14, 0) 22%);
+  }
+  .hero__inner { position: relative; }
+  .hero__content { max-width: 880px; }
+  .hero__text, .hero__rating { max-width: 640px; }
+
+  .hero__title { font-size: var(--fs-h1); font-weight: 700; letter-spacing: -0.035em; line-height: 1.04; margin-bottom: 1.5rem; }
+  .hero__line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+  .hero__line > span { display: inline-block; }
+  .hero__text { font-size: var(--fs-lg); color: rgba(244, 243, 239, 0.8); max-width: 54ch; margin-bottom: 2.25rem; line-height: 1.75; }
+
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .hero__cta, .hero__wa { min-height: 3.6rem; padding-inline: 1.75rem; }
+
+  .hero__rating {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem;
+    margin-top: 2.25rem; padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.92rem; color: rgba(244, 243, 239, 0.85);
+    width: fit-content; max-width: 100%;
+  }
+  .hero__stars { color: var(--c-star); font-size: 1.15rem; letter-spacing: 0.12em; line-height: 1; }
+  .hero__rating-text strong { color: #fff; font-weight: 600; }
+  .hero__rating-count { color: var(--c-muted); text-decoration: underline; text-decoration-color: rgba(245, 179, 1, 0.6); text-underline-offset: 4px; }
+  .hero__rating:hover .hero__rating-count { color: var(--c-yellow-text); }
+
+  /* Scroll-indicator */
+  .hero__scroll {
+    position: absolute; left: 50%; bottom: 1.5rem; translate: -50% 0;
+    display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+    font-size: 0.68rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(244, 243, 239, 0.6);
+    animation: hero-in 1s var(--ease-out) 1.2s both;
+  }
+  .hero__scroll:hover { color: var(--c-yellow-text); }
+  .hero__scroll-line { position: relative; width: 1px; height: 46px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+  .hero__scroll-line::after {
+    content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 40%;
+    background: var(--c-yellow);
+    animation: scroll-line 2s var(--ease-out) infinite;
+  }
+  @keyframes scroll-line { from { transform: translateY(-100%); } to { transform: translateY(260%); } }
+
+  /* Gespreide binnenkomst */
+  .hero__in { animation: hero-in 0.9s var(--ease-out) both; animation-delay: calc(0.1s + var(--s, 0) * 0.1s); }
+  .hero__line .hero__in { animation-name: hero-line; animation-duration: 1s; }
+  @keyframes hero-in { from { opacity: 0; transform: translate3d(0, 22px, 0); } to { opacity: 1; transform: none; } }
+  @keyframes hero-line { from { transform: translate3d(0, 105%, 0); } to { transform: none; } }
+
+  @media (max-width: 760px) {
+    .hero { padding-bottom: 3rem; min-height: max(600px, 100svh); }
+    .hero__bg :global(img) { object-position: 72% 50%; }
+    .hero__shade {
+      background: linear-gradient(0deg, rgba(12, 12, 14, 1) 0%, rgba(12, 12, 14, 0.9) 48%, rgba(12, 12, 14, 0.35) 78%, rgba(12, 12, 14, 0.65) 100%);
+    }
+    .hero__ctas { display: grid; }
+    .hero__cta, .hero__wa { width: 100%; }
+    .hero__rating { margin-top: 1.75rem; }
+    .hero__scroll { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__bg :global(img) { animation: none; transform: none; }
+    .hero__in, .hero__line .hero__in, .hero__scroll { animation: none; }
+    .hero__scroll-line::after { animation: none; }
   }
 </style>

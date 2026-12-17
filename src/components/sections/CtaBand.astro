@@ -4,40 +4,53 @@ import WhatsAppIcon from '../WhatsAppIcon.astro';
 import { whatsappUrl, telUrl, company, quoteUrl } from '../../config/site';
 interface Props { title?: string; text?: string; waMessage?: string; offerteHref?: string }
 const {
-  title = 'Een boring, zaagsnede of sloopklus?',
-  text = 'Stuur een foto of tekening mee, dan weet u snel waar u aan toe bent. Vrijblijvend.',
+  title = 'Klaar om te beginnen?',
+  text = 'Vertel ons wat er moet gebeuren en stuur gerust een foto of tekening mee. U ontvangt snel een vrijblijvende offerte.',
   waMessage,
   offerteHref = quoteUrl(),
 } = Astro.props;
 ---
-<section class="section section--tight" aria-labelledby="cta-title">
+<section class="ctab" aria-labelledby="cta-title">
   <div class="container">
-    <div class="cta">
-      <div class="cta__text">
-        <h2 id="cta-title" class="h2">{title}</h2>
-        <p>{text}</p>
+    <div class="ctab__panel" data-reveal>
+      <div class="ctab__text">
+        <p class="ctab__eyebrow">Vrijblijvende offerte</p>
+        <h2 id="cta-title" class="ctab__title">{title}</h2>
+        <p class="ctab__lead">{text}</p>
       </div>
-      <div class="cta__actions">
-        <a href={offerteHref} class="btn btn--dark" target="_blank" rel="noopener">Offerte aanvragen <Icon name="arrow" /></a>
-        <a href={whatsappUrl(waMessage)} class="btn btn--whatsapp" target="_blank" rel="noopener"><WhatsAppIcon /> Stuur een appje</a>
-        <a href={telUrl} class="cta__phone"><Icon name="phone" size={18} /> Of bel {company.phoneDisplay}</a>
+      <div class="ctab__actions">
+        <a href={offerteHref} class="btn btn--dark ctab__btn" target="_blank" rel="noopener">Vraag een offerte aan <Icon name="arrow" class="btn__arrow" /></a>
+        <a href={whatsappUrl(waMessage)} class="btn btn--whatsapp ctab__btn" target="_blank" rel="noopener"><WhatsAppIcon /> Direct contact via WhatsApp</a>
+        <a href={telUrl} class="ctab__phone"><Icon name="phone" size={18} /> Of bel <strong>{company.phoneDisplay}</strong></a>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .cta {
-    display: grid; grid-template-columns: minmax(0, 1.2fr) auto; gap: 1.5rem 3rem; align-items: center;
-    padding: clamp(1.75rem, 1rem + 3vw, 3.25rem);
-    background: var(--c-yellow);
-    border-radius: var(--radius-lg);
+  .ctab { padding-block: var(--section-y) 0; }
+  .ctab__panel {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 2rem 3rem; align-items: center;
+    padding: clamp(2rem, 1rem + 4vw, 4.5rem);
+    background: var(--c-yellow) var(--texture);
+    color: var(--c-on-yellow);
+    border-radius: var(--radius);
   }
-  .cta .h2 { margin-bottom: 0.5rem; }
-  .cta__text p { color: #3d3420; font-size: var(--fs-lg); max-width: 52ch; }
-  .cta__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-  .cta__phone { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 750; flex-basis: 100%; }
-  .cta__phone:hover { text-decoration: underline; }
-  @media (max-width: 860px) { .cta { grid-template-columns: 1fr; } }
-  @media (max-width: 480px) { .cta__actions .btn { width: 100%; } }
+  .ctab__panel::after {
+    content: ''; position: absolute; z-index: -1; right: -8%; top: 50%; translate: 0 -50%;
+    width: min(420px, 60vw); aspect-ratio: 1; border-radius: 50%;
+    border: 38px solid rgba(17, 17, 19, 0.06);
+    box-shadow: 0 0 0 46px rgba(17, 17, 19, 0.035);
+  }
+  .ctab__eyebrow { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.9rem; opacity: 0.75; }
+  .ctab__title { font-size: var(--fs-h2); margin-bottom: 1rem; }
+  .ctab__lead { font-size: var(--fs-lg); max-width: 52ch; color: rgba(17, 17, 19, 0.8); }
+  .ctab__actions { display: grid; gap: 0.75rem; }
+  .ctab__btn { width: 100%; min-height: 3.6rem; }
+  .ctab .btn--whatsapp { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+  .ctab__phone { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding-top: 0.25rem; font-size: 0.95rem; }
+  .ctab__phone:hover { text-decoration: underline; }
+  .ctab :global(:focus-visible) { outline-color: var(--c-on-yellow); }
+  @media (max-width: 860px) { .ctab__panel { grid-template-columns: 1fr; } }
 </style>

@@ -43,7 +43,7 @@ export const services: Service[] = [
     formValue: 'Betonboringen',
     icon: 'drill',
     image: photo('betonboringen'),
-    imageAlt: 'Kernboringen in een betonnen wand voor leidingdoorvoeren',
+    imageAlt: 'Diamantkernboor boort een rond gat in een gewapende betonwand',
     seoTitle: 'Betonboringen Amsterdam | Betonboren in beton en steen | Kismet',
     metaDescription:
       'Betonboren in Amsterdam en omgeving. Kismet Betonboringen verzorgt nauwkeurige boringen in beton en steen voor leidingen, ventilatie en installaties. Vraag een offerte aan.',
@@ -103,7 +103,7 @@ export const services: Service[] = [
     formValue: 'Betonzagen',
     icon: 'saw',
     image: photo('betonzagen'),
-    imageAlt: 'Strak gezaagde sparing in een betonnen wand',
+    imageAlt: 'Wandzaag met diamantzaagblad zaagt een opening in een betonnen wand',
     seoTitle: 'Betonzagen Amsterdam | Wand- en vloerzagen | Kismet Betonboringen',
     metaDescription:
       'Betonzagen in Amsterdam: nauwkeurig zagen in betonnen wanden en vloeren voor sparingen en doorgangen. Kismet Betonboringen – vraag vrijblijvend een offerte aan.',
@@ -163,7 +163,7 @@ export const services: Service[] = [
     formValue: 'Betonfrezen',
     icon: 'mill',
     image: photo('betonfrezen'),
-    imageAlt: 'Gefreesde sleuven in beton voor leidingen en installaties',
+    imageAlt: 'Sleuvenfrees maakt een rechte sleuf in een betonvloer',
     seoTitle: 'Betonfrezen Amsterdam | Sleuven frezen in beton | Kismet',
     metaDescription:
       'Sleuven frezen in beton en steen in Amsterdam voor leidingen en installaties. Precisiewerk door Kismet Betonboringen. Neem vrijblijvend contact op.',
@@ -218,7 +218,7 @@ export const services: Service[] = [
     formValue: 'Sloopwerk',
     icon: 'demolition',
     image: photo('sloopwerkzaamheden'),
-    imageAlt: 'Beton met breukvlakken tijdens gecontroleerd sloopwerk',
+    imageAlt: 'Gecontroleerd sloopwerk aan een betonwand tijdens een renovatie',
     seoTitle: 'Sloopwerk Amsterdam | Gecontroleerde sloopwerkzaamheden | Kismet',
     metaDescription:
       'Sloopwerkzaamheden in Amsterdam en omgeving. Kismet Betonboringen werkt zorgvuldig en gecontroleerd bij het slopen van beton en steen. Vraag een offerte aan.',

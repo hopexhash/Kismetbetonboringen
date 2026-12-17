@@ -1,45 +1,70 @@
 ---
+import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
+import { photo } from '../../lib/photos';
+
 const items = [
-  { icon: 'precision', title: 'Strak werk', text: 'Nauwkeurige boringen en rechte zaagsneden, met aandacht voor het detail.' },
-  { icon: 'clock', title: 'Afspraak is afspraak', text: 'Duidelijke afspraken over planning en uitvoering, waarop u kunt rekenen.' },
-  { icon: 'chat', title: 'Korte lijnen', text: 'Eén aanspreekpunt en direct contact via telefoon of WhatsApp.' },
-  { icon: 'check', title: 'Nette oplevering', text: 'Wij laten de werkplek netjes en opgeruimd achter.' },
+  { title: 'Precisie en vakmanschap', text: 'Nauwkeurige boringen, rechte zaagsneden en strak freeswerk, met aandacht voor elk detail.' },
+  { title: 'Duidelijke afspraken', text: 'Vooraf helder wat we doen, wanneer we komen en wat u kunt verwachten. Afspraak is afspraak.' },
+  { title: 'Persoonlijk contact', text: 'Korte lijnen en één aanspreekpunt. Bereikbaar via telefoon en WhatsApp.' },
+  { title: 'Nette oplevering', text: 'Wij werken zorgvuldig en laten de werkplek netjes en opgeruimd achter.' },
 ] as const;
-interface Props { soft?: boolean }
-const { soft = false } = Astro.props;
+interface Props { soft?: boolean; showPhoto?: boolean }
+const { soft = true, showPhoto = true } = Astro.props;
+const aboutPhoto = showPhoto ? photo('over-ons') : undefined;
 ---
 <section class={`section why ${soft ? 'section--soft' : ''}`} aria-labelledby="why-title">
   <div class="container why__grid">
-    <div class="why__head">
-      <p class="eyebrow">Waarom Kismet</p>
-      <h2 id="why-title" class="h2">Waarom kiezen voor ons?</h2>
-      <p class="lead">
-        Wij luisteren naar wat u nodig heeft en voeren het werk uit zoals afgesproken. Kies voor Kismet Betonboringen als
-        u vakwerk wilt en iemand zoekt op wie u kunt rekenen.
+    <div class="why__side">
+      <p class="eyebrow" data-reveal>Waarom Kismet</p>
+      <h2 id="why-title" class="h2" data-reveal style="--d:1">Vakwerk waar u op kunt bouwen</h2>
+      <p class="lead" data-reveal style="--d:2">
+        Kismet Betonboringen uit Amsterdam werkt voor particulieren, aannemers en bedrijven. Wij luisteren naar wat u
+        nodig heeft en voeren het werk uit zoals afgesproken.
       </p>
+      {aboutPhoto && (
+        <figure class="why__photo media" data-reveal="clip">
+          <Picture src={aboutPhoto} alt="Twee vakmensen stellen samen een kernboormachine af op een betonnen wand" formats={['avif', 'webp']} widths={[480, 720, 960]} sizes="(max-width: 900px) 92vw, 520px" loading="lazy" decoding="async" />
+        </figure>
+      )}
+      <a href="/over-ons/" class="link-arrow" data-reveal>Meer over Kismet <Icon name="arrow" /></a>
     </div>
-    <ul role="list" class="why__list">
-      {items.map((it) => (
-        <li class="why__item">
-          <span class="icon-box"><Icon name={it.icon} size={22} /></span>
+
+    <ol role="list" class="why__list">
+      {items.map((it, i) => (
+        <li class="why__item" data-reveal style={`--d:${i}`}>
+          <span class="why__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <div>
             <h3 class="why__title">{it.title}</h3>
             <p class="why__text">{it.text}</p>
           </div>
         </li>
       ))}
-    </ul>
+    </ol>
   </div>
 </section>
 
 <style>
-  .why__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: start; }
-  .why .h2 { margin-bottom: 1rem; }
-  .why__list { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .why__item { display: flex; gap: 1rem; padding: 1.4rem; background: #fff; border: 1px solid var(--c-line); border-radius: var(--radius); }
-  .why__title { font-size: 1.05rem; margin-bottom: 0.25rem; }
-  .why__text { color: var(--c-muted); font-size: 0.95rem; }
+  .why__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 1rem + 5vw, 6rem); align-items: start; }
+  .why .h2 { margin-bottom: 1.1rem; }
+  .why__photo { margin: 2rem 0 1.5rem; aspect-ratio: 3 / 2; border-radius: var(--radius); }
+  .why__side > .link-arrow { margin-top: 1rem; }
+  .why__photo + .link-arrow { margin-top: 0; }
+  .why__list { list-style: none; padding: 0; border-top: 1px solid var(--c-line-strong); }
+  .why__item {
+    position: relative;
+    display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem;
+    padding: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem) 0;
+    border-bottom: 1px solid var(--c-line-strong);
+  }
+  .why__item::before {
+    content: ''; position: absolute; left: 0; top: -1px; height: 1px; width: 100%;
+    background: var(--c-yellow); transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--ease-out);
+  }
+  .why__item:hover::before { transform: scaleX(1); }
+  .why__num { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.14em; color: var(--c-yellow-text); padding-top: 0.35rem; }
+  .why__title { font-size: var(--fs-h4); font-weight: 600; margin-bottom: 0.45rem; }
+  .why__text { color: var(--c-muted); font-size: 0.97rem; }
+  @media (min-width: 901px) { .why__list { position: sticky; top: calc(var(--header-h) + 2rem); margin-top: 0.4rem; } }
   @media (max-width: 900px) { .why__grid { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .why__list { grid-template-columns: 1fr; } }
 </style>
