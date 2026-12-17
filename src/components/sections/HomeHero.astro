@@ -5,6 +5,7 @@ import WhatsAppIcon from '../WhatsAppIcon.astro';
 import { whatsappUrl, quoteUrl, telUrl, company } from '../../config/site';
 import { werkspot, ratingLabel } from '../../data/reviews';
 import { photo } from '../../lib/photos';
+import embleem from '../../assets/brand/kismet-embleem.png';
 
 const heroPhoto = photo('hero');
 const score = ratingLabel.split('/')[0];
@@ -71,6 +72,18 @@ const score = ratingLabel.split('/')[0];
         <li><Icon name="check" size={15} />Heldere afspraken</li>
       </ul>
     </div>
+
+    <div class="hero__emblem hero__in" style="--s:3">
+      <Picture
+        src={embleem}
+        alt="Logo Kismet Betonboringen: boren, zagen, frezen en slopen"
+        formats={['avif', 'webp']}
+        widths={[320, 480, 640, 960]}
+        sizes="(min-width: 1100px) 520px, min(88vw, 440px)"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
   </div>
 
   <a href="#diensten" class="hero__scroll" aria-label="Ontdek onze diensten">
@@ -103,7 +116,23 @@ const score = ratingLabel.split('/')[0];
       linear-gradient(90deg, rgba(17, 17, 19, 0.9) 0%, rgba(17, 17, 19, 0.72) 45%, rgba(17, 17, 19, 0.3) 100%),
       linear-gradient(0deg, rgba(17, 17, 19, 0.55) 0%, rgba(17, 17, 19, 0) 40%);
   }
+  .hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) clamp(360px, 36vw, 540px); align-items: center; gap: clamp(2rem, 4vw, 4rem); }
   .hero__content { max-width: 720px; }
+
+  /* Groot embleem */
+  .hero__emblem { position: relative; justify-self: end; width: 100%; aspect-ratio: 1; }
+  .hero__emblem::before {
+    content: ''; position: absolute; inset: 6%; border-radius: 50%; z-index: -1;
+    background: radial-gradient(circle, rgba(245, 179, 1, 0.45) 0%, rgba(245, 179, 1, 0) 70%);
+    filter: blur(30px);
+  }
+  .hero__emblem :global(picture) { display: block; animation: emblem-float 7s ease-in-out infinite alternate; }
+  .hero__emblem :global(img) { width: 100%; height: auto; border-radius: 50%; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7); }
+  @keyframes emblem-float { from { transform: translateY(-6px) rotate(-1deg); } to { transform: translateY(8px) rotate(1deg); } }
+  @media (max-width: 1100px) {
+    .hero__inner { grid-template-columns: 1fr; }
+    .hero__emblem { justify-self: center; width: min(88vw, 440px); margin-top: 1rem; }
+  }
 
   .hero__eyebrow {
     margin-bottom: 1rem;
@@ -187,6 +216,6 @@ const score = ratingLabel.split('/')[0];
     .hero__scroll { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero__bg :global(img), .hero__in, .hero__line .hero__in, .hero__scroll, .hero__scroll-line::after { animation: none; }
+    .hero__bg :global(img), .hero__emblem :global(picture), .hero__in, .hero__line .hero__in, .hero__scroll, .hero__scroll-line::after { animation: none; }
   }
 </style>
