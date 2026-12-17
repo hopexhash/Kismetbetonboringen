@@ -40,5 +40,6 @@ const score = ratingLabel.split('/')[0];
   .rband__stat--wide { grid-column: 1 / -1; }
   .rband__stat dd { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
   .rband__stat dt { color: var(--c-muted); font-size: 0.9rem; }
-  @media (max-width: 860px) { .rband { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .rband { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 380px) { .rband__stats { grid-template-columns: 1fr; } .rband .btn { width: 100%; } }
 </style>
