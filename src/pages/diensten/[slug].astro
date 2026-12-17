@@ -8,7 +8,7 @@ import ServiceCard from '../../components/ServiceCard.astro';
 import FaqSection from '../../components/sections/FaqSection.astro';
 import CtaBand from '../../components/sections/CtaBand.astro';
 import { services, getService, serviceUrl, type Service } from '../../data/services';
-import { company, whatsappUrl, telUrl, SITE_URL } from '../../config/site';
+import { company, whatsappUrl, telUrl, SITE_URL, quoteUrl } from '../../config/site';
 import { faqSchema } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -20,7 +20,7 @@ const { service: s } = Astro.props;
 const related = s.related.map((slug) => getService(slug)!).filter(Boolean);
 const others = services.filter((o) => o.slug !== s.slug);
 const waMessage = `Hallo Kismet Betonboringen, ik wil graag meer informatie over ${s.formValue.toLowerCase()}.`;
-const offerteHref = `/contact/?dienst=${encodeURIComponent(s.formValue)}#offerte`;
+const offerteHref = quoteUrl(s.formValue);
 const url = serviceUrl(s.slug);
 
 const serviceSchema = {
@@ -46,7 +46,7 @@ const crumbs = [
 <BaseLayout title={s.seoTitle} description={s.metaDescription} canonicalPath={url} transparentHeader breadcrumbs={crumbs} schema={[serviceSchema, faqSchema(s.faq)]}>
   <PageHero eyebrow={`Dienst ${s.number}`} title={s.heroTitle} lead={s.heroLead} image={s.image} crumbs={crumbs}>
     <div class="btn-row">
-      <a href={offerteHref} class="btn">Vraag een offerte aan <Icon name="arrow" class="btn__arrow" /></a>
+      <a href={offerteHref} class="btn" target="_blank" rel="noopener">Vraag een offerte aan <Icon name="arrow" class="btn__arrow" /></a>
       <a href={whatsappUrl(waMessage)} class="btn btn--whatsapp" target="_blank" rel="noopener" data-hero-whatsapp><WhatsAppIcon /> Direct contact via WhatsApp</a>
     </div>
   </PageHero>
@@ -68,7 +68,7 @@ const crumbs = [
         <div class="sd-aside__btns">
           <a href={whatsappUrl(waMessage)} class="btn btn--whatsapp btn--block" target="_blank" rel="noopener"><WhatsAppIcon /> WhatsApp ons</a>
           <a href={telUrl} class="btn btn--outline btn--block"><Icon name="phone" /> {company.phoneDisplay}</a>
-          <a href={offerteHref} class="btn btn--block">Offerte aanvragen</a>
+          <a href={offerteHref} class="btn btn--block" target="_blank" rel="noopener">Offerte aanvragen</a>
         </div>
       </aside>
     </div>

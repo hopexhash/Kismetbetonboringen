@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
-import { company, mainNav, telUrl, mailUrl, whatsappUrl, agency } from '../config/site';
+import { company, mainNav, telUrl, mailUrl, whatsappUrl, agency, quoteUrl } from '../config/site';
 import { services, serviceUrl } from '../data/services';
 const year = new Date().getFullYear();
 const gaEnabled = Boolean(import.meta.env.PUBLIC_GA_ID);
@@ -16,7 +16,7 @@ const gaEnabled = Boolean(import.meta.env.PUBLIC_GA_ID);
         <p class="footer__desc">{company.description}</p>
         <div class="btn-row">
           <a href={whatsappUrl()} class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener"><WhatsAppIcon /> WhatsApp</a>
-          <a href="/contact/#offerte" class="btn btn--sm">Offerte aanvragen</a>
+          <a href={quoteUrl()} class="btn btn--sm" target="_blank" rel="noopener">Offerte aanvragen</a>
         </div>
       </div>
 

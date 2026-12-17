@@ -5,6 +5,7 @@ import ProcessTimeline from '../components/sections/ProcessTimeline.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 import Icon from '../components/Icon.astro';
+import { quoteUrl } from '../config/site';
 import heroImg from '../assets/images/dienst-betonfrezen.jpg';
 import { homeFaq } from '../data/faq';
 import { faqSchema } from '../lib/schema';
@@ -40,7 +41,7 @@ const checklist = [
           een passende offerte doen.
         </p>
         <div class="btn-row" data-reveal style="--reveal-delay:220">
-          <a href="/contact/#offerte" class="btn">Offerte aanvragen <Icon name="arrow" class="btn__arrow" /></a>
+          <a href={quoteUrl()} class="btn" target="_blank" rel="noopener">Offerte aanvragen <Icon name="arrow" class="btn__arrow" /></a>
         </div>
       </div>
       <ul role="list" class="prep__list">

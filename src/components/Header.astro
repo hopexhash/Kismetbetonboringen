@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
-import { mainNav, telUrl, whatsappUrl, company } from '../config/site';
+import { mainNav, telUrl, whatsappUrl, company, quoteUrl } from '../config/site';
 import { services, serviceUrl } from '../data/services';
 
 interface Props { transparent?: boolean }
@@ -53,7 +53,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         <Icon name="phone" size={18} />
         <span>{company.phoneDisplay}</span>
       </a>
-      <a href="/contact/#offerte" class="btn btn--sm site-header__cta">Offerte aanvragen</a>
+      <a href={quoteUrl()} class="btn btn--sm site-header__cta" target="_blank" rel="noopener">Offerte aanvragen</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
         <span class="sr-only" data-menu-label>Menu openen</span>
         <span class="burger__lines" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -84,7 +84,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       </ul>
     </nav>
     <div class="mobile-menu__actions">
-      <a href="/contact/#offerte" class="btn btn--block">Offerte aanvragen <Icon name="arrow" class="btn__arrow" /></a>
+      <a href={quoteUrl()} class="btn btn--block" target="_blank" rel="noopener">Offerte aanvragen <Icon name="arrow" class="btn__arrow" /></a>
       <div class="mobile-menu__duo">
         <a href={whatsappUrl()} class="btn btn--whatsapp" target="_blank" rel="noopener"><WhatsAppIcon /> WhatsApp</a>
         <a href={telUrl} class="btn btn--outline"><Icon name="phone" /> Bellen</a>

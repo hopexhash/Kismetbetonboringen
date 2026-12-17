@@ -98,6 +98,19 @@ if (fab && heroWa && 'IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => fab.toggleAttribute('data-hidden', entry.isIntersecting)).observe(heroWa);
 }
 
+/* Tekstballon "Vragen? App direct met Kismet" – wegklikbaar, onthouden per sessie */
+const bubble = document.querySelector<HTMLElement>('[data-fab-bubble]');
+const BUBBLE_KEY = 'kismet-wa-bubble-closed';
+if (bubble) {
+  let closed = false;
+  try { closed = sessionStorage.getItem(BUBBLE_KEY) === '1'; } catch { /* opslag geblokkeerd */ }
+  if (!closed) window.setTimeout(() => { bubble.hidden = false; }, 3500);
+  bubble.querySelector('[data-fab-close]')?.addEventListener('click', () => {
+    bubble.hidden = true;
+    try { sessionStorage.setItem(BUBBLE_KEY, '1'); } catch { /* opslag geblokkeerd */ }
+  });
+}
+
 /* ---------------- Cookietoestemming + Google Analytics (alleen indien PUBLIC_GA_ID gezet) ---------------- */
 const banner = document.querySelector<HTMLElement>('[data-cookie-banner]');
 const CONSENT_KEY = 'kismet-consent';

@@ -1,5 +1,6 @@
 ---
 import Icon from '../Icon.astro';
+import { quoteUrl } from '../../config/site';
 interface Props { headingLevel?: 'h1' | 'h2'; light?: boolean; showCta?: boolean; title?: string; eyebrow?: string }
 const { headingLevel: H = 'h2', light = true, showCta = true, title = 'Van eerste contact tot uitvoering.', eyebrow = 'Werkwijze' } = Astro.props;
 const steps = [
@@ -35,7 +36,7 @@ const steps = [
 
     {showCta && (
       <div class="process__cta" data-reveal>
-        <a href="/contact/#offerte" class="btn btn--dark">Start met stap 01 <Icon name="arrow" class="btn__arrow" /></a>
+        <a href={quoteUrl()} class="btn btn--dark" target="_blank" rel="noopener">Start met stap 01 <Icon name="arrow" class="btn__arrow" /></a>
       </div>
     )}
   </div>

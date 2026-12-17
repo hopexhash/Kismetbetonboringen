@@ -3,7 +3,8 @@ import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
 import WhatsAppIcon from '../WhatsAppIcon.astro';
 import heroImg from '../../assets/images/hero-betonboren.jpg';
-import { whatsappUrl, telUrl, company } from '../../config/site';
+import { whatsappUrl, telUrl, company, quoteUrl } from '../../config/site';
+import { werkspot, ratingLabel } from '../../data/reviews';
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__media" aria-hidden="true">
@@ -35,7 +36,7 @@ import { whatsappUrl, telUrl, company } from '../../config/site';
         adres. Wij leveren nauwkeurig vakwerk voor particulieren, aannemers en zakelijke opdrachtgevers.
       </p>
       <div class="hero__ctas hero__in" style="--d:4">
-        <a href="/contact/#offerte" class="btn hero__btn">
+        <a href={quoteUrl()} class="btn hero__btn" target="_blank" rel="noopener">
           Vraag vrijblijvend een offerte aan <Icon name="arrow" class="btn__arrow" />
         </a>
         <a href={whatsappUrl()} class="btn btn--whatsapp hero__btn" target="_blank" rel="noopener" data-hero-whatsapp>
@@ -51,6 +52,10 @@ import { whatsappUrl, telUrl, company } from '../../config/site';
       <p class="hero__card-label">Direct contact</p>
       <a href={telUrl} class="hero__card-phone"><Icon name="phone" size={20} /> {company.phoneDisplay}</a>
       <p class="hero__card-meta"><Icon name="pin" size={16} /> Gevestigd in {company.city}</p>
+      <a href={werkspot.reviewsUrl} class="hero__card-rating" target="_blank" rel="noopener">
+        <span class="hero__card-stars" aria-hidden="true">★★★★★</span>
+        <span><strong>{ratingLabel}</strong> op Werkspot</span>
+      </a>
     </aside>
   </div>
 
@@ -60,6 +65,14 @@ import { whatsappUrl, telUrl, company } from '../../config/site';
 </section>
 
 <style>
+  .hero__card-rating {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.6rem;
+    margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--c-line-soft);
+    font-size: 0.92rem; color: var(--c-grey-300);
+  }
+  .hero__card-rating strong { color: #fff; }
+  .hero__card-rating:hover strong { color: var(--c-yellow); }
+  .hero__card-stars { color: var(--c-yellow); letter-spacing: 0.1em; }
   .hero {
     position: relative;
     min-height: max(640px, 100svh);

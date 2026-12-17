@@ -1,11 +1,16 @@
 ---
 import Icon from '../Icon.astro';
 import WhatsAppIcon from '../WhatsAppIcon.astro';
-import QuoteForm from '../QuoteForm.astro';
-import { company, telUrl, mailUrl, whatsappUrl } from '../../config/site';
+import { company, telUrl, mailUrl, quoteUrl } from '../../config/site';
 
-interface Props { headingLevel?: 'h1' | 'h2'; preselect?: string }
-const { headingLevel: H = 'h2', preselect } = Astro.props;
+interface Props { headingLevel?: 'h1' | 'h2'; service?: string }
+const { headingLevel: H = 'h2', service } = Astro.props;
+const tips = [
+  'Een korte omschrijving van de klus',
+  'Foto’s van de plek waar gewerkt moet worden',
+  'De gewenste maten (bijv. diameter of afmeting opening)',
+  'De locatie en uw gewenste planning',
+];
 ---
 <section class="section contact" id="offerte" aria-labelledby="contact-title">
   <div class="container container--wide contact__grid">
@@ -13,7 +18,8 @@ const { headingLevel: H = 'h2', preselect } = Astro.props;
       <p class="eyebrow" data-reveal>Contact &amp; offerte</p>
       <H id="contact-title" class="h2" data-reveal style="--reveal-delay:80">Een betonklus? <span class="accent">Wij denken graag met u mee.</span></H>
       <p class="lead" data-reveal style="--reveal-delay:160">
-        Neem vrijblijvend contact op met Kismet Betonboringen voor informatie of een offerte.
+        Neem vrijblijvend contact op met Kismet Betonboringen voor informatie of een offerte. Stuur een appje met een
+        foto van de situatie, of bel ons direct.
       </p>
 
       <ul role="list" class="contact__list" data-reveal style="--reveal-delay:220">
@@ -21,6 +27,12 @@ const { headingLevel: H = 'h2', preselect } = Astro.props;
           <a href={telUrl} class="contact__item">
             <span class="contact__icon"><Icon name="phone" size={22} /></span>
             <span><span class="contact__label">Telefoon</span><span class="contact__value">{company.phoneDisplay}</span></span>
+          </a>
+        </li>
+        <li>
+          <a href={quoteUrl(service)} class="contact__item" target="_blank" rel="noopener">
+            <span class="contact__icon contact__icon--wa"><WhatsAppIcon size={22} /></span>
+            <span><span class="contact__label">WhatsApp</span><span class="contact__value">Stuur een appje</span></span>
           </a>
         </li>
         <li>
@@ -36,19 +48,25 @@ const { headingLevel: H = 'h2', preselect } = Astro.props;
           </div>
         </li>
       </ul>
-
-      <div class="contact__wa" data-reveal style="--reveal-delay:280">
-        <p>Liever direct contact? Stuur ons een bericht, eventueel met foto’s van de situatie.</p>
-        <a href={whatsappUrl()} class="btn btn--whatsapp" target="_blank" rel="noopener"><WhatsAppIcon /> Direct contact via WhatsApp</a>
-      </div>
     </div>
 
-    <div class="contact__form" data-reveal="right" style="--reveal-delay:120">
-      <div class="contact__form-head">
-        <h3 class="h4">Offerte aanvragen</h3>
-        <p>Vul het formulier in en ontvang een passende offerte.</p>
+    <div class="contact__card" data-reveal="right" style="--reveal-delay:120">
+      <div class="contact__card-icon"><WhatsAppIcon size={34} /></div>
+      <h3 class="h3">Offerte aanvragen via WhatsApp</h3>
+      <p class="contact__card-text">
+        De snelste manier: stuur ons een appje. Met een foto en de maten erbij kunnen we snel een passende offerte maken.
+      </p>
+      <p class="contact__card-sub">Handig om mee te sturen:</p>
+      <ul role="list" class="contact__tips">
+        {tips.map((t) => <li><Icon name="check" size={18} />{t}</li>)}
+      </ul>
+      <div class="contact__actions">
+        <a href={quoteUrl(service)} class="btn btn--whatsapp btn--block contact__wa-btn" target="_blank" rel="noopener">
+          <WhatsAppIcon /> Offerte aanvragen via WhatsApp
+        </a>
+        <a href={telUrl} class="btn btn--outline btn--block"><Icon name="phone" /> Bel {company.phoneDisplay}</a>
       </div>
-      <QuoteForm preselect={preselect} />
+      <p class="contact__note">Vrijblijvend · Wij reageren zo snel mogelijk</p>
     </div>
   </div>
 </section>
@@ -60,32 +78,39 @@ const { headingLevel: H = 'h2', preselect } = Astro.props;
     background: radial-gradient(ellipse at 0% 0%, rgba(245,179,1,0.08), transparent 60%);
     pointer-events: none;
   }
-  .contact__grid { position: relative; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(3rem, 2rem + 4vw, 7rem); align-items: start; }
+  .contact__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(3rem, 2rem + 4vw, 7rem); align-items: center; }
   .contact__info .h2 { margin-bottom: 1.5rem; }
   .contact__info .lead { margin-bottom: 2.5rem; }
-  .contact__list { display: grid; gap: 0; border-top: 1px solid var(--c-line); margin-bottom: 2.5rem; list-style: none; padding: 0; }
+  .contact__list { display: grid; border-top: 1px solid var(--c-line); list-style: none; padding: 0; }
   .contact__list li { border-bottom: 1px solid var(--c-line); }
-  .contact__item { display: flex; align-items: center; gap: 1.25rem; padding: 1.25rem 0; }
+  .contact__item { display: flex; align-items: center; gap: 1.25rem; padding: 1.1rem 0; }
   a.contact__item { transition: padding-left 0.4s var(--ease-out); }
   a.contact__item:hover { padding-left: 0.5rem; }
   a.contact__item:hover .contact__value { color: var(--c-yellow); }
   .contact__icon { width: 52px; height: 52px; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgba(245,179,1,0.1); color: var(--c-yellow); }
+  .contact__icon--wa { background: rgba(37,211,102,0.12); color: var(--c-whatsapp); }
   .contact__label { display: block; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted-dark); }
   .contact__value { display: block; font-size: 1.2rem; font-weight: 750; transition: color 0.2s; }
   .contact__value--mail { font-size: clamp(0.84rem, 0.6rem + 1.2vw, 1.02rem); overflow-wrap: anywhere; }
-  .contact__wa { display: grid; gap: 1rem; justify-items: start; padding: 1.5rem; border: 1px solid rgba(37,211,102,0.25); background: rgba(37,211,102,0.05); border-radius: var(--radius); }
-  .contact__wa p { color: var(--text-muted-dark); font-size: var(--fs-sm); }
-  .contact__form {
+
+  .contact__card {
     position: relative;
-    padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+    padding: clamp(1.75rem, 1rem + 3vw, 3.25rem);
     background: var(--c-charcoal);
     border: 1px solid var(--c-line-soft);
-    border-top: 3px solid var(--c-yellow);
+    border-top: 3px solid var(--c-whatsapp);
     border-radius: var(--radius);
     box-shadow: 0 40px 80px -40px rgba(0,0,0,0.8);
   }
-  .contact__form-head { margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--c-line-soft); }
-  .contact__form-head p { color: var(--text-muted-dark); font-size: var(--fs-sm); margin-top: 0.35rem; }
+  .contact__card-icon { width: 68px; height: 68px; display: grid; place-items: center; border-radius: 50%; background: var(--c-whatsapp); color: #fff; margin-bottom: 1.5rem; }
+  .contact__card .h3 { margin-bottom: 0.85rem; }
+  .contact__card-text { color: var(--text-muted-dark); font-size: var(--fs-lg); margin-bottom: 1.5rem; }
+  .contact__card-sub { font-weight: 750; font-size: 0.92rem; margin-bottom: 0.75rem; }
+  .contact__tips { display: grid; gap: 0.6rem; list-style: none; padding: 0; margin-bottom: 2rem; }
+  .contact__tips li { display: flex; gap: 0.7rem; align-items: flex-start; color: var(--c-grey-300); font-size: 0.97rem; }
+  .contact__tips :global(svg) { color: var(--c-whatsapp); flex: none; margin-top: 0.2rem; }
+  .contact__actions { display: grid; gap: 0.75rem; }
+  .contact__wa-btn { min-height: 3.9rem; font-size: 1.02rem; }
+  .contact__note { margin-top: 1rem; text-align: center; font-size: var(--fs-xs); color: var(--text-muted-dark); }
   @media (max-width: 1000px) { .contact__grid { grid-template-columns: 1fr; } }
-  @media (max-width: 480px) { .contact__wa .btn { width: 100%; } }
 </style>

@@ -9,6 +9,7 @@ import WhyUs from '../components/sections/WhyUs.astro';
 import ProjectsGallery from '../components/sections/ProjectsGallery.astro';
 import ProcessTimeline from '../components/sections/ProcessTimeline.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
+import ReviewsSection from '../components/sections/ReviewsSection.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
 import heroImg from '../assets/images/hero-betonboren.jpg';
 import { homeFaq } from '../data/faq';
@@ -31,6 +32,7 @@ const heroPreload = await getImage({ src: heroImg, format: 'avif', widths: [640,
   <AboutSection />
   <WhyUs />
   <ProjectsGallery limit={6} showFilters={false} />
+  <ReviewsSection />
   <ProcessTimeline />
   <ContactSection />
   <FaqSection items={homeFaq} title="Veelgestelde vragen" eyebrow="Goed om te weten" />

@@ -16,7 +16,7 @@ export interface Service {
   number: string;
   /** Naam zoals in navigatie en kaarten */
   name: string;
-  /** Waarde in het offerteformulier */
+  /** Korte dienstnaam (o.a. voor het WhatsApp-offertebericht) */
   formValue: string;
   icon: IconName;
   image: ImageMetadata;
@@ -153,7 +153,7 @@ export const services: Service[] = [
       },
       {
         q: 'Hoe vraag ik een offerte aan voor betonzagen?',
-        a: 'Vul het offerteformulier in of stuur ons een bericht via WhatsApp. Vermeld de gewenste afmetingen, de locatie en voeg indien mogelijk foto’s toe.',
+        a: 'Stuur ons een bericht via WhatsApp of bel ons. Vermeld de gewenste afmetingen, de locatie en voeg indien mogelijk foto’s toe.',
       },
     ],
     related: ['betonboringen', 'sloopwerkzaamheden'],
@@ -252,7 +252,7 @@ export const services: Service[] = [
     faq: [
       {
         q: 'Wat voor sloopwerk voeren jullie uit?',
-        a: 'Wij verzorgen sloopwerkzaamheden aan beton en steenachtige onderdelen, vaak in combinatie met betonzagen en betonboren. Beschrijf uw situatie in het offerteformulier, dan laten we weten wat we voor u kunnen doen.',
+        a: 'Wij verzorgen sloopwerkzaamheden aan beton en steenachtige onderdelen, vaak in combinatie met betonzagen en betonboren. Beschrijf uw situatie via WhatsApp of telefonisch, dan laten we weten wat we voor u kunnen doen.',
       },
       {
         q: 'Wie zorgt voor het afvoeren van het sloopafval?',

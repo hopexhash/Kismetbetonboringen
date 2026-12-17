@@ -8,11 +8,11 @@ Ontwerp en ontwikkeling: [WeAreHopi.nl](https://wearehopi.nl).
 | Onderdeel | Keuze |
 | --- | --- |
 | Framework | [Astro](https://astro.build) 7 – statische HTML, vrijwel geen JavaScript |
-| Hosting | Vercel (`@astrojs/vercel`): statische pagina's + één serverless functie voor het formulier |
+| Hosting | Vercel – volledig statische site (geen serverfuncties) |
 | Styling | Eigen CSS-design-system (`src/styles/global.css`) + component-scoped CSS |
 | Lettertype | Manrope Variable, self-hosted via `@fontsource-variable/manrope` |
 | Afbeeldingen | `astro:assets` → automatisch AVIF/WebP, responsive `srcset`, lazy loading |
-| Formulier | `POST /api/offerte/` → e-mail via [Resend](https://resend.com) |
+| Contact | Uitsluitend WhatsApp (vooringevulde berichten) en telefoon – geen formulier |
 | SEO | Canonicals, Open Graph, sitemap, robots.txt, JSON-LD (LocalBusiness, Service, FAQPage, BreadcrumbList) |
 
 Lighthouse (mobiel, productiebuild): Performance 99–100 · Accessibility 100 · Best Practices 100 · SEO 100.
@@ -30,44 +30,31 @@ npm run build            # type-check + productiebuild
 
 | URL | Inhoud |
 | --- | --- |
-| `/` | Homepage: hero met WhatsApp-CTA, diensten, over ons, waarom Kismet, projecten, werkwijze, offerteformulier, FAQ |
+| `/` | Homepage: hero met WhatsApp-CTA, diensten, over ons, waarom Kismet, projecten, werkwijze, Werkspot-reviews, contact (WhatsApp/telefoon), FAQ |
 | `/diensten/` | Overzicht diensten |
 | `/diensten/betonboringen/` · `/diensten/betonzagen/` · `/diensten/betonfrezen/` · `/diensten/sloopwerkzaamheden/` | Dienstpagina's met eigen SEO, toepassingen, aanpak, voordelen, FAQ, gerelateerde diensten |
 | `/over-ons/` · `/werkwijze/` · `/projecten/` · `/contact/` | Overige hoofdpagina's |
 | `/privacyverklaring/` · `/cookiebeleid/` | Juridisch |
-| `/bedankt/` | Bevestiging na verzenden zonder JavaScript (noindex) |
 
 Teksten staan centraal in `src/data/` (diensten, FAQ, projecten) en bedrijfsgegevens in `src/config/site.ts`.
 
-## Offerteformulier configureren (verplicht vóór livegang)
+## Contact & offertes
 
-Het formulier verstuurt échte e-mails. Zonder configuratie geeft het een duidelijke foutmelding met
-telefoon/WhatsApp als alternatief (er wordt nooit een nep-succesmelding getoond).
+Er is bewust **geen contactformulier**: alle offerteknoppen openen WhatsApp met een vooringevuld bericht
+(`quoteUrl()` in `src/config/site.ts`; op dienstpagina's met de naam van de dienst erin). Daarnaast staat overal
+het telefoonnummer. De zwevende WhatsApp-knop toont na enkele seconden een wegklikbaar tekstballonnetje.
 
-1. Maak een account op [resend.com](https://resend.com) en verifieer het domein (bijv. `kismetbetonboringen.nl`) onder **Domains** (DNS-records toevoegen).
-2. Maak een API-key aan.
-3. Zet in Vercel → *Project → Settings → Environment Variables*:
+## Werkspot-reviews
 
-| Variabele | Verplicht | Voorbeeld |
-| --- | --- | --- |
-| `RESEND_API_KEY` | ja | `re_...` |
-| `MAIL_FROM` | ja | `Kismet Website <offerte@kismetbetonboringen.nl>` |
-| `MAIL_TO` | nee | `betonboringen.kismet@hotmail.com` (standaard) – meerdere adressen komma-gescheiden |
-| `SEND_CONFIRMATION` | nee | `true` = aanvrager ontvangt een ontvangstbevestiging |
-| `PUBLIC_SITE_URL` | aanbevolen | `https://kismetbetonboringen.nl` |
-
-De aanvraag komt binnen met alle velden, de foto's als bijlage en *reply-to* op het adres van de klant.
-
-**Spambeveiliging:** honeypot-veld, minimale invultijd, rate limiting per IP, origin-controle en linkfilter.
-Optioneel (aanbevolen bij spam): Cloudflare Turnstile via `PUBLIC_TURNSTILE_SITE_KEY` + `TURNSTILE_SECRET_KEY`.
-
-**Foto's:** maximaal 5, worden in de browser verkleind (max. 1800 px, JPEG) en mogen samen maximaal 4 MB zijn
-(limiet van Vercel-functies).
+`src/data/reviews.ts` bevat de link naar het Werkspot-profiel en de gemiddelde beoordeling (4,9/5).
+- Controleer de beoordeling periodiek op Werkspot en pas `rating` aan; vul `reviewCount` pas in als het aantal is gecontroleerd.
+- Voeg echte reviews letterlijk toe aan `reviews` (tekst, naam, plaats, klus, datum); de reviewkaarten verschijnen automatisch.
+- Er wordt bewust geen `aggregateRating` in de structured data gezet (Google staat zelfgeplaatste reviews van derden niet toe als rich result).
 
 ## Google
 
 - **Search Console:** zet de verificatiecode in `PUBLIC_GSC_VERIFICATION` (alleen de `content`-waarde van de HTML-tag) of verifieer via DNS. Dien daarna `https://<domein>/sitemap-index.xml` in.
-- **Analytics (GA4):** zet `PUBLIC_GA_ID=G-XXXXXXXXXX`. Er verschijnt dan automatisch een cookiemelding; Analytics laadt pas na toestemming. Het formulier stuurt bij succes het event `generate_lead`.
+- **Analytics (GA4):** zet `PUBLIC_GA_ID=G-XXXXXXXXXX`. Er verschijnt dan automatisch een cookiemelding; Analytics laadt pas na toestemming.
 
 ## Afbeeldingen vervangen
 

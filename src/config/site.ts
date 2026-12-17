@@ -1,6 +1,6 @@
 /**
  * Centrale bedrijfs- en site-instellingen.
- * Pas gegevens hier aan; ze worden overal (header, footer, schema, formulieren) hergebruikt.
+ * Pas gegevens hier aan; ze worden overal (header, footer, schema) hergebruikt.
  */
 export const SITE_URL = (import.meta.env.PUBLIC_SITE_URL || 'https://kismetbetonboringen.nl').replace(/\/$/, '');
 
@@ -28,6 +28,18 @@ export const company = {
 
 export const WHATSAPP_MESSAGE =
   'Hallo Kismet Betonboringen, ik wil graag meer informatie ontvangen over jullie werkzaamheden.';
+
+/** Vooringevuld bericht voor offerteaanvragen via WhatsApp */
+export const WHATSAPP_QUOTE_MESSAGE =
+  'Hallo Kismet Betonboringen, ik wil graag een offerte aanvragen. Het gaat om de volgende werkzaamheden: ';
+
+export function quoteUrl(service?: string) {
+  return whatsappUrl(
+    service
+      ? `Hallo Kismet Betonboringen, ik wil graag een offerte aanvragen voor ${service.toLowerCase()}. Het gaat om: `
+      : WHATSAPP_QUOTE_MESSAGE,
+  );
+}
 
 export function whatsappUrl(message: string = WHATSAPP_MESSAGE) {
   return `https://wa.me/31641569123?text=${encodeURIComponent(message)}`;

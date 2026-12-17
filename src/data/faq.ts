@@ -7,7 +7,7 @@ export const homeFaq: FaqItem[] = [
   },
   {
     q: 'Kan ik een vrijblijvende offerte aanvragen?',
-    a: 'Ja. Via het offerteformulier, telefonisch of via WhatsApp kunt u vrijblijvend een offerte aanvragen. Wij nemen contact met u op om de werkzaamheden te bespreken.',
+    a: 'Ja. Via WhatsApp of telefonisch kunt u vrijblijvend een offerte aanvragen. Wij nemen contact met u op om de werkzaamheden te bespreken.',
   },
   {
     q: 'Voor wie werken jullie?',
