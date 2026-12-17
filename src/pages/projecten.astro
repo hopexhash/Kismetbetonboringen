@@ -2,17 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import ProjectsGallery from '../components/sections/ProjectsGallery.astro';
+import ReviewsSection from '../components/sections/ReviewsSection.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
-import heroImg from '../assets/images/project-02.jpg';
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Projecten', href: '/projecten/' }];
 ---
 <BaseLayout
   title="Projecten | Betonboringen & zaagwerk Amsterdam | Kismet"
   description="Bekijk het werk van Kismet Betonboringen: betonboringen, betonzagen, betonfrezen en sloopwerk in Amsterdam en omgeving."
-  transparentHeader
   breadcrumbs={crumbs}
 >
-  <PageHero eyebrow="Projecten" title="Bekijk ons werk." lead="Een overzicht van de werkzaamheden die wij uitvoeren. Filter op categorie om gericht te bekijken." image={heroImg} crumbs={crumbs} />
-  <ProjectsGallery showLink={false} eyebrow="Realisaties" title="Een greep uit ons werk." />
-  <CtaBand title="Een vergelijkbaar project?" text="Vertel ons over uw situatie. Wij denken graag mee en maken een passende offerte." />
+  <PageHero eyebrow="Projecten" title="Bekijk ons werk" lead="Een greep uit de werkzaamheden die Kismet Betonboringen uitvoert." crumbs={crumbs} />
+  <ProjectsGallery showLink={false} showEmpty title="Een greep uit de praktijk" />
+  <ReviewsSection />
+  <CtaBand title="Een vergelijkbare klus?" text="Vertel ons over uw situatie. Wij denken graag mee en maken een passende offerte." />
 </BaseLayout>

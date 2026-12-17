@@ -3,25 +3,23 @@ import ServiceCard from '../ServiceCard.astro';
 import { services } from '../../data/services';
 ---
 <section class="section" id="diensten" aria-labelledby="diensten-title">
-  <div class="container container--wide">
-    <div class="section-head section-head--split">
-      <div data-reveal>
-        <p class="eyebrow">Onze specialismen</p>
-        <h2 id="diensten-title" class="h2">Vakkundig werk voor iedere betonuitdaging.</h2>
-      </div>
-      <p class="lead" data-reveal style="--reveal-delay:120">
-        Van nauwkeurige boorwerkzaamheden tot professioneel zaag- en sloopwerk. Kismet Betonboringen helpt u met
-        praktische oplossingen en vakkundige uitvoering.
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Diensten</p>
+      <h2 id="diensten-title" class="h2">Boren, zagen, frezen en slopen</h2>
+      <p class="lead">
+        Van één boring voor een afvoer tot een opening in een betonvloer: u vertelt wat er moet gebeuren, wij voeren het
+        vakkundig uit.
       </p>
     </div>
-    <div class="services-grid">
-      {services.map((s, i) => <ServiceCard service={s} delay={i * 110} />)}
-    </div>
+    <ul role="list" class="services-grid">
+      {services.map((s) => <li><ServiceCard service={s} /></li>)}
+    </ul>
   </div>
 </section>
 
 <style>
-  .services-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 0.6rem + 1vw, 1.5rem); }
-  @media (max-width: 1200px) { .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 640px) { .services-grid { grid-template-columns: 1fr; } }
+  .services-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+  @media (max-width: 1100px) { .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .services-grid { grid-template-columns: 1fr; } }
 </style>

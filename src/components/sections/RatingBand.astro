@@ -1,0 +1,44 @@
+---
+import Icon from '../Icon.astro';
+import { werkspot, ratingLabel } from '../../data/reviews';
+const score = ratingLabel.split('/')[0];
+---
+<section class="section section--tight rband-wrap" aria-labelledby="rband-title">
+  <div class="container">
+    <div class="rband">
+      <div class="rband__text">
+        <span class="stars rband__stars" aria-hidden="true">★★★★★</span>
+        <h2 id="rband-title" class="h2">Klanten geven ons 5 sterren</h2>
+        <p class="lead">Gemiddeld {score} van 5, op basis van {werkspot.reviewCount} beoordelingen op Werkspot.</p>
+        <div class="btn-row">
+          <a href="#reviews" class="btn btn--dark">Lees wat klanten zeggen <Icon name="arrow" /></a>
+          <a href={werkspot.reviewsUrl} class="btn btn--outline" target="_blank" rel="noopener">Bekijk op Werkspot</a>
+        </div>
+      </div>
+      <dl class="rband__stats">
+        <div class="rband__stat"><dt>gemiddelde score, van 5</dt><dd>{score}</dd></div>
+        <div class="rband__stat"><dt>beoordelingen op Werkspot</dt><dd>{werkspot.reviewCount}</dd></div>
+        <div class="rband__stat rband__stat--wide"><dt>gevestigd in Amsterdam, actief in de regio</dt><dd>Amsterdam</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rband {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 1rem + 3vw, 3.5rem); align-items: center;
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+    background: var(--c-yellow-soft);
+    border: 1px solid #f3e2ad;
+    border-radius: var(--radius-lg);
+  }
+  .rband__stars { font-size: 1.5rem; display: block; margin-bottom: 0.5rem; }
+  .rband .h2 { margin-bottom: 0.6rem; }
+  .rband .lead { margin-bottom: 1.5rem; color: #4d4a40; }
+  .rband__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+  .rband__stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 1.25rem 1.4rem; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+  .rband__stat--wide { grid-column: 1 / -1; }
+  .rband__stat dd { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+  .rband__stat dt { color: var(--c-muted); font-size: 0.9rem; }
+  @media (max-width: 860px) { .rband { grid-template-columns: 1fr; } }
+</style>

@@ -1,116 +1,62 @@
 ---
 import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
-import { projects, projectCategories } from '../../data/projects';
+import { projects } from '../../data/projects';
+import { quoteUrl } from '../../config/site';
 
-interface Props { limit?: number; showFilters?: boolean; showLink?: boolean; headingLevel?: 'h1' | 'h2'; title?: string; eyebrow?: string }
-const { limit, showFilters = true, showLink = true, headingLevel: H = 'h2', title = 'Bekijk ons werk.', eyebrow = 'Projecten & realisaties' } = Astro.props;
+interface Props { limit?: number; showLink?: boolean; headingLevel?: 'h1' | 'h2'; title?: string; eyebrow?: string; showEmpty?: boolean }
+const { limit, showLink = true, headingLevel: H = 'h2', title = 'Een greep uit de praktijk', eyebrow = 'Ons werk', showEmpty = false } = Astro.props;
 const items = limit ? projects.slice(0, limit) : projects;
-const hasIllustrative = items.some((p) => p.illustrative);
 ---
-<section class="section section--charcoal gallery" aria-labelledby="projects-title" data-gallery>
-  <div class="container container--wide">
-    <div class="section-head section-head--split">
-      <div>
-        <p class="eyebrow" data-reveal>{eyebrow}</p>
-        <H id="projects-title" class="h2" data-reveal style="--reveal-delay:80">{title}</H>
+{(items.length > 0 || showEmpty) && (
+  <section class="section gallery" id="werk" aria-labelledby="projects-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{eyebrow}</p>
+        <H id="projects-title" class="h2">{title}</H>
+        {items.length > 0 && <p class="lead">Foto’s van werk dat wij hebben uitgevoerd.</p>}
       </div>
-      <div class="gallery__intro" data-reveal style="--reveal-delay:160">
-        <p class="lead">Een greep uit de werkzaamheden die wij uitvoeren: van boringen en zaagwerk tot freeswerk en gecontroleerd sloopwerk.</p>
-      </div>
-    </div>
 
-    {showFilters && (
-      <div class="gallery__filters" role="group" aria-label="Filter op categorie" data-reveal>
-        <button type="button" class="chip" aria-pressed="true" data-filter="all">Alles</button>
-        {projectCategories.map((c) => (
-          <button type="button" class="chip" aria-pressed="false" data-filter={c}>{c}</button>
-        ))}
-      </div>
-    )}
-
-    <ul role="list" class="gallery__grid">
-      {items.map((p, i) => (
-        <li class={`gallery__item gallery__item--${p.orientation}`} data-category={p.category} data-reveal style={`--reveal-delay:${(i % 3) * 100}`}>
-          <figure class="gallery__fig media media--zoom">
-            <Picture src={p.image} alt={p.alt} formats={['avif', 'webp']} widths={[480, 720, 1000]} sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 31vw" loading="lazy" decoding="async" />
-            {p.illustrative && <span class="tag-illustrative">Sfeerbeeld</span>}
-            <figcaption class="gallery__cap">
-              <span class="gallery__cat">{p.category}</span>
-              <span class="gallery__title">{p.title}</span>
-              {p.description && <span class="gallery__desc">{p.description}</span>}
-            </figcaption>
-          </figure>
-        </li>
-      ))}
-    </ul>
-
-    <div class="gallery__foot">
-      {hasIllustrative && (
-        <p class="gallery__note">De getoonde beelden zijn sfeerbeelden ter illustratie van onze werkzaamheden.</p>
+      {items.length > 0 ? (
+        <ul role="list" class="gallery__grid">
+          {items.map((p, i) => (
+            <li class={`gallery__item ${i === 0 ? 'gallery__item--wide' : ''}`}>
+              <a href={p.image.src} class="gallery__link media" target="_blank" rel="noopener" aria-label={`${p.alt} – groot bekijken`}>
+                <Picture src={p.image} alt={p.alt} formats={['avif', 'webp']} widths={[400, 640, 960]} sizes="(max-width: 640px) 46vw, 300px" loading="lazy" decoding="async" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="gallery__empty card">
+          <span class="icon-box"><Icon name="image" size={22} /></span>
+          <div>
+            <p><strong>Foto’s van ons werk volgen binnenkort.</strong></p>
+            <p class="muted">Benieuwd naar een vergelijkbare klus? Stuur ons een appje, dan laten we graag voorbeelden zien.</p>
+          </div>
+          <a href={quoteUrl()} class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener">Stuur een appje</a>
+        </div>
       )}
-      {showLink && <a href="/projecten/" class="btn btn--outline">Alle projecten <Icon name="arrow" class="btn__arrow" /></a>}
+
+      {showLink && items.length > 0 && limit && projects.length > limit && (
+        <p class="gallery__foot"><a href="/projecten/" class="link-arrow">Bekijk al ons werk <Icon name="arrow" /></a></p>
+      )}
     </div>
-  </div>
-</section>
+  </section>
+)}
 
 <style>
-  .gallery__filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
-  .chip {
-    padding: 0.6rem 1.1rem; min-height: 44px;
-    border: 1px solid var(--c-line); border-radius: 999px;
-    font-size: 0.88rem; font-weight: 700; color: var(--text-muted-dark);
-    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  .gallery__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+  .gallery__item--wide { grid-column: span 2; grid-row: span 2; }
+  .gallery__link { display: block; height: 100%; aspect-ratio: 1; border-radius: var(--radius); }
+  .gallery__item--wide .gallery__link { aspect-ratio: auto; }
+  .gallery__link:hover :global(img) { opacity: 0.88; }
+  .gallery__empty { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; padding: 1.5rem; }
+  .gallery__empty > div { flex: 1 1 280px; }
+  .gallery__foot { margin-top: 1.5rem; }
+  @media (max-width: 760px) {
+    .gallery__grid { grid-template-columns: 1fr 1fr; }
+    .gallery__item--wide { grid-column: 1 / -1; grid-row: auto; }
+    .gallery__item--wide .gallery__link { aspect-ratio: 4 / 3; }
   }
-  .chip:hover { color: var(--c-white); border-color: var(--c-grey-700); }
-  .chip[aria-pressed='true'] { background: var(--c-yellow); border-color: var(--c-yellow); color: var(--c-black); }
-
-  .gallery__grid { columns: 3; column-gap: 1.25rem; list-style: none; padding: 0; }
-  .gallery__item { break-inside: avoid; margin-bottom: 1.25rem; }
-  .gallery__item[hidden] { display: none; }
-  .gallery__fig { border-radius: var(--radius); }
-  .gallery__item--portrait .gallery__fig { aspect-ratio: 4 / 5; }
-  .gallery__item--landscape .gallery__fig { aspect-ratio: 3 / 2; }
-  .gallery__fig::after {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0) 100%);
-    transition: opacity 0.5s;
-  }
-  .gallery__cap {
-    position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
-    display: grid; gap: 0.25rem;
-    padding: 1.5rem;
-  }
-  .gallery__cat { font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-yellow); }
-  .gallery__title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
-  .gallery__desc {
-    font-size: var(--fs-sm); color: var(--c-grey-300);
-    max-height: 0; opacity: 0; overflow: hidden;
-    transition: max-height 0.5s var(--ease-out), opacity 0.5s;
-  }
-  .gallery__fig:hover .gallery__desc { max-height: 4em; opacity: 1; }
-  @media (hover: none) { .gallery__desc { max-height: none; opacity: 1; } }
-
-  .gallery__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 2rem; }
-  .gallery__note { font-size: var(--fs-xs); color: var(--text-muted-dark); }
-  @media (max-width: 1100px) { .gallery__grid { columns: 2; } }
-  @media (max-width: 640px) { .gallery__grid { columns: 1; } }
 </style>
-
-<script>
-  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
-    const chips = gallery.querySelectorAll<HTMLButtonElement>('[data-filter]');
-    const items = gallery.querySelectorAll<HTMLElement>('[data-category]');
-    chips.forEach((chip) =>
-      chip.addEventListener('click', () => {
-        const f = chip.dataset.filter;
-        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-        items.forEach((it) => {
-          const show = f === 'all' || it.dataset.category === f;
-          it.hidden = !show;
-          if (show) it.classList.add('is-visible');
-        });
-      }),
-    );
-  });
-</script>

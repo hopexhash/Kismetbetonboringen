@@ -9,7 +9,6 @@
     "build": "astro check && astro build",
     "build:fast": "astro build",
     "preview": "astro preview",
-    "images:placeholders": "node scripts/generate-placeholders.mjs",
     "astro": "astro"
   },
   "dependencies": {

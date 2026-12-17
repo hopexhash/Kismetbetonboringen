@@ -5,9 +5,9 @@ interface Props { title: string; description: string; heading: string; lead: str
 const { title, description, heading, lead, path, updated } = Astro.props;
 const crumbs = [{ label: 'Home', href: '/' }, { label: heading, href: path }];
 ---
-<BaseLayout title={title} description={description} transparentHeader breadcrumbs={crumbs}>
+<BaseLayout title={title} description={description} breadcrumbs={crumbs}>
   <PageHero eyebrow="Juridisch" title={heading} lead={lead} crumbs={crumbs} />
-  <section class="section section--light">
+  <section class="section">
     <div class="container container--narrow">
       <p class="legal-updated">Laatst bijgewerkt: {updated}</p>
       <div class="prose legal"><slot /></div>
@@ -15,7 +15,5 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: heading, href: path }];
   </section>
 </BaseLayout>
 <style>
-  .legal-updated { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted-light); margin-bottom: 2rem; }
-  .legal :global(h2:first-child) { margin-top: 0; }
-  .legal :global(p), .legal :global(li) { font-size: var(--fs-base) !important; }
+  .legal-updated { font-size: 0.9rem; color: var(--c-muted); margin-bottom: 1.5rem; }
 </style>

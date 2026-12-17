@@ -12,37 +12,16 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 <BaseLayout
   title="Contact & offerte | Kismet Betonboringen Amsterdam"
   description="Neem contact op met Kismet Betonboringen in Amsterdam. Bel 06 41569123, stuur een WhatsApp-bericht of vraag vrijblijvend een offerte aan voor betonboren, zagen, frezen of sloopwerk."
-  transparentHeader
   breadcrumbs={crumbs}
 >
-  <PageHero eyebrow="Contact" title="Vraag vrijblijvend een offerte aan." lead="Stuur een WhatsApp-bericht of bel ons direct. Wij reageren zo snel mogelijk." crumbs={crumbs} />
+  <PageHero eyebrow="Contact" title="Contact met Kismet Betonboringen" lead="Stuur een WhatsApp-bericht of bel ons direct. Wij reageren zo snel mogelijk." crumbs={crumbs} />
   <ContactSection />
 
-  <section class="section section--charcoal section--tight" aria-labelledby="company-title">
-    <div class="container container--wide cdata">
-      <h2 id="company-title" class="h4">Bedrijfsgegevens</h2>
-      <address class="cdata__addr">
-        <strong>{company.name}</strong>
-        <span>{company.address.street}</span>
-        <span>{company.address.postalCode} {company.address.city}</span>
-      </address>
-      <dl class="cdata__ids">
-        <div><dt>KvK</dt><dd>{company.kvk}</dd></div>
-        <div><dt>BTW</dt><dd>{company.btw}</dd></div>
-      </dl>
-      <a href={mapsUrl} class="link-arrow" target="_blank" rel="noopener">Bekijk op Google Maps <Icon name="arrow-up-right" /></a>
-    </div>
-  </section>
+  <div class="container maps"><a href={mapsUrl} class="link-arrow" target="_blank" rel="noopener">Bekijk ons adres op Google Maps <Icon name="arrow-up-right" /></a></div>
 
   <FaqSection items={homeFaq} light />
 </BaseLayout>
 
 <style>
-  .cdata { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; }
-  .cdata__addr { display: grid; font-style: normal; color: var(--text-muted-dark); }
-  .cdata__addr strong { color: var(--c-white); }
-  .cdata__ids { display: grid; gap: 0.25rem; color: var(--text-muted-dark); }
-  .cdata__ids div { display: flex; gap: 0.75rem; }
-  .cdata__ids dt { color: var(--c-white); font-weight: 700; min-width: 2.5rem; }
-  .cdata__ids dd { margin: 0; }
+  .maps { margin-top: -2rem; padding-bottom: 2rem; }
 </style>

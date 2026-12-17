@@ -1,39 +1,36 @@
 ---
-import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHero from '../components/sections/HomeHero.astro';
-import TrustBar from '../components/sections/TrustBar.astro';
 import ServicesSection from '../components/sections/ServicesSection.astro';
+import RatingBand from '../components/sections/RatingBand.astro';
 import AboutSection from '../components/sections/AboutSection.astro';
 import WhyUs from '../components/sections/WhyUs.astro';
+import JobsSection from '../components/sections/JobsSection.astro';
 import ProjectsGallery from '../components/sections/ProjectsGallery.astro';
-import ProcessTimeline from '../components/sections/ProcessTimeline.astro';
-import ContactSection from '../components/sections/ContactSection.astro';
 import ReviewsSection from '../components/sections/ReviewsSection.astro';
+import ProcessTimeline from '../components/sections/ProcessTimeline.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
-import heroImg from '../assets/images/hero-betonboren.jpg';
+import CtaBand from '../components/sections/CtaBand.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
 import { homeFaq } from '../data/faq';
 import { faqSchema } from '../lib/schema';
-
-// Preload van het hero-beeld (LCP) – zelfde breedtes als in HomeHero
-const heroPreload = await getImage({ src: heroImg, format: 'avif', widths: [640, 960, 1280, 1920, 2560] });
 ---
 <BaseLayout
   title="Betonboringen Amsterdam | Betonboren, zagen & frezen | Kismet"
-  description="Kismet Betonboringen uit Amsterdam: professioneel betonboren, betonzagen, betonfrezen en sloopwerk voor particulieren, aannemers en bedrijven. Vraag vrijblijvend een offerte aan."
+  description="Kismet Betonboringen uit Amsterdam: professioneel betonboren, betonzagen, betonfrezen en sloopwerk voor particulieren, aannemers en bedrijven. 4,9/5 op Werkspot. Vraag vrijblijvend een offerte aan."
   canonicalPath="/"
-  transparentHeader
   schema={[faqSchema(homeFaq)]}
-  preloadImage={{ href: heroPreload.src, srcset: heroPreload.srcSet.attribute, sizes: '100vw', type: 'image/avif' }}
 >
   <HomeHero />
-  <TrustBar />
   <ServicesSection />
+  <RatingBand />
   <AboutSection />
   <WhyUs />
-  <ProjectsGallery limit={6} showFilters={false} />
+  <JobsSection />
+  <ProjectsGallery limit={9} />
   <ReviewsSection />
   <ProcessTimeline />
+  <FaqSection items={homeFaq} light />
+  <CtaBand />
   <ContactSection />
-  <FaqSection items={homeFaq} title="Veelgestelde vragen" eyebrow="Goed om te weten" />
 </BaseLayout>

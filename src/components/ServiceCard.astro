@@ -3,55 +3,47 @@ import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import type { Service } from '../data/services';
 import { serviceUrl } from '../data/services';
+import { quoteUrl } from '../config/site';
 
-interface Props { service: Service; delay?: number; headingLevel?: 'h2' | 'h3' }
-const { service: s, delay = 0, headingLevel: H = 'h3' } = Astro.props;
+interface Props { service: Service; headingLevel?: 'h2' | 'h3' }
+const { service: s, headingLevel: H = 'h3' } = Astro.props;
 ---
-<article class="scard" data-reveal style={`--reveal-delay:${delay}`}>
-  <a href={serviceUrl(s.slug)} class="scard__link" aria-label={`${s.formValue} – meer informatie`}>
-    <div class="scard__media media media--zoom">
-      <Picture src={s.image} alt={s.imageAlt} formats={['avif', 'webp']} widths={[400, 640, 900]} sizes="(max-width: 700px) 92vw, (max-width: 1200px) 46vw, 320px" loading="lazy" decoding="async" />
+<article class="scard card">
+  {s.image ? (
+    <a href={serviceUrl(s.slug)} class="scard__media media" tabindex="-1" aria-hidden="true">
+      <Picture src={s.image} alt="" formats={['avif', 'webp']} widths={[400, 640, 900]} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 290px" loading="lazy" decoding="async" />
+      <span class="scard__badge"><Icon name={s.icon} size={22} /></span>
+    </a>
+  ) : (
+    <span class="scard__icon icon-box"><Icon name={s.icon} size={24} /></span>
+  )}
+  <div class="scard__body">
+    <H class="scard__title"><a href={serviceUrl(s.slug)}>{s.formValue}</a></H>
+    <p class="scard__text">{s.short}</p>
+    <div class="scard__links">
+      <a href={serviceUrl(s.slug)} class="link-arrow">Meer informatie <Icon name="arrow" /></a>
+      <a href={quoteUrl(s.formValue)} class="scard__quote" target="_blank" rel="noopener">Offerte aanvragen</a>
     </div>
-    <div class="scard__body">
-      <div class="scard__top">
-        <span class="num">{s.number}</span>
-        <span class="scard__icon"><Icon name={s.icon} size={22} /></span>
-      </div>
-      <H class="scard__title">{s.formValue}</H>
-      <p class="scard__text">{s.short}</p>
-      <span class="scard__more">Meer informatie <Icon name="arrow" size={18} /></span>
-    </div>
-  </a>
+  </div>
 </article>
 
 <style>
-  .scard { height: 100%; }
-  .scard__link {
-    position: relative;
-    display: flex; flex-direction: column; height: 100%;
-    background: var(--c-charcoal);
-    border: 1px solid var(--c-line-soft);
-    border-radius: var(--radius);
-    overflow: hidden;
-    transition: border-color 0.4s, transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+  .scard { display: flex; flex-direction: column; overflow: hidden; height: 100%; transition: box-shadow 0.2s, border-color 0.2s; }
+  .scard:hover { box-shadow: var(--shadow); border-color: var(--c-line-strong); }
+  .scard__media { position: relative; display: block; aspect-ratio: 4 / 3; }
+  .scard__badge {
+    position: absolute; right: 1rem; bottom: -24px;
+    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+    background: var(--c-yellow); color: var(--c-ink); box-shadow: var(--shadow);
   }
-  .scard__link::after {
-    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
-    background: var(--c-yellow); transform: scaleX(0); transform-origin: left;
-    transition: transform 0.6s var(--ease-out);
-  }
-  .scard__link:hover { border-color: rgba(245,179,1,0.35); transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.9); }
-  .scard__link:hover::after { transform: scaleX(1); }
-  .scard__media { aspect-ratio: 4 / 3; }
-  .scard__media :global(img) { filter: grayscale(0.25) contrast(1.05); }
-  .scard__link:hover .scard__media :global(img) { filter: none; }
-  .scard__body { display: flex; flex-direction: column; flex: 1; padding: 1.6rem 1.6rem 1.75rem; }
-  .scard__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; }
-  .scard__icon { color: var(--c-grey-500); transition: color 0.3s; }
-  .scard__link:hover .scard__icon { color: var(--c-yellow); }
-  .scard__title { font-size: var(--fs-h4); margin-bottom: 0.75rem; }
-  .scard__text { color: var(--text-muted-dark); font-size: 0.97rem; line-height: 1.6; margin-bottom: 1.5rem; }
-  .scard__more { margin-top: auto; display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 750; font-size: 0.92rem; }
-  .scard__more :global(svg) { color: var(--c-yellow); transition: transform 0.45s var(--ease-out); }
-  .scard__link:hover .scard__more :global(svg) { transform: translateX(5px); }
+  .scard__media { overflow: visible; }
+  .scard__media :global(picture), .scard__media :global(img) { border-radius: var(--radius) var(--radius) 0 0; }
+  .scard__icon { margin: 1.5rem 1.5rem 0; width: 56px; height: 56px; }
+  .scard__body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem; }
+  .scard__title { font-size: 1.25rem; margin-bottom: 0.5rem; }
+  .scard__title a:hover { color: var(--c-yellow-text); }
+  .scard__text { color: var(--c-muted); font-size: 0.97rem; margin-bottom: 1.25rem; }
+  .scard__links { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+  .scard__quote { font-size: 0.88rem; font-weight: 700; color: var(--c-muted); }
+  .scard__quote:hover { color: var(--c-ink); text-decoration: underline; }
 </style>

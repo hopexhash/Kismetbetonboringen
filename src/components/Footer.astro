@@ -8,8 +8,7 @@ const year = new Date().getFullYear();
 const gaEnabled = Boolean(import.meta.env.PUBLIC_GA_ID);
 ---
 <footer class="footer">
-  <div class="hazard" aria-hidden="true"></div>
-  <div class="container container--wide">
+  <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
         <a href="/" aria-label={`${company.name} – homepage`}><Logo /></a>
@@ -38,7 +37,7 @@ const gaEnabled = Boolean(import.meta.env.PUBLIC_GA_ID);
         <h2 class="footer__title">Contact</h2>
         <ul role="list" class="footer__contact">
           <li><a href={telUrl}><Icon name="phone" size={18} />{company.phoneDisplay}</a></li>
-          <li><a href={mailUrl}><Icon name="mail" size={18} /><span class="footer__email">{company.email}</span></a></li>
+          <li><a href={mailUrl}><Icon name="mail" size={18} /><span class="footer__email" set:html={company.email.replace('@', '<wbr>@')} /></a></li>
           <li><span><Icon name="pin" size={18} />{company.city}</span></li>
         </ul>
       </div>
@@ -70,48 +69,33 @@ const gaEnabled = Boolean(import.meta.env.PUBLIC_GA_ID);
 </footer>
 
 <style>
-  .footer { background: var(--c-black); color: var(--text-muted-dark); font-size: var(--fs-sm); }
-  .footer__top {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 0.7fr)) minmax(270px, 1.25fr) minmax(0, 1fr);
-    gap: 3rem 2.5rem;
-    padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
-  }
-  .footer__brand { display: grid; gap: 1.5rem; align-content: start; max-width: 380px; }
-  .footer__desc { line-height: 1.7; }
-  .footer__title {
-    font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--c-white); margin-bottom: 1.25rem;
-  }
-  .footer__col ul { display: grid; gap: 0.6rem; list-style: none; padding: 0; }
-  .footer__col a { transition: color 0.2s; }
-  .footer__col a:hover { color: var(--c-yellow); }
-  .footer__contact a, .footer__contact span { display: inline-flex; align-items: center; gap: 0.6rem; }
-  .footer__contact :global(svg) { color: var(--c-yellow); flex: none; }
-  .footer__email { overflow-wrap: anywhere; }
-  .footer__address { font-style: normal; line-height: 1.7; }
-  .footer__address strong { color: var(--c-white); font-weight: 700; }
-  .footer__ids { margin-top: 1rem; display: grid; gap: 0.25rem; }
-  .footer__ids div { display: flex; gap: 0.6rem; }
-  .footer__ids dt { color: var(--c-white); font-weight: 700; min-width: 2.5rem; }
-  .footer__ids dd { margin: 0; }
+  .footer { background: var(--c-soft); border-top: 1px solid var(--c-line); padding-top: clamp(3rem, 2rem + 3vw, 4.5rem); }
+  .footer__top { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 0.8fr)) minmax(0, 1.2fr) minmax(0, 1.1fr); gap: 2.5rem 2rem; padding-bottom: 3rem; }
+  .footer__desc { color: var(--c-muted); font-size: 0.95rem; margin: 1.1rem 0 1.4rem; max-width: 40ch; }
+  .footer__title { font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-ink); margin-bottom: 1rem; }
+  .footer__col ul { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+  .footer__col a { color: var(--c-muted); font-size: 0.95rem; }
+  .footer__col a:hover { color: var(--c-ink); text-decoration: underline; }
+  .footer__contact a, .footer__contact span { display: inline-flex; align-items: flex-start; gap: 0.55rem; }
+  .footer__contact :global(svg) { color: var(--c-yellow-text); flex: none; margin-top: 0.2rem; }
+  .footer__contact span { color: var(--c-muted); font-size: 0.95rem; }
+  .footer__email { overflow-wrap: break-word; }
+  .footer__address { font-style: normal; color: var(--c-muted); font-size: 0.95rem; line-height: 1.6; }
+  .footer__address strong { color: var(--c-ink); }
+  .footer__ids { margin-top: 0.85rem; display: grid; gap: 0.2rem; font-size: 0.9rem; }
+  .footer__ids div { display: flex; gap: 0.5rem; }
+  .footer__ids dt { font-weight: 750; min-width: 2.6rem; }
+  .footer__ids dd { color: var(--c-muted); }
   .footer__bottom {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
-    padding-block: 1.75rem calc(1.75rem + 70px);
-    border-top: 1px solid var(--c-line-soft);
-    font-size: var(--fs-xs);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 2rem;
+    padding: 1.5rem 0 calc(1.5rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--c-line-strong);
+    font-size: 0.88rem; color: var(--c-muted);
   }
-  .footer__legal { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0; }
-  .footer__legal a, .footer__cookie-btn { color: var(--text-muted-dark); transition: color 0.2s; font-size: inherit; padding: 0; }
-  .footer__legal a:hover, .footer__cookie-btn:hover, .footer__credit a:hover { color: var(--c-yellow); }
-  .footer__credit a { color: var(--c-white); font-weight: 700; transition: color 0.2s; }
-  @media (min-width: 760px) { .footer__bottom { padding-bottom: 1.75rem; } }
-  @media (max-width: 1180px) {
-    .footer__top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .footer__brand { grid-column: 1 / -1; max-width: 520px; }
-  }
-  @media (max-width: 640px) {
-    .footer__top { grid-template-columns: 1fr 1fr; }
-    .footer__col:nth-last-child(-n+2) { grid-column: 1 / -1; }
-  }
+  .footer__legal { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; list-style: none; padding: 0; }
+  .footer__legal a:hover, .footer__cookie-btn:hover, .footer__credit a:hover { color: var(--c-ink); text-decoration: underline; }
+  .footer__cookie-btn { font-size: inherit; color: inherit; padding: 0; }
+  .footer__credit a { font-weight: 700; color: var(--c-ink); }
+  @media (max-width: 1100px) { .footer__top { grid-template-columns: 1fr 1fr 1fr; } .footer__brand { grid-column: 1 / -1; } }
+  @media (max-width: 640px) { .footer__top { grid-template-columns: 1fr 1fr; } .footer__col:nth-last-child(-n+2) { grid-column: 1 / -1; } }
 </style>

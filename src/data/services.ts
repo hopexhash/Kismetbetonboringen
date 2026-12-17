@@ -1,8 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import imgBoren from '../assets/images/dienst-betonboren.jpg';
-import imgZagen from '../assets/images/dienst-betonzagen.jpg';
-import imgFrezen from '../assets/images/dienst-betonfrezen.jpg';
-import imgSloop from '../assets/images/dienst-sloopwerk.jpg';
+import { photo } from '../lib/photos';
 
 export type IconName = 'drill' | 'saw' | 'mill' | 'demolition';
 
@@ -19,7 +16,8 @@ export interface Service {
   /** Korte dienstnaam (o.a. voor het WhatsApp-offertebericht) */
   formValue: string;
   icon: IconName;
-  image: ImageMetadata;
+  /** Echte foto (src/assets/photos/<slug>.jpg) – ontbreekt deze, dan wordt er geen beeld getoond */
+  image?: ImageMetadata;
   imageAlt: string;
   seoTitle: string;
   metaDescription: string;
@@ -44,7 +42,7 @@ export const services: Service[] = [
     name: 'Betonboren',
     formValue: 'Betonboringen',
     icon: 'drill',
-    image: imgBoren,
+    image: photo('betonboringen'),
     imageAlt: 'Kernboringen in een betonnen wand voor leidingdoorvoeren',
     seoTitle: 'Betonboringen Amsterdam | Betonboren in beton en steen | Kismet',
     metaDescription:
@@ -104,7 +102,7 @@ export const services: Service[] = [
     name: 'Betonzagen',
     formValue: 'Betonzagen',
     icon: 'saw',
-    image: imgZagen,
+    image: photo('betonzagen'),
     imageAlt: 'Strak gezaagde sparing in een betonnen wand',
     seoTitle: 'Betonzagen Amsterdam | Wand- en vloerzagen | Kismet Betonboringen',
     metaDescription:
@@ -164,7 +162,7 @@ export const services: Service[] = [
     name: 'Betonfrezen',
     formValue: 'Betonfrezen',
     icon: 'mill',
-    image: imgFrezen,
+    image: photo('betonfrezen'),
     imageAlt: 'Gefreesde sleuven in beton voor leidingen en installaties',
     seoTitle: 'Betonfrezen Amsterdam | Sleuven frezen in beton | Kismet',
     metaDescription:
@@ -219,7 +217,7 @@ export const services: Service[] = [
     name: 'Sloopwerk',
     formValue: 'Sloopwerk',
     icon: 'demolition',
-    image: imgSloop,
+    image: photo('sloopwerkzaamheden'),
     imageAlt: 'Beton met breukvlakken tijdens gecontroleerd sloopwerk',
     seoTitle: 'Sloopwerk Amsterdam | Gecontroleerde sloopwerkzaamheden | Kismet',
     metaDescription:

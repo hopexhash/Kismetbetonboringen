@@ -1,0 +1,43 @@
+---
+import Icon from '../Icon.astro';
+import { quoteUrl } from '../../config/site';
+const jobs = [
+  { icon: 'drill', title: 'Kernboringen', text: 'Doorvoeren voor water, afvoer, ventilatie, elektra en data.' },
+  { icon: 'saw', title: 'Sparingen in wanden', text: 'Strak gezaagde sparingen in betonnen wanden.' },
+  { icon: 'building', title: 'Doorgangen en deuropeningen', text: 'Nieuwe doorgangen in een wand, netjes uitgezaagd.' },
+  { icon: 'precision', title: 'Vloeropeningen', text: 'Ruimte voor trappen, schachten of installaties.' },
+  { icon: 'mill', title: 'Sleuven frezen', text: 'Sleuven voor kabels en leidingen in wanden en vloeren.' },
+  { icon: 'demolition', title: 'Sloopwerk', text: 'Gedeeltelijk slopen bij renovatie en verbouw.' },
+] as const;
+---
+<section class="section section--soft" aria-labelledby="jobs-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Klussen</p>
+      <h2 id="jobs-title" class="h2">Waar u ons voor inschakelt</h2>
+      <p class="lead">Een greep uit de klussen waar Kismet mee aan de slag gaat. Staat uw klus er niet bij? Vraag het gerust.</p>
+    </div>
+    <ul role="list" class="jobs">
+      {jobs.map((j) => (
+        <li class="job card">
+          <span class="icon-box"><Icon name={j.icon} size={22} /></span>
+          <div>
+            <h3 class="job__title">{j.title}</h3>
+            <p class="job__text">{j.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="jobs__more"><a href={quoteUrl()} class="link-arrow" target="_blank" rel="noopener">Vraag het ons via WhatsApp <Icon name="arrow" /></a></p>
+  </div>
+</section>
+
+<style>
+  .jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .job { display: flex; gap: 1rem; align-items: flex-start; padding: 1.4rem; }
+  .job__title { font-size: 1.05rem; margin-bottom: 0.25rem; }
+  .job__text { color: var(--c-muted); font-size: 0.95rem; }
+  .jobs__more { margin-top: 1.5rem; }
+  @media (max-width: 960px) { .jobs { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .jobs { grid-template-columns: 1fr; } }
+</style>

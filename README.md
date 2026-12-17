@@ -11,7 +11,7 @@ Ontwerp en ontwikkeling: [WeAreHopi.nl](https://wearehopi.nl).
 | Hosting | Vercel – volledig statische site (geen serverfuncties) |
 | Styling | Eigen CSS-design-system (`src/styles/global.css`) + component-scoped CSS |
 | Lettertype | Manrope Variable, self-hosted via `@fontsource-variable/manrope` |
-| Afbeeldingen | `astro:assets` → automatisch AVIF/WebP, responsive `srcset`, lazy loading |
+| Afbeeldingen | Echte foto's uit `src/assets/photos/` via `astro:assets` (AVIF/WebP, lazy loading) |
 | Contact | Uitsluitend WhatsApp (vooringevulde berichten) en telefoon – geen formulier |
 | SEO | Canonicals, Open Graph, sitemap, robots.txt, JSON-LD (LocalBusiness, Service, FAQPage, BreadcrumbList) |
 
@@ -56,25 +56,20 @@ het telefoonnummer. De zwevende WhatsApp-knop toont na enkele seconden een wegkl
 - **Search Console:** zet de verificatiecode in `PUBLIC_GSC_VERIFICATION` (alleen de `content`-waarde van de HTML-tag) of verifieer via DNS. Dien daarna `https://<domein>/sitemap-index.xml` in.
 - **Analytics (GA4):** zet `PUBLIC_GA_ID=G-XXXXXXXXXX`. Er verschijnt dan automatisch een cookiemelding; Analytics laadt pas na toestemming.
 
-## Afbeeldingen vervangen
+## Foto's toevoegen
 
-Er waren bij de oplevering nog geen eigen projectfoto's beschikbaar. De beelden in `src/assets/images/` zijn
-**tijdelijke, gegenereerde sfeerbeelden** (betonstructuren), gemaakt met `scripts/generate-placeholders.mjs`.
-In de projectengalerij staan ze gemarkeerd als *Sfeerbeeld*.
+De site gebruikt alleen **echte foto's van Kismet** – geen stock- of gegenereerde beelden. Zet foto's in
+`src/assets/photos/`; ze worden automatisch geoptimaliseerd (AVIF/WebP) en geplaatst:
 
-Vervangen: plaats een echte foto (JPG, liefst ≥ 2400 px breed voor de hero) met **dezelfde bestandsnaam** in
-`src/assets/images/`. Astro maakt automatisch alle formaten aan.
-
-| Bestand | Gebruikt in |
+| Bestand | Plek |
 | --- | --- |
-| `hero-betonboren.jpg` | Homepage-hero (liggend, 16:9) |
-| `dienst-betonboren.jpg` · `dienst-betonzagen.jpg` · `dienst-betonfrezen.jpg` · `dienst-sloopwerk.jpg` | Dienstkaarten en dienstpagina's (4:3) |
-| `over-kismet.jpg` | Over ons (staand, 4:5) |
-| `project-01.jpg` … `project-06.jpg` | Projectengalerij |
-| `public/og-image.jpg` | Social-media-preview (1200×630) |
+| `hero.jpg` | Groot beeld naast de kop op de homepage (anders: contactkaart) |
+| `over-ons.jpg` | Sectie "Over Kismet" |
+| `betonboringen.jpg`, `betonzagen.jpg`, `betonfrezen.jpg`, `sloopwerkzaamheden.jpg` | Dienstkaarten en dienstpagina's |
+| `werk/01.jpg`, `werk/02.jpg`, … | Galerij "Ons werk" (homepage + /projecten/) |
 
-Echte projectfoto? Pas in `src/data/projects.ts` titel/omschrijving aan en zet `illustrative: false`
-(dan verdwijnt het label *Sfeerbeeld*). Voeg voor extra projecten simpelweg een item toe.
+Ontbreekt een foto, dan wordt die plek netjes overgeslagen. Er zijn bewust geen scroll- of parallax-animaties
+(snelheid: Lighthouse 100 op alle pagina's).
 
 ## Logo
 

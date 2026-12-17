@@ -2,14 +2,14 @@
 /**
  * Kismet Betonboringen – logo.
  * Vervang deze inline SVG door het aangeleverde logobestand (bijv. src/assets/logo.svg)
- * zodra dat beschikbaar is; de zwart-gele huisstijl blijft leidend.
+ * zodra dat beschikbaar is.
  */
 interface Props { class?: string; compact?: boolean }
 const { class: cls = '', compact = false } = Astro.props;
 ---
 <span class={`logo ${compact ? 'logo--compact' : ''} ${cls}`}>
   <svg class="logo__mark" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false">
-    <rect width="48" height="48" rx="3" fill="#F5B301" />
+    <rect width="48" height="48" rx="8" fill="#F5B301" />
     <path d="M12 10h6.5v28H12z" fill="#0A0A0B" />
     <path d="M18.5 24 29 10h7.8L26.2 24 37 38h-7.9z" fill="#0A0A0B" />
     <circle cx="36" cy="24" r="4.2" fill="#F5B301" stroke="#0A0A0B" stroke-width="2.2" />
@@ -21,14 +21,14 @@ const { class: cls = '', compact = false } = Astro.props;
 </span>
 
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--c-white); }
-  .logo__mark { width: 44px; height: 44px; flex: none; }
+  .logo { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--c-ink); }
+  .logo__mark { width: 42px; height: 42px; flex: none; }
   .logo__text { display: flex; flex-direction: column; line-height: 1; }
   .logo__name { font-weight: 800; font-size: 1.35rem; letter-spacing: 0.16em; }
   .logo__sub {
     margin-top: 0.3rem;
     font-weight: 700; font-size: 0.6rem; letter-spacing: 0.36em; text-transform: uppercase;
-    color: var(--c-yellow);
+    color: var(--c-yellow-text);
   }
   @media (max-width: 380px) {
     .logo__mark { width: 38px; height: 38px; }

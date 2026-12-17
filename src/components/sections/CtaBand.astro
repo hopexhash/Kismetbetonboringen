@@ -4,22 +4,22 @@ import WhatsAppIcon from '../WhatsAppIcon.astro';
 import { whatsappUrl, telUrl, company, quoteUrl } from '../../config/site';
 interface Props { title?: string; text?: string; waMessage?: string; offerteHref?: string }
 const {
-  title = 'Klaar om uw project te bespreken?',
-  text = 'Vraag vrijblijvend een offerte aan of stuur ons direct een bericht via WhatsApp.',
+  title = 'Een boring, zaagsnede of sloopklus?',
+  text = 'Stuur een foto of tekening mee, dan weet u snel waar u aan toe bent. Vrijblijvend.',
   waMessage,
   offerteHref = quoteUrl(),
 } = Astro.props;
 ---
-<section class="cta" aria-labelledby="cta-title">
-  <div class="container container--wide">
-    <div class="cta__box" data-reveal="scale">
+<section class="section section--tight" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta">
       <div class="cta__text">
         <h2 id="cta-title" class="h2">{title}</h2>
         <p>{text}</p>
       </div>
       <div class="cta__actions">
-        <a href={offerteHref} class="btn btn--dark" target="_blank" rel="noopener">Offerte aanvragen <Icon name="arrow" class="btn__arrow" /></a>
-        <a href={whatsappUrl(waMessage)} class="btn btn--whatsapp" target="_blank" rel="noopener"><WhatsAppIcon /> Direct contact via WhatsApp</a>
+        <a href={offerteHref} class="btn btn--dark" target="_blank" rel="noopener">Offerte aanvragen <Icon name="arrow" /></a>
+        <a href={whatsappUrl(waMessage)} class="btn btn--whatsapp" target="_blank" rel="noopener"><WhatsAppIcon /> Stuur een appje</a>
         <a href={telUrl} class="cta__phone"><Icon name="phone" size={18} /> Of bel {company.phoneDisplay}</a>
       </div>
     </div>
@@ -27,23 +27,17 @@ const {
 </section>
 
 <style>
-  .cta { padding-block: clamp(3rem, 2rem + 4vw, 6rem); background: var(--c-black); }
-  .cta__box {
-    position: relative; overflow: hidden;
-    display: grid; grid-template-columns: minmax(0, 1.2fr) auto; gap: 2.5rem 4rem; align-items: center;
-    padding: clamp(2rem, 1.5rem + 3vw, 4.5rem);
-    background: var(--c-yellow); color: var(--c-black);
+  .cta {
+    display: grid; grid-template-columns: minmax(0, 1.2fr) auto; gap: 1.5rem 3rem; align-items: center;
+    padding: clamp(1.75rem, 1rem + 3vw, 3.25rem);
+    background: var(--c-yellow);
     border-radius: var(--radius-lg);
   }
-  .cta__box::after {
-    content: ''; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%;
-    border: 40px solid rgba(0,0,0,0.06); pointer-events: none;
-  }
-  .cta__text .h2 { font-size: clamp(1.85rem, 1.4rem + 1.8vw, 3rem); margin-bottom: 0.85rem; }
-  .cta__text p { font-size: var(--fs-lg); max-width: 52ch; color: rgba(0,0,0,0.75); }
-  .cta__actions { position: relative; z-index: 1; display: grid; gap: 0.75rem; justify-items: stretch; }
-  .cta__phone { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; font-weight: 750; font-size: 0.95rem; padding-top: 0.25rem; }
-  .cta__phone:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .cta .btn--whatsapp { box-shadow: 0 0 0 1px rgba(0,0,0,0.08); }
-  @media (max-width: 900px) { .cta__box { grid-template-columns: 1fr; } }
+  .cta .h2 { margin-bottom: 0.5rem; }
+  .cta__text p { color: #3d3420; font-size: var(--fs-lg); max-width: 52ch; }
+  .cta__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+  .cta__phone { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 750; flex-basis: 100%; }
+  .cta__phone:hover { text-decoration: underline; }
+  @media (max-width: 860px) { .cta { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .cta__actions .btn { width: 100%; } }
 </style>

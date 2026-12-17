@@ -6,7 +6,6 @@ import FaqSection from '../components/sections/FaqSection.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import { quoteUrl } from '../config/site';
-import heroImg from '../assets/images/dienst-betonfrezen.jpg';
 import { homeFaq } from '../data/faq';
 import { faqSchema } from '../lib/schema';
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Werkwijze', href: '/werkwijze/' }];
@@ -23,39 +22,38 @@ const checklist = [
 <BaseLayout
   title="Werkwijze | Van aanvraag tot uitvoering | Kismet Betonboringen"
   description="Zo werkt Kismet Betonboringen: van eerste contact en inventarisatie tot een passende offerte en zorgvuldige uitvoering van uw betonwerkzaamheden in Amsterdam."
-  transparentHeader
   breadcrumbs={crumbs}
   schema={[faqSchema(faq)]}
 >
-  <PageHero eyebrow="Werkwijze" title="Van eerste contact tot uitvoering." lead="Duidelijke stappen, heldere afspraken. Zo weet u vooraf precies waar u aan toe bent." image={heroImg} crumbs={crumbs} />
+  <PageHero eyebrow="Werkwijze" title="Van aanvraag tot oplevering" lead="Duidelijke stappen, heldere afspraken. Zo weet u vooraf precies waar u aan toe bent." crumbs={crumbs} />
 
-  <ProcessTimeline showCta={false} eyebrow="Onze aanpak" title="Vier heldere stappen." />
+  <ProcessTimeline showCta={false} eyebrow="Onze aanpak" title="Vier heldere stappen" />
 
   <section class="section" aria-labelledby="prep-title">
-    <div class="container container--wide prep">
+    <div class="container prep">
       <div>
-        <p class="eyebrow" data-reveal>Voorbereiding</p>
-        <h2 id="prep-title" class="h2" data-reveal style="--reveal-delay:80">Wat hebben wij van u nodig?</h2>
-        <p class="lead" data-reveal style="--reveal-delay:160">
+        <p class="eyebrow">Voorbereiding</p>
+        <h2 id="prep-title" class="h2">Wat hebben wij van u nodig?</h2>
+        <p class="lead">
           Hoe completer uw aanvraag, hoe beter we de werkzaamheden kunnen inschatten. Met deze informatie kunnen we u snel
           een passende offerte doen.
         </p>
-        <div class="btn-row" data-reveal style="--reveal-delay:220">
+        <div class="btn-row">
           <a href={quoteUrl()} class="btn" target="_blank" rel="noopener">Offerte aanvragen <Icon name="arrow" class="btn__arrow" /></a>
         </div>
       </div>
       <ul role="list" class="prep__list">
         {checklist.map((c, i) => (
-          <li data-reveal style={`--reveal-delay:${i * 70}`}><span class="num">0{i + 1}</span>{c}</li>
+          <li><span class="num">0{i + 1}</span>{c}</li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="section section--charcoal section--tight" aria-labelledby="safety-title">
-    <div class="container container--wide safety">
-      <div class="safety__icon" data-reveal><Icon name="shield" size={34} /></div>
-      <div data-reveal style="--reveal-delay:100">
+  <section class="section section--tight" aria-labelledby="safety-title">
+    <div class="container safety">
+      <div class="icon-box safety__icon"><Icon name="shield" size={34} /></div>
+      <div>
         <h2 id="safety-title" class="h3">Constructie en veiligheid</h2>
         <p>
           Gaat het om werkzaamheden aan een dragende wand, vloer of andere constructieve onderdelen? Dan is vooraf advies van
@@ -71,14 +69,15 @@ const checklist = [
 </BaseLayout>
 
 <style>
-  .prep { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem clamp(3rem, 2rem + 4vw, 7rem); align-items: start; }
-  .prep .h2 { margin-bottom: 1.5rem; }
-  .prep .lead { margin-bottom: 2rem; }
-  .prep__list { list-style: none; padding: 0; border-top: 1px solid var(--c-line); }
-  .prep__list li { display: flex; gap: 1.25rem; align-items: baseline; padding: 1.25rem 0; border-bottom: 1px solid var(--c-line); font-weight: 650; font-size: 1.05rem; }
-  .safety { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem; align-items: start; max-width: 1000px; }
-  .safety__icon { width: 72px; height: 72px; display: grid; place-items: center; border-radius: 50%; background: var(--c-yellow); color: var(--c-black); }
-  .safety p { color: var(--text-muted-dark); margin-top: 0.75rem; font-size: var(--fs-lg); }
-  @media (max-width: 900px) { .prep { grid-template-columns: 1fr; } }
-  @media (max-width: 600px) { .safety { grid-template-columns: 1fr; } }
+  .prep { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 1rem + 4vw, 4.5rem); align-items: start; }
+  .prep .h2 { margin-bottom: 1rem; }
+  .prep .lead { margin-bottom: 1.5rem; }
+  .prep__list { display: grid; gap: 0.6rem; }
+  .prep__list li { display: flex; gap: 1rem; align-items: baseline; padding: 1rem 1.25rem; background: #fff; border: 1px solid var(--c-line); border-radius: var(--radius); font-weight: 600; }
+  .safety { display: flex; gap: 1.25rem; align-items: flex-start; padding: clamp(1.5rem, 1rem + 2vw, 2.25rem); background: var(--c-yellow-soft); border: 1px solid #f3e2ad; border-radius: var(--radius-lg); }
+  .safety__icon { width: 60px; height: 60px; background: #fff; }
+  .safety .h3 { margin-bottom: 0.5rem; }
+  .safety p { color: #4d4a40; max-width: 75ch; }
+  @media (max-width: 860px) { .prep { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .safety { flex-direction: column; } }
 </style>

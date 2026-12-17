@@ -6,73 +6,72 @@ import { Picture } from 'astro:assets';
 import CtaBand from '../../components/sections/CtaBand.astro';
 import ProcessTimeline from '../../components/sections/ProcessTimeline.astro';
 import { services, serviceUrl } from '../../data/services';
-import heroImg from '../../assets/images/dienst-betonzagen.jpg';
+import { quoteUrl } from '../../config/site';
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Diensten', href: '/diensten/' }];
 ---
 <BaseLayout
   title="Diensten | Betonboren, zagen, frezen & sloopwerk | Kismet"
   description="Bekijk de diensten van Kismet Betonboringen in Amsterdam: betonboringen, betonzagen, betonfrezen en sloopwerkzaamheden voor particulieren, aannemers en bedrijven."
-  transparentHeader
   breadcrumbs={crumbs}
 >
   <PageHero
-    eyebrow="Onze specialismen"
-    title="Vakkundig werk voor iedere betonuitdaging."
+    eyebrow="Diensten"
+    title="Boren, zagen, frezen en slopen"
     lead="Van nauwkeurige boorwerkzaamheden tot professioneel zaag- en sloopwerk. Kismet Betonboringen helpt u met praktische oplossingen en vakkundige uitvoering."
-    image={heroImg}
     crumbs={crumbs}
   />
 
   <section class="section" aria-label="Overzicht diensten">
-    <div class="container container--wide">
+    <div class="container">
       <ol role="list" class="dlist">
-        {services.map((s, i) => (
-          <li class="dlist__item" data-reveal>
-            <a href={serviceUrl(s.slug)} class="dlist__link">
-              <div class="dlist__media media media--zoom">
-                <Picture src={s.image} alt={s.imageAlt} formats={['avif', 'webp']} widths={[480, 720, 1000]} sizes="(max-width: 900px) 92vw, 40vw" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+        {services.map((s) => (
+          <li class="dlist__item card">
+            {s.image ? (
+              <a href={serviceUrl(s.slug)} class="dlist__media media" tabindex="-1" aria-hidden="true">
+                <Picture src={s.image} alt="" formats={['avif', 'webp']} widths={[400, 640, 900]} sizes="(max-width: 760px) 92vw, 320px" loading="lazy" decoding="async" />
+              </a>
+            ) : (
+              <span class="icon-box dlist__icon"><Icon name={s.icon} size={28} /></span>
+            )}
+            <div class="dlist__body">
+              <h2 class="h3 dlist__title"><a href={serviceUrl(s.slug)}>{s.formValue}</a></h2>
+              <p class="dlist__text">{s.short}</p>
+              <ul role="list" class="dlist__apps">
+                {s.applications.slice(0, 4).map((a) => <li><Icon name="check" size={16} />{a}</li>)}
+              </ul>
+              <div class="btn-row">
+                <a href={serviceUrl(s.slug)} class="btn btn--outline btn--sm">Meer over {s.formValue.toLowerCase()} <Icon name="arrow" /></a>
+                <a href={quoteUrl(s.formValue)} class="btn btn--sm" target="_blank" rel="noopener">Offerte aanvragen</a>
               </div>
-              <div class="dlist__body">
-                <span class="num">{s.number}</span>
-                <h2 class="h3 dlist__title">{s.formValue}</h2>
-                <p class="dlist__text">{s.short}</p>
-                <ul role="list" class="dlist__apps">
-                  {s.applications.slice(0, 3).map((a) => <li><Icon name="check" size={16} />{a}</li>)}
-                </ul>
-                <span class="link-arrow">Meer over {s.formValue.toLowerCase()} <Icon name="arrow" /></span>
-              </div>
-            </a>
+            </div>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <ProcessTimeline />
+  <ProcessTimeline soft />
   <CtaBand />
 </BaseLayout>
 
 <style>
-  .dlist { display: grid; gap: clamp(1.5rem, 1rem + 2vw, 3rem); list-style: none; padding: 0; }
-  .dlist__link {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch;
-    background: var(--c-charcoal); border: 1px solid var(--c-line-soft); border-radius: var(--radius); overflow: hidden;
-    transition: border-color 0.4s;
-  }
-  .dlist__link:hover { border-color: rgba(245,179,1,0.35); }
-  .dlist__item:nth-child(even) .dlist__media { order: 2; }
-  .dlist__media { min-height: 340px; }
-  .dlist__body { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(2rem, 1.5rem + 2.5vw, 4rem); }
-  .dlist__title { margin: 0.75rem 0 1rem; }
-  .dlist__text { color: var(--text-muted-dark); font-size: var(--fs-lg); margin-bottom: 1.5rem; max-width: 48ch; }
-  .dlist__apps { display: grid; gap: 0.5rem; margin-bottom: 2rem; list-style: none; padding: 0; }
-  .dlist__apps li { display: flex; gap: 0.6rem; align-items: center; font-size: 0.95rem; font-weight: 600; }
-  .dlist__apps :global(svg) { color: var(--c-yellow); flex: none; }
-  .dlist__link:hover .link-arrow { background-size: 100% 2px; }
-  .dlist__link:hover .link-arrow :global(svg) { transform: translateX(5px); }
-  @media (max-width: 900px) {
-    .dlist__link { grid-template-columns: 1fr; }
-    .dlist__item:nth-child(even) .dlist__media { order: 0; }
-    .dlist__media { min-height: 0; aspect-ratio: 16 / 10; }
+  .dlist { display: grid; gap: 1.25rem; }
+  .dlist__item { display: grid; grid-template-columns: 300px minmax(0, 1fr); overflow: hidden; }
+  .dlist__item:has(.dlist__icon) { grid-template-columns: auto minmax(0, 1fr); }
+  .dlist__media { display: block; min-height: 100%; }
+  .dlist__icon { margin: 1.75rem 0 0 1.75rem; width: 64px; height: 64px; }
+  .dlist__body { padding: 1.75rem; }
+  .dlist__title { margin-bottom: 0.5rem; }
+  .dlist__title a:hover { color: var(--c-yellow-text); }
+  .dlist__text { color: var(--c-muted); margin-bottom: 1rem; max-width: 70ch; }
+  .dlist__apps { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 1.5rem; margin-bottom: 1.4rem; }
+  .dlist__apps li { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.95rem; }
+  .dlist__apps :global(svg) { color: var(--c-yellow-text); flex: none; margin-top: 0.25rem; }
+  @media (max-width: 760px) {
+    .dlist__item, .dlist__item:has(.dlist__icon) { grid-template-columns: 1fr; }
+    .dlist__media { aspect-ratio: 16 / 9; }
+    .dlist__icon { margin: 1.5rem 0 0 1.5rem; }
+    .dlist__body { padding: 1.5rem; }
+    .dlist__apps { grid-template-columns: 1fr; }
   }
 </style>
