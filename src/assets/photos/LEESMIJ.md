@@ -1,6 +1,6 @@
 # Beelden
 
-De huidige beelden in deze map zijn **AI-gegenereerde sfeerbeelden** (fotorealistisch, gegenereerd voor deze website).
+De huidige beelden in deze map zijn **AI-gegenereerde sfeerbeelden** (fotorealistisch, daglicht, zonder personen).
 Het zijn géén foto's van specifieke Kismet-projecten. Op de projectsectie staat daarom "Sfeerbeelden ter illustratie".
 
 Vervang ze door eigen foto's met dezelfde bestandsnaam (jpg/png/webp, minimaal 1600 px breed):

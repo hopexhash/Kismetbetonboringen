@@ -1,32 +1,33 @@
 /* ==========================================================================
-   Kismet Betonboringen – design system (premium industrieel, donker)
+   Kismet Betonboringen – design system (licht, premium industrieel)
    Ontwikkeld door WeAreHopi.nl
    ========================================================================== */
 
 :root {
-  /* Kleur – antraciet, betongrijs, wit en bouwgeel */
+  /* Kleur – wit en betongrijs met het geel en zwart van de huisstijl */
   --c-white: #ffffff;
-  --c-bg: #0c0c0e;
-  --c-soft: #131316;        /* afwisselende sectie */
-  --c-soft-2: #1a1a1e;      /* oppervlak / kaart */
-  --c-surface: #16161a;
-  --c-line: #26262b;
-  --c-line-strong: #3a3a41;
-  --c-ink: #f4f3ef;         /* hoofdtekst */
-  --c-ink-2: #e2e1dc;
-  --c-muted: #a6a6ad;
-  --c-muted-2: #85858d;
+  --c-bg: #ffffff;
+  --c-soft: #f5f5f2;        /* afwisselende sectie */
+  --c-soft-2: #ebebe6;
+  --c-surface: #ffffff;     /* kaart */
+  --c-line: #e4e4df;
+  --c-line-strong: #cfcfc8;
+  --c-ink: #141416;         /* hoofdtekst */
+  --c-ink-2: #2a2a2e;
+  --c-muted: #5b5b62;
+  --c-muted-2: #74747b;
   --c-yellow: #f5b301;
-  --c-yellow-hi: #ffc533;
-  --c-yellow-soft: rgba(245, 179, 1, 0.12);
-  --c-yellow-text: #f5b301;
-  --c-on-yellow: #111113;
+  --c-yellow-hi: #ffc21f;
+  --c-yellow-soft: #fff4d6;
+  --c-yellow-text: #8a6200; /* goudtint voor tekst op wit (WCAG AA) */
+  --c-on-yellow: #141416;
+  --c-dark: #141416;
   --c-whatsapp: #25d366;
   --c-whatsapp-dark: #1da851;
   --c-star: #f5b301;
 
-  /* Betontextuur (subtiele ruis, ~1 KB, geen extra request) */
-  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Subtiele betontextuur (~1 KB, geen extra request) */
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   /* Typografie */
   --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
@@ -37,25 +38,25 @@
   --fs-h4: clamp(1.1rem, 1.05rem + 0.25vw, 1.25rem);
   --fs-h3: clamp(1.3rem, 1.15rem + 0.6vw, 1.7rem);
   --fs-h2: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
-  --fs-h1: clamp(2.3rem, 1.5rem + 3.6vw, 4.5rem);
+  --fs-h1: clamp(2.2rem, 1.5rem + 3.2vw, 4.1rem);
 
   /* Ruimte & layout */
   --container: 1240px;
   --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
-  --section-y: clamp(4rem, 2.75rem + 5vw, 7.5rem);
-  --radius: 6px;
-  --radius-lg: 10px;
-  --radius-sm: 4px;
+  --section-y: clamp(4rem, 2.75rem + 5vw, 7rem);
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-sm: 6px;
   --header-h: 80px;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px -12px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 30px 60px -20px rgba(0, 0, 0, 0.75);
+  --shadow-sm: 0 1px 2px rgba(20, 20, 22, 0.05);
+  --shadow: 0 1px 2px rgba(20, 20, 22, 0.04), 0 10px 28px -14px rgba(20, 20, 22, 0.18);
+  --shadow-lg: 0 2px 4px rgba(20, 20, 22, 0.04), 0 28px 56px -24px rgba(20, 20, 22, 0.28);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Plek van de zwevende WhatsApp-knop (verhoogd zolang de cookiemelding zichtbaar is) */
   --fab-offset: 0px;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @media (max-width: 960px) {
@@ -97,7 +98,7 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 ::selection { background: var(--c-yellow); color: var(--c-on-yellow); }
 
 :focus-visible {
-  outline: 2px solid var(--c-yellow);
+  outline: 2px solid var(--c-ink);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -168,7 +169,7 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 .prose h3 { font-size: var(--fs-h4); margin: 1.75rem 0 0.6rem; }
 .prose ul { padding-left: 1.2rem; color: var(--c-muted); }
 .prose li + li { margin-top: 0.35rem; }
-.prose strong { color: var(--c-ink); }
+.prose strong { color: var(--c-ink); font-weight: 600; }
 .prose a { color: var(--c-ink); text-decoration: underline; text-decoration-color: var(--c-yellow); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 /* ---------- Knoppen ---------- */
@@ -196,9 +197,9 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 .btn svg { width: 1.15em; height: 1.15em; flex: none; transition: transform 0.25s var(--ease-out); }
 .btn:hover .btn__arrow { transform: translateX(4px); }
 
-.btn--outline { --btn-bg: transparent; --btn-fg: var(--c-ink); --btn-bg-hover: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.28); }
+.btn--outline { --btn-bg: #fff; --btn-fg: var(--c-ink); --btn-bg-hover: var(--c-soft); border-color: var(--c-line-strong); }
 .btn--outline:hover { border-color: var(--c-ink); }
-.btn--dark { --btn-bg: var(--c-on-yellow); --btn-fg: #fff; --btn-bg-hover: #26262b; }
+.btn--dark { --btn-bg: var(--c-dark); --btn-fg: #fff; --btn-bg-hover: #2c2c31; }
 .btn--whatsapp { --btn-bg: var(--c-whatsapp); --btn-fg: #06200f; --btn-bg-hover: #3ee07c; }
 .btn--whatsapp .wa-icon { width: 1.35em; height: 1.35em; }
 .btn--sm { min-height: 2.7rem; padding: 0.55rem 1.05rem; font-size: 0.875rem; }
@@ -213,6 +214,7 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 }
 .link-arrow svg { width: 1.1em; height: 1.1em; color: var(--c-yellow-text); transition: transform 0.25s var(--ease-out); }
 .link-arrow:hover { color: var(--c-yellow-text); }
+.link-arrow svg { color: var(--c-yellow-text); }
 .link-arrow:hover svg { transform: translateX(4px); }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -222,6 +224,7 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
   background: var(--c-surface);
   border: 1px solid var(--c-line);
   border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
 }
 .icon-box {
   display: grid; place-items: center; flex: none;

@@ -51,15 +51,14 @@ const { headingLevel: H = 'h2' } = Astro.props;
   .map__list a:hover { color: var(--c-yellow-text); }
   .map__frame {
     position: relative; min-height: 420px;
-    border: 1px solid var(--c-line-strong);
+    border: 1px solid var(--c-line);
     border-radius: var(--radius);
     overflow: hidden;
+    box-shadow: var(--shadow);
     background: var(--c-soft-2);
   }
   .map__frame iframe {
     position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
-    /* Donkere kaartstijl zonder API-sleutel */
-    filter: invert(0.92) hue-rotate(180deg) saturate(0.35) brightness(0.92) contrast(0.95);
   }
   @media (max-width: 900px) {
     .map__grid { grid-template-columns: 1fr; }

@@ -58,15 +58,16 @@ het telefoonnummer. De zwevende WhatsApp-knop toont na enkele seconden een wegkl
 
 ## Beelden
 
-De huidige beelden zijn **AI-gegenereerde sfeerbeelden** (fotorealistisch, gegenereerd voor deze site via Figma AI).
+De huidige beelden zijn **AI-gegenereerde sfeerbeelden** (fotorealistisch, gegenereerd voor deze site via Figma AI,
+bewust zonder personen: AI-modellen tekenen mensen nog onrealistisch).
 Het zijn géén foto's van specifieke Kismet-projecten; de projectsectie vermeldt daarom "Sfeerbeelden ter illustratie".
 Vervang ze bij voorkeur door eigen foto's: zie `src/assets/photos/LEESMIJ.md` voor bestandsnamen. Beelden worden
 automatisch geoptimaliseerd (AVIF/WebP, responsive).
 
 | Bestand | Plek |
 | --- | --- |
-| `hero.jpg` | Beeldvullende hero homepage |
-| `over-ons.jpg` | Hero "Over ons" + sectie "Waarom Kismet" |
+| `hero.jpg` | Groot beeld in de hero van de homepage |
+| `over-ons.jpg` | Pagina "Over ons" + sectie "Waarom Kismet" |
 | `betonboringen.jpg`, `betonzagen.jpg`, `betonfrezen.jpg`, `sloopwerkzaamheden.jpg` | Dienstkaarten en dienstpagina-hero's |
 | `werk/01.jpg`, `werk/02.jpg`, … | Projecten (homepage: eerste 3, /projecten/: alle) |
 
@@ -74,13 +75,13 @@ automatisch geoptimaliseerd (AVIF/WebP, responsive).
 
 Licht en zonder libraries (`src/scripts/main.ts` + CSS): gespreide hero-binnenkomst, langzame beweging van het
 hero-beeld, scroll-reveals en clip-path-onthullingen van beelden, tellers (4,9 en 107), hover-effecten op
-dienstkaarten, header transparant → donker en een geanimeerd mobiel menu. Alles respecteert
+dienstkaarten, header-schaduw bij scrollen en een geanimeerd mobiel menu. Alles respecteert
 `prefers-reduced-motion`. Alleen `opacity`, `transform` en `clip-path` worden geanimeerd.
 
 ## Google Maps
 
 De kaart op de homepage en contactpagina is een iframe-embed op adres (`mapsEmbedUrl` in `src/config/site.ts`),
-zonder API-sleutel en zonder zelfbedachte coördinaten. De donkere stijl komt van een CSS-filter.
+zonder API-sleutel en zonder zelfbedachte coördinaten.
 
 ## Logo
 

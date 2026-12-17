@@ -16,9 +16,9 @@ export interface ProjectItem {
 export const ILLUSTRATIVE = true;
 
 const meta: Omit<ProjectItem, 'image'>[] = [
-  { title: 'Kernboringen voor doorvoeren', tag: 'Betonboren', alt: 'Rij rond geboorde gaten in een betonnen wand, klaar voor leidingen en ventilatie' },
-  { title: 'Gezaagde opening in betonwand', tag: 'Betonzagen', alt: 'Strak gezaagde rechthoekige opening in een dikke betonnen wand' },
-  { title: 'Sleuven voor leidingwerk', tag: 'Betonfrezen', alt: 'Gefreesde sleuven in een betonvloer met nieuw gelegde leidingen' },
+  { title: 'Kernboringen voor doorvoeren', tag: 'Betonboren', alt: 'Kerngaten in een betonnen wand met doorgevoerde afvoer- en ventilatiebuizen' },
+  { title: 'Gezaagde opening in betonwand', tag: 'Betonzagen', alt: 'Strak gezaagde deuropening in een betonnen wand' },
+  { title: 'Sleuven voor leidingwerk', tag: 'Betonfrezen', alt: 'Gefreesde sleuven in een betonvloer met nieuwe leidingen' },
 ];
 
 export const projects: ProjectItem[] = workPhotos.map((image, i) => ({

@@ -9,48 +9,22 @@ import { photo } from '../../lib/photos';
 const heroPhoto = photo('hero');
 ---
 <section class="hero" aria-labelledby="hero-title">
-  {heroPhoto && (
-    <div class="hero__bg" aria-hidden="true">
-      <Picture
-        src={heroPhoto}
-        alt=""
-        formats={['avif', 'webp']}
-        widths={[640, 960, 1280, 1536]}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-      />
-    </div>
-  )}
-  <div class="hero__shade" aria-hidden="true"></div>
-
-  <div class="container hero__inner">
+  <div class="container hero__grid">
     <div class="hero__content">
       <p class="eyebrow hero__in" style="--s:0">Betonboringen · Amsterdam</p>
       <h1 id="hero-title" class="hero__title">
         <span class="hero__line"><span class="hero__in" style="--s:1">Precisie in beton.</span></span>
-        <span class="hero__line"><span class="hero__in accent" style="--s:2">Vakwerk tot in detail.</span></span>
+        <span class="hero__line"><span class="hero__in" style="--s:2"><span class="hero__accent">Vakwerk tot in detail.</span></span></span>
       </h1>
       <p class="hero__text hero__in" style="--s:3">
         Specialist in betonboringen, betonzagen, betonfrezen en sloopwerk. Kwaliteit, precisie en betrouwbaarheid bij
         iedere opdracht.
       </p>
 
-      <div class="hero__ctas hero__in" style="--s:4">
-        <a href={quoteUrl()} class="btn hero__cta" target="_blank" rel="noopener">
-          Vraag vrijblijvend een offerte aan <Icon name="arrow" class="btn__arrow" />
-        </a>
-        <a href="#diensten" class="btn btn--outline hero__cta">Ontdek onze diensten</a>
-      </div>
-      <a href={whatsappUrl()} class="btn btn--whatsapp hero__wa hero__in" style="--s:5" target="_blank" rel="noopener" data-hero-whatsapp>
-        <WhatsAppIcon /> Direct contact via WhatsApp
-      </a>
-
       <a
         href={werkspot.reviewsUrl}
         class="hero__rating hero__in"
-        style="--s:6"
+        style="--s:4"
         target="_blank"
         rel="noopener"
         aria-label={`${ratingLabel} beoordeling op Werkspot, ${werkspot.reviewCount} reviews – lees de reviews`}
@@ -59,7 +33,38 @@ const heroPhoto = photo('hero');
         <span class="hero__rating-text"><strong>{ratingLabel}</strong> beoordeling op Werkspot</span>
         <span class="hero__rating-count">{werkspot.reviewCount} reviews</span>
       </a>
+
+      <div class="hero__ctas hero__in" style="--s:5">
+        <a href={quoteUrl()} class="btn hero__cta" target="_blank" rel="noopener">
+          Vraag vrijblijvend een offerte aan <Icon name="arrow" class="btn__arrow" />
+        </a>
+        <a href="#diensten" class="btn btn--outline hero__cta">Ontdek onze diensten</a>
+      </div>
+      <a href={whatsappUrl()} class="btn btn--whatsapp hero__wa hero__in" style="--s:6" target="_blank" rel="noopener" data-hero-whatsapp>
+        <WhatsAppIcon /> Direct contact via WhatsApp
+      </a>
     </div>
+
+    {heroPhoto && (
+      <div class="hero__media">
+        <div class="hero__frame">
+          <Picture
+            src={heroPhoto}
+            alt="Diamantkernboor op een boorstatief boort een rond gat in een betonnen wand"
+            formats={['avif', 'webp']}
+            widths={[480, 720, 960, 1280, 1536]}
+            sizes="(max-width: 900px) 92vw, 50vw"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="hero__badge" aria-hidden="true">
+          <span class="hero__badge-num">{ratingLabel.split('/')[0]}</span>
+          <span class="hero__badge-text"><span class="hero__badge-stars">★★★★★</span>{werkspot.reviewCount} reviews op Werkspot</span>
+        </div>
+      </div>
+    )}
   </div>
 
   <a href="#diensten" class="hero__scroll" aria-label="Scroll naar de diensten">
@@ -71,93 +76,111 @@ const heroPhoto = photo('hero');
 <style>
   .hero {
     position: relative;
-    isolation: isolate;
-    margin-top: calc(var(--header-h) * -1);
-    min-height: max(640px, min(100svh, 960px));
-    display: flex; align-items: flex-end;
-    padding: calc(var(--header-h) + 3rem) 0 clamp(5.5rem, 4rem + 5vw, 8rem);
+    padding: clamp(2.5rem, 1.5rem + 4vw, 5rem) 0 clamp(4.5rem, 3rem + 4vw, 6.5rem);
+    background: linear-gradient(180deg, #fff 0%, var(--c-soft) 100%);
+    border-bottom: 1px solid var(--c-line);
     overflow: hidden;
-    background: var(--c-bg);
   }
-  .hero__bg { position: absolute; inset: 0; z-index: -2; }
-  .hero__bg :global(picture), .hero__bg :global(img) { width: 100%; height: 100%; }
-  .hero__bg :global(img) {
-    object-fit: cover; object-position: 70% 50%;
-    transform-origin: 70% 45%;
-    animation: hero-drift 26s ease-in-out infinite alternate;
-    will-change: transform;
-  }
-  @keyframes hero-drift {
-    from { transform: scale(1.04) translate3d(0, 0, 0); }
-    to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); }
-  }
-  .hero__shade {
-    position: absolute; inset: 0; z-index: -1;
-    background:
-      linear-gradient(90deg, rgba(12, 12, 14, 0.94) 0%, rgba(12, 12, 14, 0.78) 38%, rgba(12, 12, 14, 0.25) 75%, rgba(12, 12, 14, 0.35) 100%),
-      linear-gradient(0deg, rgba(12, 12, 14, 1) 0%, rgba(12, 12, 14, 0) 38%),
-      linear-gradient(180deg, rgba(12, 12, 14, 0.7) 0%, rgba(12, 12, 14, 0) 22%);
-  }
-  .hero__inner { position: relative; }
-  .hero__content { max-width: 880px; }
-  .hero__text, .hero__rating { max-width: 640px; }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: center; }
+  .hero__content { max-width: 640px; }
 
-  .hero__title { font-size: var(--fs-h1); font-weight: 700; letter-spacing: -0.035em; line-height: 1.04; margin-bottom: 1.5rem; }
+  .hero__title { font-size: var(--fs-h1); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; margin-bottom: 1.4rem; }
   .hero__line { display: block; overflow: hidden; padding-bottom: 0.08em; }
   .hero__line > span { display: inline-block; }
-  .hero__text { font-size: var(--fs-lg); color: rgba(244, 243, 239, 0.8); max-width: 54ch; margin-bottom: 2.25rem; line-height: 1.75; }
-
-  .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem; }
-  .hero__cta, .hero__wa { min-height: 3.6rem; padding-inline: 1.75rem; }
+  .hero__accent {
+    background-image: linear-gradient(rgba(245, 179, 1, 0.55), rgba(245, 179, 1, 0.55));
+    background-repeat: no-repeat; background-position: 0 88%; background-size: 100% 0.22em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    animation: hero-mark 0.9s var(--ease-out) 0.9s both;
+  }
+  .hero__text { font-size: var(--fs-lg); color: var(--c-muted); max-width: 52ch; margin-bottom: 1.5rem; line-height: 1.75; }
 
   .hero__rating {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem;
-    margin-top: 2.25rem; padding-top: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    font-size: 0.92rem; color: rgba(244, 243, 239, 0.85);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.8rem;
     width: fit-content; max-width: 100%;
+    margin-bottom: 1.75rem; padding: 0.65rem 1rem;
+    background: #fff; border: 1px solid var(--c-line); border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.92rem; color: var(--c-muted);
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
-  .hero__stars { color: var(--c-star); font-size: 1.15rem; letter-spacing: 0.12em; line-height: 1; }
-  .hero__rating-text strong { color: #fff; font-weight: 600; }
-  .hero__rating-count { color: var(--c-muted); text-decoration: underline; text-decoration-color: rgba(245, 179, 1, 0.6); text-underline-offset: 4px; }
-  .hero__rating:hover .hero__rating-count { color: var(--c-yellow-text); }
+  .hero__rating:hover { border-color: var(--c-yellow); box-shadow: var(--shadow); }
+  .hero__stars { color: var(--c-star); font-size: 1.15rem; letter-spacing: 0.1em; line-height: 1; }
+  .hero__rating-text strong { color: var(--c-ink); font-weight: 600; }
+  .hero__rating-count { color: var(--c-ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--c-yellow); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .hero__cta, .hero__wa { min-height: 3.5rem; padding-inline: 1.35rem; }
+
+  /* Beeld */
+  .hero__media { position: relative; animation: hero-in 1s var(--ease-out) 0.2s both; }
+  .hero__frame {
+    position: relative; overflow: hidden;
+    aspect-ratio: 4 / 3.4;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    animation: hero-clip 1.3s var(--ease-out) 0.15s both;
+  }
+  .hero__frame :global(picture), .hero__frame :global(img) { width: 100%; height: 100%; }
+  .hero__frame :global(img) {
+    object-fit: cover; object-position: 75% 50%;
+    animation: hero-drift 24s ease-in-out 1.3s infinite alternate;
+  }
+  .hero__media::before {
+    content: ''; position: absolute; z-index: -1;
+    right: -1.25rem; bottom: -1.25rem; width: 55%; height: 55%;
+    background: var(--c-yellow); border-radius: var(--radius-lg);
+  }
+  .hero__badge {
+    position: absolute; left: -1.5rem; bottom: 1.75rem;
+    display: flex; align-items: center; gap: 0.85rem;
+    padding: 0.9rem 1.2rem;
+    background: #fff; border-radius: var(--radius); box-shadow: var(--shadow-lg);
+    animation: hero-in 0.9s var(--ease-out) 0.9s both;
+  }
+  .hero__badge-num { font-size: 2.1rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+  .hero__badge-text { display: flex; flex-direction: column; font-size: 0.8rem; color: var(--c-muted); line-height: 1.4; }
+  .hero__badge-stars { color: var(--c-star); letter-spacing: 0.08em; font-size: 0.95rem; }
 
   /* Scroll-indicator */
   .hero__scroll {
-    position: absolute; left: 50%; bottom: 1.5rem; translate: -50% 0;
-    display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
-    font-size: 0.68rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(244, 243, 239, 0.6);
-    animation: hero-in 1s var(--ease-out) 1.2s both;
+    position: absolute; left: 50%; bottom: 1rem; translate: -50% 0;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    font-size: 0.66rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--c-muted-2);
+    animation: hero-in 1s var(--ease-out) 1.3s both;
   }
-  .hero__scroll:hover { color: var(--c-yellow-text); }
-  .hero__scroll-line { position: relative; width: 1px; height: 46px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+  .hero__scroll:hover { color: var(--c-ink); }
+  .hero__scroll-line { position: relative; width: 1px; height: 36px; background: var(--c-line-strong); overflow: hidden; }
   .hero__scroll-line::after {
     content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 40%;
-    background: var(--c-yellow);
+    background: var(--c-ink);
     animation: scroll-line 2s var(--ease-out) infinite;
   }
-  @keyframes scroll-line { from { transform: translateY(-100%); } to { transform: translateY(260%); } }
 
   /* Gespreide binnenkomst */
-  .hero__in { animation: hero-in 0.9s var(--ease-out) both; animation-delay: calc(0.1s + var(--s, 0) * 0.1s); }
+  .hero__in { animation: hero-in 0.9s var(--ease-out) both; animation-delay: calc(0.1s + var(--s, 0) * 0.09s); }
   .hero__line .hero__in { animation-name: hero-line; animation-duration: 1s; }
   @keyframes hero-in { from { opacity: 0; transform: translate3d(0, 22px, 0); } to { opacity: 1; transform: none; } }
   @keyframes hero-line { from { transform: translate3d(0, 105%, 0); } to { transform: none; } }
+  @keyframes hero-clip { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes hero-mark { from { background-size: 0% 0.22em; } to { background-size: 100% 0.22em; } }
+  @keyframes hero-drift { from { transform: scale(1.02); } to { transform: scale(1.1) translate3d(-1.5%, -1%, 0); } }
+  @keyframes scroll-line { from { transform: translateY(-100%); } to { transform: translateY(260%); } }
 
-  @media (max-width: 760px) {
-    .hero { padding-bottom: 3rem; min-height: max(600px, 100svh); }
-    .hero__bg :global(img) { object-position: 72% 50%; }
-    .hero__shade {
-      background: linear-gradient(0deg, rgba(12, 12, 14, 1) 0%, rgba(12, 12, 14, 0.9) 48%, rgba(12, 12, 14, 0.35) 78%, rgba(12, 12, 14, 0.65) 100%);
-    }
-    .hero__ctas { display: grid; }
-    .hero__cta, .hero__wa { width: 100%; }
-    .hero__rating { margin-top: 1.75rem; }
+  @media (max-width: 900px) {
+    .hero__grid { grid-template-columns: 1fr; }
+    .hero__content { max-width: none; }
+    .hero__media { margin: 0.5rem 1.25rem 0 0; }
+    .hero__frame { aspect-ratio: 4 / 3; }
+    .hero__badge { left: 0.75rem; bottom: 0.75rem; padding: 0.7rem 0.95rem; }
+    .hero__badge-num { font-size: 1.7rem; }
     .hero__scroll { display: none; }
   }
+  @media (max-width: 560px) {
+    .hero__ctas { display: grid; }
+    .hero__cta, .hero__wa { width: 100%; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .hero__bg :global(img) { animation: none; transform: none; }
-    .hero__in, .hero__line .hero__in, .hero__scroll { animation: none; }
-    .hero__scroll-line::after { animation: none; }
+    .hero__in, .hero__line .hero__in, .hero__media, .hero__frame, .hero__frame :global(img), .hero__badge, .hero__scroll, .hero__accent, .hero__scroll-line::after { animation: none; }
   }
 </style>

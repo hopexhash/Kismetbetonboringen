@@ -42,7 +42,7 @@ const crumbs = [
   { label: s.formValue, href: url },
 ];
 ---
-<BaseLayout title={s.seoTitle} description={s.metaDescription} canonicalPath={url} breadcrumbs={crumbs} schema={[serviceSchema, faqSchema(s.faq)]} overlayHeader={Boolean(s.image)}>
+<BaseLayout title={s.seoTitle} description={s.metaDescription} canonicalPath={url} breadcrumbs={crumbs} schema={[serviceSchema, faqSchema(s.faq)]}>
   <PageHero eyebrow={s.name} title={s.heroTitle} lead={s.heroLead} crumbs={crumbs} image={s.image} imageAlt={s.imageAlt}>
     <div class="btn-row">
       <a href={offerteHref} class="btn" target="_blank" rel="noopener">Vraag vrijblijvend een offerte aan <Icon name="arrow" class="btn__arrow" /></a>

@@ -53,9 +53,10 @@ const { soft = true } = Astro.props;
   .review {
     display: flex; flex-direction: column; gap: 0.9rem;
     padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-    background: var(--c-bg);
+    background: #fff;
     border: 1px solid var(--c-line);
     border-left: 3px solid var(--c-yellow);
+    box-shadow: var(--shadow-sm);
     border-radius: var(--radius-sm);
     transition: border-color 0.3s, transform 0.4s var(--ease-out);
   }
