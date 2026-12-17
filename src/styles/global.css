@@ -56,7 +56,7 @@
 
   /* Plek van de zwevende WhatsApp-knop (verhoogd zolang de cookiemelding zichtbaar is) */
   --fab-offset: 0px;
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 @media (max-width: 960px) {
