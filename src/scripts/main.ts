@@ -72,6 +72,21 @@ if ('IntersectionObserver' in window && !reduceMotion.matches) {
     { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
   );
   revealEls.forEach((el) => io.observe(el));
+  // Vangnet: bij snel scrollen (o.a. iOS) kan de observer een element missen – alles wat al in beeld is of
+  // waar voorbij gescrold is, alsnog tonen.
+  let pending = false;
+  const sweep = () => {
+    pending = false;
+    const limit = window.innerHeight;
+    revealEls.forEach((el) => {
+      if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top < limit) {
+        el.classList.add('is-visible');
+        io.unobserve(el);
+      }
+    });
+  };
+  window.addEventListener('scroll', () => { if (!pending) { pending = true; window.setTimeout(sweep, 250); } }, { passive: true });
+  window.addEventListener('load', () => window.setTimeout(sweep, 400));
 } else {
   revealEls.forEach((el) => el.classList.add('is-visible'));
 }
