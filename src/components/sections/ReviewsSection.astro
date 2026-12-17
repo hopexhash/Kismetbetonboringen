@@ -11,7 +11,7 @@ const stars = Array.from({ length: 5 });
         <p class="eyebrow" data-reveal>Reviews</p>
         <h2 id="reviews-title" class="h2" data-reveal style="--reveal-delay:80">Wat klanten <span class="accent">zeggen.</span></h2>
         <p class="lead" data-reveal style="--reveal-delay:160">
-          Onze klanten beoordelen ons werk op Werkspot. Lees daar de ervaringen van opdrachtgevers die u voorgingen.
+          {werkspot.reviewCount} klanten beoordeelden ons werk op Werkspot, gemiddeld met een {ratingLabel}. Een greep uit de meest recente reviews:
         </p>
       </div>
 
@@ -34,7 +34,7 @@ const stars = Array.from({ length: 5 });
             <p class="review__author">
               <strong>{r.name}</strong>{r.place && <span> · {r.place}</span>}
             </p>
-            {(r.job || r.date) && <p class="review__job">{[r.job, r.date].filter(Boolean).join(' · ')}</p>}
+            {(r.job || r.date) && <p class="review__job">{r.job}{r.job && r.date && ' · '}{r.date && <span class="nowrap">{r.date}</span>}</p>}
           </li>
         ))}
       </ul>
@@ -63,6 +63,7 @@ const stars = Array.from({ length: 5 });
 
   .reviews__grid { list-style: none; padding: 0; margin-top: clamp(2.5rem, 2rem + 2vw, 4rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
   .review { padding: 1.75rem; background: var(--c-ink); border: 1px solid var(--c-line-soft); border-radius: var(--radius); display: grid; gap: 0.9rem; align-content: start; }
+  .review__job .nowrap { white-space: nowrap; }
   .review__stars { color: var(--c-yellow); letter-spacing: 0.12em; }
   .review__text { margin: 0; color: var(--c-grey-300); font-size: 1.02rem; }
   .review__author span, .review__job { color: var(--text-muted-dark); font-size: 0.9rem; }

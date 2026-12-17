@@ -20,9 +20,34 @@ export const werkspot = {
   /** Gemiddelde beoordeling zoals getoond op het Werkspot-profiel (controleren bij wijzigingen) */
   rating: 4.9,
   /** Aantal reviews – laat op null tot het actuele aantal is gecontroleerd */
-  reviewCount: null as number | null,
+  reviewCount: 107 as number | null,
 };
 
-export const reviews: Review[] = [];
+export const reviews: Review[] = [
+  {
+    text: 'Goed verholpen, zoals afgesproken',
+    name: 'Werkspot-gebruiker',
+    place: 'Hilversum',
+    job: 'Gaten boren: 1 gat; muurafvoer/gevelafvoer',
+    date: '14 okt 2026',
+    rating: 5,
+  },
+  {
+    text: 'Goede communicatie, goed werk geleverd met de gaten zodat wij weer verder kunnen met onze verbouwing.',
+    name: 'Werkspot-gebruiker',
+    place: 'Naarden',
+    job: 'Gaten boren: 7 gaten; elektra of kabels aanleggen',
+    date: '8 okt 2026',
+    rating: 5,
+  },
+  {
+    text: 'Prima volgens afspraak de klus geklaard 👌',
+    name: 'Werkspot-gebruiker',
+    place: 'Lemmer',
+    job: 'Gaten boren: 2 gaten; ventilatie',
+    date: '4 okt 2026',
+    rating: 5,
+  },
+];
 
 export const ratingLabel = `${werkspot.rating.toLocaleString('nl-NL', { minimumFractionDigits: 1 })}/5`;

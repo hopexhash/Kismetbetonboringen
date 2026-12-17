@@ -54,7 +54,7 @@ import { werkspot, ratingLabel } from '../../data/reviews';
       <p class="hero__card-meta"><Icon name="pin" size={16} /> Gevestigd in {company.city}</p>
       <a href={werkspot.reviewsUrl} class="hero__card-rating" target="_blank" rel="noopener">
         <span class="hero__card-stars" aria-hidden="true">★★★★★</span>
-        <span><strong>{ratingLabel}</strong> op Werkspot</span>
+        <span><strong>{ratingLabel}</strong> uit {werkspot.reviewCount} reviews op Werkspot</span>
       </a>
     </aside>
   </div>
